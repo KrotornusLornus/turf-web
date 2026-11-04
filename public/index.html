@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tangos y Partituras del Turf</title>
   <meta name="description" content="Archivo de partituras históricas y tangos dedicados a los grandes caballos, jockeys y leyendas del turf rioplatense.">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
@@ -17,7 +21,9 @@
       <a class="nav-brand" href="#inicio">Turf &amp; Tango</a>
       <div class="nav-links">
         <a href="#inicio">Inicio</a>
-        <a href="#catalogo">Catálogo</a>
+        <a href="#secciones" data-vista-link="secciones">Secciones</a>
+        <a href="#catalogo" data-vista-link="catalogo">Catálogo</a>
+        <a href="#jockey" data-vista-link="jockey" data-especial-jockey>Día del Jockey</a>
         <a href="#acerca">Acerca de</a>
       </div>
     </nav>
@@ -34,12 +40,34 @@
         su ficha documental y, cuando existe registro fonográfico, su sonido.
       </p>
       <div class="hero-actions">
-        <a class="btn btn-gold" href="#catalogo">Ver el catálogo</a>
+        <a class="btn btn-gold" href="#catalogo" data-vista-link="catalogo">Ver el catálogo completo</a>
         <a class="btn btn-outline" href="#acerca">Sobre el archivo</a>
       </div>
+      <a class="hero-especial" href="#jockey" data-vista-link="jockey" data-especial-jockey>
+        <span class="hero-especial-fecha">15 dic</span>
+        <span class="hero-especial-texto">Día Nacional del Jockey Argentino</span>
+        <span class="hero-especial-flecha" aria-hidden="true">→</span>
+      </a>
     </section>
 
-    <section id="catalogo" class="section">
+    <div class="vista-switch" role="tablist" aria-label="Vistas del archivo">
+      <button id="tab-catalogo" class="vista-tab" type="button" role="tab"
+        aria-selected="false" aria-controls="catalogo" data-vista="catalogo" tabindex="-1">
+        Catálogo <span class="vista-count" id="vista-count-catalogo">178</span>
+      </button>
+      <button id="tab-secciones" class="vista-tab is-active" type="button" role="tab"
+        aria-selected="true" aria-controls="secciones" data-vista="secciones">
+        Secciones <span class="vista-count" id="vista-count-secciones">51</span>
+      </button>
+      <button id="tab-jockey" class="vista-tab vista-tab-especial" type="button" role="tab"
+        aria-selected="false" aria-controls="jockey" data-vista="jockey"
+        data-especial-jockey tabindex="-1">
+        Día del Jockey <span class="vista-count">15 dic</span>
+      </button>
+    </div>
+
+    <section id="catalogo" class="section" data-vista-panel="catalogo"
+      role="tabpanel" aria-labelledby="tab-catalogo" hidden>
       <div class="section-head">
         <h2 class="section-title">Catálogo</h2>
         <p class="section-desc">
@@ -65,13 +93,88 @@
       <div id="catalogo-grid" class="grid"></div>
     </section>
 
+    <section id="secciones" class="section section-secciones" data-vista-panel="secciones"
+      role="tabpanel" aria-labelledby="tab-secciones">
+      <div class="section-head">
+        <p class="section-eyebrow">Más allá del catálogo</p>
+        <h2 class="section-title">Secciones</h2>
+        <p id="secciones-intro" class="section-desc"></p>
+      </div>
+      <nav id="secciones-nav" class="secciones-nav" aria-label="Secciones temáticas"></nav>
+      <div id="secciones-app" class="secciones"></div>
+      <div class="secciones-cta">
+        <a class="btn btn-gold" href="#catalogo" data-vista-link="catalogo">Ver el catálogo completo →</a>
+      </div>
+    </section>
+
+    <section id="jockey" class="section section-jockey" data-vista-panel="jockey"
+      data-especial-jockey role="tabpanel" aria-labelledby="tab-jockey" hidden>
+      <div class="jockey-hero">
+        <div>
+          <p class="jockey-eyebrow">Especial · 15 de diciembre</p>
+          <h2 class="jockey-title">Día Nacional del Jockey Argentino</h2>
+          <p class="jockey-lead">
+            Una fecha para homenajear a quienes se juegan todo en pocos segundos.
+            El archivo reúne tangos, milongas y valses dedicados a los jinetes que
+            hicieron historia en el turf rioplatense.
+          </p>
+        </div>
+        <div class="jockey-fecha" aria-label="15 de diciembre">
+          <span class="jockey-fecha-dia">15</span>
+          <span class="jockey-fecha-mes">diciembre</span>
+          <span id="jockey-countdown" class="jockey-countdown"></span>
+        </div>
+      </div>
+
+      <div class="jockey-hazana">
+        <h3 class="jockey-subtitle">La hazaña que dio origen a la fecha</h3>
+        <p>
+          El 15 de diciembre de 1957, en el Hipódromo Independencia de Rosario,
+          el jockey <strong>Ángel Oscar Baratucci</strong> ganó las ocho carreras
+          del programa. La marca quedó en el Libro de los Récords Guinness y, desde
+          2012, la Cámara de Diputados de la Nación instituyó esa fecha como
+          Día Nacional del Jockey Argentino.
+        </p>
+      </div>
+
+      <div class="jockey-bloque">
+        <h3 class="jockey-subtitle">Obra destacada</h3>
+        <div id="jockey-destacada" class="jockey-destacada"></div>
+      </div>
+
+      <div class="jockey-bloque">
+        <h3 class="jockey-subtitle">Para escuchar en su homenaje</h3>
+        <p class="jockey-bloque-intro">
+          Una selección de grabaciones del archivo dedicadas a jockeys y a sus apodos.
+          Cada tarjeta abre la ficha completa con el reproductor.
+        </p>
+        <div id="jockey-audios" class="jockey-audios"></div>
+      </div>
+
+      <div class="jockey-bloque">
+        <div class="jockey-bloque-head">
+          <div>
+            <h3 class="jockey-subtitle">Jockeys y personajes del archivo</h3>
+            <p class="jockey-bloque-intro">
+              Leguisamo, Arcuri, Menini, los Torterolo y otros nombres que quedaron
+              impresos en las portadas de las partituras.
+            </p>
+          </div>
+          <button id="jockey-ver-seccion" class="jockey-link" type="button">
+            Ver la sección completa →
+          </button>
+        </div>
+        <div id="jockey-jockeys-grid" class="tema-grid"></div>
+      </div>
+    </section>
+
     <section id="acerca" class="section section-alt">
       <div class="section-head">
         <h2 class="section-title">Acerca de</h2>
       </div>
       <div class="about">
         <p>
-          Este archivo reúne <strong>104 obras</strong> vinculadas al mundo del
+          Este archivo reúne <strong id="about-count">178</strong> obras vinculadas al mundo del
           turf: partituras, tangos, milongas y valses compuestos entre las
           primeras décadas del siglo XX y mediados del siglo XX para conmemorar
           a los caballos, jockeys, entrenadores y propietarios que dieron

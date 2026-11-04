@@ -1,0 +1,402 @@
+{
+  "intro": "El catálogo reúne partituras que nacieron del cruce entre el hipódromo y el pentagrama. Estas secciones reúnen, ordenados por tema, los caballos, jockeys, frases, carreras y studs que aparecen en las portadas y en las letras, con enlaces a las obras del archivo.",
+  "secciones": [
+    {
+      "id": "caballos",
+      "titulo": "Caballos",
+      "subtitulo": "Los cracks que llegaron al pentagrama",
+      "intro": "El turf bautizó a sus campeones y el tango los convirtió en personajes. Muchas portadas no ilustran una carrera cualquiera: reproducen al caballo, su stud o el momento de una victoria. Esta sección reúne a los ejemplares que dan título a las obras del archivo y explica por qué su nombre quedó impreso en una partitura.",
+      "items": [
+        {
+          "nombre": "Botafogo",
+          "etiqueta": "El crack de Diego de Alvear",
+          "meta": "Purasangre · década de 1910",
+          "texto": "Botafogo fue el caballo insignia de Diego de Alvear y uno de los grandes ídolos del turf rioplatense de la década de 1910. Sus campañas en Palermo y Maroñas lo volvieron un nombre popular, y su fama llegó a las partituras: el archivo conserva el tango de Pedro M. Peirano dedicado a su propietario y el «Botafogo for ever» de Alberto Gambino, primer tango del compositor, que reproduce al caballo en la pista y a la multitud en las tribunas.",
+          "obras": ["Botafogo", "Botafogo for ever"]
+        },
+        {
+          "nombre": "Yatasto",
+          "etiqueta": "El campeón que canta en primera persona",
+          "meta": "Caballo · mediados del siglo XX",
+          "texto": "Yatasto es uno de los caballos más cantados del archivo: inspira «A Yatasto», la milonga «Yatasto», «¡Yatasto Up!» y la «Milonga para Yatasto». En la letra mecanografiada el propio caballo toma la palabra —«Yo soy Yatasto señores... vengo de nuevo a las pistas con mi nombre de campeón»— y nombra a su jockey, J. Contreras, al cuidador Ojeda y a Leguisamo, además de evocar a otros cracks como Botafogo, Mineral y Macon.",
+          "obras": ["A Yatasto", "Yatasto", "¡Yatasto Up!", "Milonga para Yatasto"]
+        },
+        {
+          "nombre": "Perseus",
+          "etiqueta": "El nombre de la mitología griega",
+          "meta": "Caballo · primera mitad del siglo XX",
+          "texto": "Perseus lleva un nombre de raíz griega, habitual en la cría de purasangres, y aparece en el archivo con una partitura que conserva grabación. La ficha no ha podido documentar con precisión su campaña ni el origen de la dedicatoria, pero el título lo inscribe en esa costumbre de bautizar a los caballos con nombres cultos y extranjeros.",
+          "obras": ["Perseus"]
+        },
+        {
+          "nombre": "Pingo de Oro",
+          "etiqueta": "El caballo de oro del lunfardo",
+          "meta": "Caballo · tango de 1948",
+          "texto": "«Pingo» es el lunfardo clásico para el caballo de carreras, y «Pingo de Oro» juega con esa imagen de ejemplar valioso. El tango de Luis Aira y Enrique Cotone se imprimió el 10 de mayo de 1948 y su portada reproduce la fotografía de Francisco Canaro, «rey del tango». La relación exacta del título con el dedicatario no ha podido precisarse.",
+          "obras": ["Pingo de Oro"]
+        },
+        {
+          "nombre": "Telescópico",
+          "etiqueta": "Un título sin vínculo hípico confirmado",
+          "meta": "Caballo o nombre simbólico · tango de García Dávila y Valotta",
+          "texto": "El tango de C. García Dávila y José R. Valotta anuncia en su portada que fue grabado en Discos BE por Víctor D'Amario y su Orquesta Típica, aunque esa grabación no se ha localizado en línea. No ha podido establecerse un vínculo hípico preciso del título, por eso la obra sigue sin clasificar en el catálogo.",
+          "obras": ["Telescópico"]
+        },
+        {
+          "nombre": "Melgarejo",
+          "etiqueta": "Dos tangos para un mismo nombre",
+          "meta": "Caballo · dedicado a Rodolfo Newbery",
+          "texto": "Melgarejo es un nombre vinculado al turf y da título a dos obras distintas del archivo: una de José L. Visca y otra de N. Mónaco, editada por Luis Filardi. Ambas están dedicadas al sportman Rodolfo Newbery, lo que confirma que no son copias de una misma partitura sino dos composiciones homónimas.",
+          "obras": ["Melgarejo"]
+        },
+        {
+          "nombre": "Homero",
+          "etiqueta": "El homenaje a Juan José Rodríguez Silva",
+          "meta": "Caballo · tango de Roberto Firpo",
+          "texto": "Roberto Firpo incluyó a Homero en su abundante catálogo y conserva grabaciones instrumentales de la década de 1910. Las dos ediciones del archivo, con la misma placa 5082 de Breyer Hnos., revelan que la obra está dedicada al sportman don Juan José Rodríguez Silva y que su portada ilustra a tres jockeys en plena carrera.",
+          "obras": ["Homero"]
+        },
+        {
+          "nombre": "Mineral",
+          "etiqueta": "El crack del Alerta",
+          "meta": "Caballo · grabación de 1931",
+          "texto": "El tango milonga de Pedro M. Maffia, con letra del propio compositor, celebra al caballo Mineral, «crack del Alerta». La portada invita a pedir la obra en discos Columbia por la orquesta Maffia y la grabación se registró el 13 de noviembre de 1931 con la voz de Rafael Cisca. El audio del archivo corresponde a esa grabación.",
+          "obras": ["Mineral"]
+        },
+        {
+          "nombre": "Lunático",
+          "etiqueta": "Un anuncio discográfico sin grabación localizada",
+          "meta": "Caballo · tango de Barbieri y Cárdenas",
+          "texto": "La portada del tango de Guillermo D. Barbieri y Eugenio Cárdenas anuncia a Gardel y Razzano, pero la investigación no ha podido confirmar esa grabación, hoy probablemente perdida. Lunático queda así como un caso donde el documento gráfico promete un registro sonoro que no llegó a conservarse.",
+          "obras": ["Lunático"]
+        },
+        {
+          "nombre": "Penny Post",
+          "etiqueta": "El caballo de la fotografía con el número 3",
+          "meta": "Caballo · dos obras homónimas",
+          "texto": "Penny Post es el protagonista de dos obras del archivo: el tango de Oscar Arona y Enrique P. Maroni y el «Crack Penny Post» de Benito R. Atella. La portada del primero reproduce la fotografía del caballo montado con su número 3, y el segundo lo consagra explícitamente como crack.",
+          "obras": ["Penny Post", "Crack Penny Post"]
+        },
+        {
+          "nombre": "Tiny",
+          "etiqueta": "El campeón de Joaquín Gorina",
+          "meta": "Caballo · temporada 1919",
+          "texto": "El tango milonga de Julio De Caro y Pedro Maffia está dedicado a Joaquín Gorina «con motivo de los triunfos obtenidos con su crack Tiny, vencedor de los grandes premios de la temporada 1919». La portada conserva la anotación manuscrita «86.522 record», y el mismo caballo inspira «Tiny al Freno» de Gregorio B. Sá, dedicado al Gran Premio Nacional de 1919.",
+          "obras": ["Tiny", "Tiny al Freno"]
+        },
+        {
+          "nombre": "Palospavos",
+          "etiqueta": "El color oscuro del caballo",
+          "meta": "Pelaje · dos obras homónimas",
+          "texto": "«Palospavos» no es el nombre de un caballo sino el pelaje oscuro del animal en la jerga del turf. El archivo conserva dos obras con ese título: el tango para piano de S. H. Matos Rodríguez, dedicado a Saturnino J. Unzué, y la edición de Miguel La Salvia publicada por M. A. Trebino, dedicada a Juan Torterolo. Cambian autor, dedicatoria y edición.",
+          "obras": ["Palospavos"]
+        },
+        {
+          "nombre": "El Alazán",
+          "etiqueta": "El color del caballo hecho tango",
+          "meta": "Pelaje · tango de Alpidio Fernández",
+          "texto": "«Alazán» designa en la jerga del turf al caballo de pelaje rojizo, y el estudio de Crespi y Pinzón recoge la dedicatoria impresa: «Dedico este humilde recuerdo al señor José Morales en testimonio del aprecio que me merece». Las fuentes atribuyen la obra a Alpidio Fernández, aunque el catálogo original no conservaba el autor.",
+          "obras": ["El Alazán"]
+        },
+        {
+          "nombre": "Reina de Saba",
+          "etiqueta": "El nombre bíblico en el turf",
+          "meta": "Yegua o caballo · tango de Rosendo Mendizábal",
+          "texto": "Rosendo Mendizábal, autor de «El entrerriano», firmó este tango dedicado al señor Federico Sívori. La edición publicada por Rivarola figura con letra de «Nihil» y fue grabada por Roberto Firpo. El nombre evoca a la reina bíblica, una elección habitual para yeguas de carrera.",
+          "obras": ["Reina de Saba"]
+        },
+        {
+          "nombre": "Moloch",
+          "etiqueta": "El salvador del Honor Nacional",
+          "meta": "Caballo · tango de Victorio Pierre",
+          "texto": "Victorio Pierre dedicó este tango a Ignacio Correas, propietario y criador del caballo Moloch, «salvador del Honor Nacional», y al entrenador P. Zanzottera y al jockey F. Arcuri. La portada ilustra la escena de la pista dentro de una herradura, uno de los motivos gráficos más repetidos del repertorio hípico.",
+          "obras": ["Moloch"]
+        }
+      ]
+    },
+    {
+      "id": "jockeys",
+      "titulo": "Jockeys y personajes",
+      "subtitulo": "Los nombres que montaron la fama",
+      "intro": "Detrás de cada caballo hubo un jockey, un entrenador o un propietario que quedó en la dedicatoria. El archivo conserva tangos dedicados a figuras del turf por su talento, por una victoria memorable o simplemente por amistad. Estos son los personajes que aparecen con más fuerza en las portadas.",
+      "items": [
+        {
+          "nombre": "Irineo Leguisamo",
+          "etiqueta": "El jockey más celebrado del Río de la Plata",
+          "meta": "Jockey uruguayo-argentino · 1903-1985",
+          "texto": "Leguisamo fue el jockey más grande de su tiempo y una presencia constante en el cancionero hípico. Ganó 144 carreras en su mejor temporada, 1944; obtuvo diez veces el Gran Premio Carlos Pellegrini y siete el Gran Premio Jockey Club, además de once Copas de Oro y dieciocho Pollas de Potrillos o Potrancas. Fue amigo de Carlos Gardel, a quien conoció en el Hipódromo de Maroñas, y su nombre inspiró «Leguisamo Solo!», «¡Paralo Legui!», «¡Legui Viejo!», «Salvame, Legui», «Volvio Leguisamo» y «Mereces un Monumento».",
+          "obras": ["Leguisamo Solo!", "¡Paralo Legui!", "¡Legui Viejo!", "Salvame, Legui", "Volvio Leguisamo", "Mereces un Monumento"]
+        },
+        {
+          "nombre": "Francisco Arcuri",
+          "etiqueta": "El jockey de los homenajes",
+          "meta": "Jockey",
+          "texto": "Francisco Arcuri aparece como dedicatario en dos obras del archivo: el tango-milonga «Art Nouveau» de Fausto Frontera, que lo homenajea desde la portada, y «Moloch» de Victorio Pierre, donde figura junto al propietario Ignacio Correas y al entrenador P. Zanzottera. Su nombre permite seguir una red de dedicatorias que unía a jockeys, propietarios y compositores.",
+          "obras": ["Art nouveau", "Moloch"]
+        },
+        {
+          "nombre": "Luis P. Menini",
+          "etiqueta": "El jockey del «Viejo Pillo»",
+          "meta": "Jockey",
+          "texto": "El tango «Viejo Pillo» de Pablo Laise está dedicado al sportman Ernesto Dufour, al entrenador Juan Lapistoy y al jockey Luis P. Menini. La dedicatoria múltiple es típica de las partituras de turf: una misma obra celebraba a la vez al propietario, al entrenador y al jinete que hacían posible la victoria.",
+          "obras": ["Viejo Pillo"]
+        },
+        {
+          "nombre": "Raimundo Rivero",
+          "etiqueta": "El jockey del Stud La Brisa",
+          "meta": "Jockey",
+          "texto": "Raimundo Rivero es el jockey homenajeado en «Sablazo» de Domingo Bramano, dedicado a los propietarios del Stud La Brisa, y vuelve a aparecer en «Woodman». Su figura muestra cómo el jockey podía convertirse en el rostro visible de un stud y en el destinatario natural de la partitura.",
+          "obras": ["Sablazo", "Woodman"]
+        },
+        {
+          "nombre": "Domingo Torterolo",
+          "etiqueta": "El eximio jockey sudamericano",
+          "meta": "Jockey",
+          "texto": "El tango «Gran Muñeca» de Alfredo A. Bevilacqua está dedicado al «eximio Jockey sudamericano Domingo Torterolo». La ficha recuerda además que Torterolo fue el jinete de la yegua Ocurrencia en su victoria en el Gran Premio Carlos Pellegrini, uno de los grandes clásicos del calendario.",
+          "obras": ["Gran Muñeca"]
+        },
+        {
+          "nombre": "Juan Torterolo",
+          "etiqueta": "El crack de los entrenadores",
+          "meta": "Entrenador",
+          "texto": "La edición de «Palospavos» de Miguel La Salvia está dedicada al «crack de los entrenadores Juan Torterolo». La figura del entrenador aparece con menos frecuencia que la del jockey, pero cuando lo hace confirma que la partitura homenajeaba a toda la cadena de trabajo que sostenía a un caballo de carrera.",
+          "obras": ["Palospavos"]
+        },
+        {
+          "nombre": "Juan Ceraño",
+          "etiqueta": "El jockey de Augusta",
+          "meta": "Jockey · carrera de 1917",
+          "texto": "El tango «Augusta» de M. F. Alfieri conmemora la carrera ganada el 1.º de julio de 1917 por Augusta, hija de Druid e Isolina, con Juan Ceraño de jockey y José Ghigliolti de entrenador. La obra figura fechada en 1916 en los catálogos, aunque la carrera que celebra es de 1917, un detalle que la ficha deja señalado.",
+          "obras": ["Augusta"]
+        },
+        {
+          "nombre": "J. Contreras",
+          "etiqueta": "El jockey de Yatasto",
+          "meta": "Jockey",
+          "texto": "La milonga «Yatasto» menciona a J. Contreras como jockey del caballo, junto al cuidador Ojeda y al piloto Quinteros como «mi monta oficial». La letra convierte al equipo de trabajo del caballo en parte de la historia cantada, un rasgo poco frecuente en el repertorio de turf.",
+          "obras": ["Yatasto"]
+        },
+        {
+          "nombre": "Aníbal Etchart",
+          "etiqueta": "Un apellido ligado a las carreras",
+          "meta": "Personaje del turf",
+          "texto": "Aníbal Etchart da título a un tango del archivo sin autor identificado. El apellido está muy vinculado a las carreras argentinas y uruguayas, y el nombre puede corresponder a un jockey, a un caballo o a una persona allegada al ambiente. La ficha queda abierta a la espera de documentación más precisa.",
+          "obras": ["Anibal Etchart"]
+        },
+        {
+          "nombre": "Los apodos del turf",
+          "etiqueta": "El Zurdo, el Jockey del Bosque, Manos de Seda",
+          "meta": "Tradición del apodo",
+          "texto": "El turf fue una usina de apodos, y el tango los adoptó como títulos: «El Zurdo», «El Jockey del Bosque» y «Manos de Seda» son ejemplos de esa costumbre de nombrar al jinete por un rasgo físico, un origen o una habilidad. Muchas veces el apodo reemplazaba al nombre y se volvía la única forma en que el público recordaba a un personaje.",
+          "obras": ["El Zurdo", "El Jockey del Bosque", "Manos de Seda"]
+        }
+      ]
+    },
+    {
+      "id": "frases",
+      "titulo": "Frases célebres del turf",
+      "subtitulo": "Del hipódromo a la letra del tango",
+      "intro": "El turf creó un vocabulario propio y el tango lo llevó al papel. Algunas de estas frases nacieron en la pista o en la tribuna; otras son títulos de tangos que se volvieron parte del habla popular. Aquí se explica qué significan y con qué obras del archivo se relacionan.",
+      "items": [
+        {
+          "nombre": "«Leguisamo solo»",
+          "etiqueta": "El elogio de la superioridad",
+          "meta": "Frase nacida de un tango de 1925",
+          "texto": "Modesto Papavero compuso el tango el domingo 15 de junio de 1925, tras presenciar el triunfo del caballo Rebenque montado por Leguisamo en Palermo. Esa misma noche Tita Merello lo estrenó en la revista «En la raya lo esperamos», en el Teatro Bataclán. La frase «Leguisamo solo» resume la idea de un jockey tan superior que corre sin rivales, y Carlos Gardel la llevó al disco en dos oportunidades.",
+          "obras": ["Leguisamo Solo!"]
+        },
+        {
+          "nombre": "«¡Paralo, Legui!»",
+          "etiqueta": "La súplica de los rivales",
+          "meta": "Expresión de tribuna",
+          "texto": "Cuando Leguisamo se escapaba en punta, la tribuna y los rivales pedían que alguien lo detuviera. El tango «¡Paralo Legui!» de Amable H. Botti recoge esa súplica y la convierte en título. La frase condensa la mezcla de admiración y desesperación que despertaba un jockey dominante.",
+          "obras": ["¡Paralo Legui!"]
+        },
+        {
+          "nombre": "«Salvame, Legui»",
+          "etiqueta": "El pedido de auxilio",
+          "meta": "Frase de tango",
+          "texto": "«Salvame, Legui» es una variante más íntima del mismo culto: ya no se le pide que gane, sino que salve la apuesta o la jornada. El tango del archivo, sin autor identificado, usa el nombre del jockey como una invocación, casi como un santoral del turf.",
+          "obras": ["Salvame, Legui"]
+        },
+        {
+          "nombre": "«¡Vamos Topo todavía!»",
+          "etiqueta": "El grito de aliento",
+          "meta": "Frase de tribuna",
+          "texto": "«¡Vamos Topo todavía!» es el aliento a un caballo o a un jockey apodado Topo, con el «todavía» que promete que aún queda resto. El tango homónimo del archivo convierte el grito de la tribuna en título y conserva esa mezcla de urgencia y confianza que solo se escucha en la recta final.",
+          "obras": ["¡Vamos Topo Todavia!"]
+        },
+        {
+          "nombre": "«Mereces un monumento»",
+          "etiqueta": "La consagración popular",
+          "meta": "Frase de homenaje",
+          "texto": "La fórmula «mereces un monumento» es típica de los tangos homenaje a una persona o un caballo. No habla de un monumento material sino del reconocimiento de la afición: el ídolo ya no necesita ganar más, el público le debe un recuerdo permanente. El tango del archivo la eleva a título.",
+          "obras": ["Mereces un Monumento"]
+        },
+        {
+          "nombre": "«A cobrar»",
+          "etiqueta": "La frase del apostador",
+          "meta": "Jerga de las apuestas",
+          "texto": "«A cobrar» es la orden del apostador cuando su caballo entra primero: ir a la caja a retirar las ganancias. El tango de Antonio Helú la usa como título y resume la lógica del turf como espacio de apuesta, donde la música celebra tanto la hazaña del caballo como el acierto del que confió en él.",
+          "obras": ["A Cobrar"]
+        },
+        {
+          "nombre": "«Una fija»",
+          "etiqueta": "La apuesta que no podía fallar",
+          "meta": "Jerga de las apuestas",
+          "texto": "«Una fija» era, en la jerga del turf, la apuesta segura, el caballo que no debía perder. El tango del archivo toma esa expresión y la convierte en título, con toda la ironía que el turf le pone a la certeza: en las carreras, la fija también se cae.",
+          "obras": ["Una Fija"]
+        },
+        {
+          "nombre": "«El tapado»",
+          "etiqueta": "El caballo que nadie vio venir",
+          "meta": "Jerga de las apuestas",
+          "texto": "El «tapado» es el caballo que corre sin figuración pública y sorprende con un triunfo que nadie apostó. La obra documentada más cercana es «El tapao» de Leopoldo Thompson, y la ficha del archivo advierte que el título pudo leerse de forma imprecisa. La imagen del tapado sigue siendo una de las más fértiles del turf.",
+          "obras": ["El Tapado"]
+        },
+        {
+          "nombre": "«Palospavos»",
+          "etiqueta": "El color oscuro del caballo",
+          "meta": "Jerga del pelaje",
+          "texto": "«Palospavos» designa en la jerga del turf el pelaje oscuro del caballo. La palabra tiene la fuerza de un color y de un destino: el caballo de pelo oscuro, el que se distingue a simple vista en la pista. Dos obras homónimas del archivo la llevan como título.",
+          "obras": ["Palospavos"]
+        },
+        {
+          "nombre": "«Pingo»",
+          "etiqueta": "El caballo en lunfardo",
+          "meta": "Lunfardo",
+          "texto": "«Pingo» es el lunfardo clásico para el caballo de carreras, y de ahí sale «Pingo de Oro», el título que asocia al animal con el oro y el premio. La palabra aparece en letras, títulos y conversaciones de tribuna, y es una de las huellas más claras del turf en el habla rioplatense.",
+          "obras": ["Pingo de Oro"]
+        },
+        {
+          "nombre": "«Crack»",
+          "etiqueta": "El campeón absoluto",
+          "meta": "Jerga del turf",
+          "texto": "«Crack» es la palabra que el turf usa para designar a un campeón, y «El Crack de los Cracks» lleva la jerarquía al extremo. El término pasó del hipódromo al deporte y a la vida cotidiana: se puede ser crack en el fútbol, en el tango o en cualquier oficio.",
+          "obras": ["El Crack de los Cracks"]
+        },
+        {
+          "nombre": "«Dale Pulpo»",
+          "etiqueta": "El grito al caballo de turno",
+          "meta": "Expresión de tribuna",
+          "texto": "«Dale Pulpo» es una expresión coloquial de aliento, sin equivalente claro en el léxico hípico, que el tango del archivo adopta como título. Como tantas frases de tribuna, funciona por el tono más que por el significado literal: es la voz del que sigue la carrera desde la baranda.",
+          "obras": ["Dale Pulpo"]
+        }
+      ]
+    },
+    {
+      "id": "carreras",
+      "titulo": "Carreras y apuestas",
+      "subtitulo": "El vocabulario de la pista",
+      "intro": "Una parte importante del archivo no homenajea a un caballo ni a un jockey, sino al lenguaje de las carreras: la apuesta, el clásico, la recta final, el favorito. Estas obras permiten reconstruir el vocabulario con el que el turf nombraba sus emociones y sus negocios.",
+      "items": [
+        {
+          "nombre": "La polla",
+          "etiqueta": "Competencia y apuesta colectiva",
+          "meta": "Término de turf",
+          "texto": "La «polla» designa a la vez la competencia de potrillos y la apuesta colectiva que reúne a varios jugadores. El tango «La Polla» de Francisco Canaro, compuesto hacia 1915, recibió años después letra de Luis César Amadori y se transformó en el célebre «Madreselva»: el cambio de título desplazó el vocabulario hípico original.",
+          "obras": ["La Polla"]
+        },
+        {
+          "nombre": "El doblete",
+          "etiqueta": "Ganar dos veces en una jornada",
+          "meta": "Término de turf",
+          "texto": "El «doblete» puede evocar el hecho de ganar dos carreras en una misma jornada, y el tango de Miguel Padula está dedicado a un grupo de amigos del ambiente. La palabra pertenece a esa zona del turf donde la hazaña deportiva y la apuesta se vuelven indistinguibles.",
+          "obras": ["El Doblete"]
+        },
+        {
+          "nombre": "La redoblona",
+          "etiqueta": "La apuesta que multiplica",
+          "meta": "Término de apuestas",
+          "texto": "La «redoblona» remite a la jerga militar, a la carga de la caballería y al redoble de tambores, pero también funcionó como nombre de caballos y como apuesta que multiplica las ganancias. El archivo conserva «La Redoblona» con grabación, aunque sin autor identificado.",
+          "obras": ["La Redoblona"]
+        },
+        {
+          "nombre": "Siete y medio",
+          "etiqueta": "El número de la suerte",
+          "meta": "Término de apuestas",
+          "texto": "«Siete y Medio» es el título de un tango de M. F. Alfieri, el mismo autor de «Augusta», y pertenece al grupo de partituras que toman el vocabulario de las apuestas y los números para nombrar una obra. La ficha lo mantiene entre las piezas sin clasificación temática cerrada.",
+          "obras": ["Siete y Medio"]
+        },
+        {
+          "nombre": "El tapado",
+          "etiqueta": "La sorpresa de la carrera",
+          "meta": "Término de apuestas",
+          "texto": "El «tapado» es el caballo sin figuración pública que sorprende a todos. La obra del archivo quedó vinculada a «El tapao» de Leopoldo Thompson, y la diferencia de una sola letra obliga a revisar el original antes de cerrar el título.",
+          "obras": ["El Tapado"]
+        },
+        {
+          "nombre": "El favorito",
+          "etiqueta": "El que todos juegan",
+          "meta": "Término de apuestas",
+          "texto": "El favorito es el caballo que la mayoría elige y el que carga con la presión de la tribuna. El tango de Francisco Canaro, editado por Atlanta en 1916, pertenece a la etapa en que el compositor fijaba las bases de la orquesta típica y llevaba al disco el vocabulario del hipódromo.",
+          "obras": ["El Favorito"]
+        },
+        {
+          "nombre": "A la vuelta",
+          "etiqueta": "El tramo lejano de la pista",
+          "meta": "Término de carrera",
+          "texto": "«A la vuelta» alude al tramo de la pista que queda lejos de la tribuna, donde la carrera se define fuera de la vista del público. El tango de Hugo Matienzo conserva una grabación muy temprana, de 1906, y es una de las piezas más antiguas del archivo.",
+          "obras": ["A la Vuelta"]
+        },
+        {
+          "nombre": "La recta final",
+          "etiqueta": "Donde se decide todo",
+          "meta": "Término de carrera",
+          "texto": "La recta final es el último tramo de la pista, donde se deciden las carreras. El tango documentado es de Antonio Romano y Javier Mossa, y su dedicatoria a Luis Pozzi, Juan Podestá y Francisco Ledda vuelve a mostrar la red de amistades que sostenía la música de turf.",
+          "obras": ["La Recta Final"]
+        },
+        {
+          "nombre": "El clásico y el derby",
+          "etiqueta": "Las carreras de mayor prestigio",
+          "meta": "Categorías de carrera",
+          "texto": "En el turf argentino, «clásico» designa las grandes carreras del calendario, y «derby» evoca la prueba de mayor prestigio internacional. Los tangos «El Clásico» de Carlos Hernani Macchi y «El Derby» de D. Guerrieri toman esos nombres para hablar de la carrera como acontecimiento social.",
+          "obras": ["El Clásico", "El Derby"]
+        }
+      ]
+    },
+    {
+      "id": "studs",
+      "titulo": "Studs e instituciones",
+      "subtitulo": "Los dueños, los caballos y el club",
+      "intro": "Un stud es la caballeriza donde se crían y entrenan los caballos de carrera; el Jockey Club es la institución que organizó el turf durante más de un siglo. Las partituras dedicadas a studs, propietarios y clubes muestran cómo el mundo de las carreras se organizaba en redes de criadores, entrenadores y jockeys.",
+      "items": [
+        {
+          "nombre": "El Jockey Club",
+          "etiqueta": "La institución del turf argentino",
+          "meta": "Fundado en 1882",
+          "texto": "El Jockey Club de Buenos Aires fue fundado en 1882 por Carlos Pellegrini, cuando el turf empezaba a organizarse como industria de ocio. El Hipódromo de Palermo fue su escenario principal, y el Gran Premio Jockey Club se convirtió en uno de los clásicos de mayor prestigio del calendario. El tango «Jockey Club» de P. Rafaelli (h) toma el nombre de la institución.",
+          "obras": ["Jockey Club"]
+        },
+        {
+          "nombre": "El stud",
+          "etiqueta": "La caballeriza como mecenas",
+          "meta": "Organización de la cría",
+          "texto": "El stud reúne al propietario, al entrenador y a los caballos bajo un mismo nombre, y muchas portadas lo homenajean directamente. «Buen Ojo» de José L. Visca, «Moloch» de Victorio Pierre y «Acrobata» de Horacio Mackintosh, dedicado «Al Stud Indecis», muestran cómo el stud se volvía una marca visible en la partitura.",
+          "obras": ["Buen Ojo", "Moloch", "Acrobata"]
+        },
+        {
+          "nombre": "Palermo y Maroñas",
+          "etiqueta": "Los dos grandes escenarios",
+          "meta": "Hipódromos",
+          "texto": "Palermo, en Buenos Aires, y Maroñas, en Montevideo, fueron los grandes escenarios del turf rioplatense. Los caballos que triunfaban en ambos adquirían fama continental, y esa fama se traducía en tangos. «Tiny», «Botafogo» y «Yatasto» son algunos de los nombres que circularon por esas pistas.",
+          "obras": ["Tiny", "Botafogo", "Yatasto"]
+        },
+        {
+          "nombre": "El Gran Premio Carlos Pellegrini",
+          "etiqueta": "La carrera de las carreras",
+          "meta": "Clásico del calendario",
+          "texto": "El Gran Premio Carlos Pellegrini es una de las pruebas más importantes del turf argentino. La ficha de «Gran Muñeca» recuerda que Domingo Torterolo fue el jinete de la yegua Ocurrencia en su victoria en ese premio, y «¡Yatasto Up!» cierra su letra con la imagen de «un Pellegrini inmortal».",
+          "obras": ["Gran Muñeca", "¡Yatasto Up!"]
+        },
+        {
+          "nombre": "Los studs en las portadas",
+          "etiqueta": "Propietarios que firmaban la música",
+          "meta": "Dedicatorias",
+          "texto": "Las portadas de las partituras de turf están llenas de dedicatorias a propietarios y studs: «Sablazo» homenajea al Stud La Brisa, «Bubalcó» y «Sarraceno» mencionan studs en su documentación, y «Mangazul» está dedicado al Stud Argentino de los señores Mathet. Esa costumbre convierte a la partitura en un documento de la sociabilidad hípica.",
+          "obras": ["Sablazo", "Bubalcó", "Sarraceno", "Mangazul"]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1792 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fichas para completar — Tangos y Partituras del Turf</title>
+<style>
+  :root { --burdeos:#6b1422; --burdeos-dark:#4a0d17; --crema:#f3e8cf; --crema-dark:#dcc9a3; --dorado:#c9a24b; --tinta:#2b2018; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: Georgia, 'Times New Roman', serif; color:var(--tinta); background:#efe2c4; line-height:1.5; }
+  .barra { position:sticky; top:0; z-index:10; display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; justify-content:center; padding:.8rem 1rem; background:linear-gradient(180deg,var(--burdeos-dark),var(--burdeos)); border-bottom:2px solid var(--dorado); }
+  .barra button { font:inherit; font-size:.9rem; padding:.45rem 1rem; border-radius:3px; border:1px solid var(--dorado); background:var(--crema); color:var(--burdeos-dark); cursor:pointer; }
+  .barra button:hover { background:var(--dorado); color:#fff; }
+  .barra .estado { color:var(--crema); font-size:.8rem; font-style:italic; }
+  .hoja { max-width:960px; margin:0 auto; padding:2rem 1.4rem 4rem; }
+  .intro { background:#fbf5e6; border:1px solid var(--crema-dark); border-left:5px solid var(--dorado); padding:1.2rem 1.4rem; margin-bottom:1.6rem; }
+  .intro h1 { margin:0 0 .4rem; font-size:1.6rem; color:var(--burdeos); }
+  .intro p { margin:.35rem 0; font-size:.94rem; }
+  .intro .campos-colab { display:flex; flex-wrap:wrap; gap:1rem; margin-top:.8rem; }
+  .intro .campos-colab label { flex:1 1 220px; font-size:.85rem; }
+  .intro .campos-colab input { width:100%; font:inherit; padding:.35rem .5rem; border:1px solid var(--crema-dark); background:#fff; }
+  .ficha { background:#fbf5e6; border:1px solid var(--crema-dark); border-top:4px solid var(--dorado); border-radius:3px; padding:1.1rem 1.2rem 1.3rem; margin-bottom:1.4rem; page-break-inside:avoid; break-inside:avoid; }
+  .ficha-head { display:flex; gap:1rem; align-items:flex-start; }
+  .ficha-cover { flex:0 0 120px; }
+  .ficha-cover img { width:120px; height:160px; object-fit:contain; background:#fff; border:1px solid var(--crema-dark); display:block; }
+  .ficha-id { flex:1; min-width:0; }
+  .ficha-id h2 { margin:0; font-size:1.25rem; color:var(--burdeos); }
+  .ficha-autor { margin:.25rem 0 0; font-size:.85rem; }
+  .ficha-motivo { margin:.3rem 0 0; font-size:.8rem; color:var(--burdeos); font-style:italic; }
+  .ficha-ref { margin-top:.45rem; font-size:.8rem; }
+  .ficha-ref summary { cursor:pointer; color:var(--burdeos); }
+  .ficha-ref p { margin:.35rem 0 0; padding:.5rem .6rem; background:#fff8e9; border-left:3px solid var(--crema-dark); font-size:.8rem; }
+  .ficha-campos { display:grid; grid-template-columns:1fr 1fr; gap:.65rem 1rem; margin-top:.9rem; }
+  .campo { display:flex; flex-direction:column; gap:.18rem; font-size:.8rem; }
+  .campo-ancho { display:flex; flex-direction:column; gap:.18rem; font-size:.8rem; margin-top:.7rem; }
+  .campo-label { font-size:.72rem; text-transform:uppercase; letter-spacing:.8px; color:var(--burdeos); opacity:.85; }
+  .campo input, .campo textarea, .campo-ancho textarea { font:inherit; font-size:.85rem; color:var(--tinta); padding:.4rem .5rem; border:1px solid var(--crema-dark); background:#fffdf7; width:100%; resize:vertical; }
+  .campo textarea { line-height:1.55; }
+  .checks { display:flex; flex-wrap:wrap; gap:.4rem 1rem; padding:.3rem 0 .1rem; }
+  .check { font-size:.8rem; display:inline-flex; align-items:center; gap:.3rem; }
+  .pie { margin-top:2rem; text-align:center; font-size:.78rem; color:#7a6a55; }
+  @media (max-width:640px) {
+    .ficha-head { flex-direction:column; }
+    .ficha-cover img { width:100%; max-width:220px; height:auto; }
+    .ficha-campos { grid-template-columns:1fr; }
+  }
+  @media print {
+    @page { size:A4; margin:14mm 13mm; }
+    body { background:#fff; }
+    .barra, .no-print { display:none !important; }
+    .hoja { max-width:none; padding:0; }
+    .ficha { break-inside:avoid; page-break-inside:avoid; box-shadow:none; }
+    .intro { break-after:avoid; }
+    .campo input, .campo textarea, .campo-ancho textarea { background:#fff; }
+    textarea { overflow:hidden; }
+    .ficha-ref { display:none; }
+  }
+</style>
+</head>
+<body>
+<div class="barra">
+  <button type="button" onclick="window.print()">Imprimir / Guardar PDF</button>
+  <button type="button" id="guardar">Guardar borrador</button>
+  <button type="button" id="exportar">Descargar respuestas (JSON)</button>
+  <button type="button" id="borrar">Borrar borrador</button>
+  <span class="estado" id="estado"></span>
+</div>
+<div class="hoja">
+  <header class="intro">
+    <h1>Fichas para completar — Archivo de tangos del turf</h1>
+    <p>Este documento reúne las obras del archivo para las que no se pudo confirmar información completa (autor, fecha, dedicatoria o vínculo hípico). La idea es que una persona que conozca el turf complete o corrija los datos con lo que sepa, consulte o vea en la portada.</p>
+    <p><strong>Instrucciones:</strong> escribí en los campos en blanco. Si un dato no se sabe, dejalo vacío o escribí «sin dato». Podés usar el botón <em>Guardar borrador</em> para no perder lo escrito. Al terminar, usá <em>Imprimir / Guardar PDF</em> y enviá el PDF.</p>
+    <div class="campos-colab">
+      <label>Nombre de quien completa <input type="text" data-key="colab:nombre" placeholder="Nombre y apellido"></label>
+      <label>Fecha <input type="text" data-key="colab:fecha" placeholder="dd/mm/aaaa"></label>
+      <label>Contacto / observaciones <input type="text" data-key="colab:contacto" placeholder="Opcional"></label>
+    </div>
+    <p class="no-print" style="font-size:.8rem;margin-top:.7rem"><strong>34 fichas</strong> · Las imágenes son la portada de cada partitura.</p>
+  </header>
+  
+    <article class="ficha" data-idx="0">
+      <div class="ficha-head">
+        <div class="ficha-cover"><img src="imagenes/thumbs/el-7-en-punta.jpg" alt="Portada de El 7 en Punta" loading="lazy"></div>
+        <div class="ficha-id">
+          <h2>El 7 en Punta</h2>
+          <p class="ficha-autor">Autor actual: <strong>sin dato</strong></p>
+          <p class="ficha-motivo">Por qué está en esta lista: Falta autor/compositor documentado</p>
+          <details class="ficha-ref"><summary>Ver ficha actual del archivo</summary><p>El título mezcla un elemento hípico con jerga de las apuestas, pero no se ha encontrado ningún tango documentado con ese nombre en los catálogos de tango ni en el estudio de Crespi y Pinzón sobre las partituras primitivas de turf. Quedan abiertas varias hipótesis: un nombre de caballo, un apodo interno de algúnambi o un título mal leído en la portada. Lo que sí puede sostenerse es que el lenguaje del título pertenece al mundo del turf y que la partitura es un documento de esa sociabilidad hípica más que una obra identificable.</p></details>
+        </div>
+      </div>
+      <div class="ficha-campos">
+        <label class="campo">
+      <span class="campo-label">Autor / compositor</span>
+      <input type="text" data-key="0:autor" value="" placeholder="Nombre y apellido">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Año / fecha estimada</span>
+      <input type="text" data-key="0:anio" value="" placeholder="p. ej. 1918, circa 1920">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Caballo / jockey / personaje / stud</span>
+      <input type="text" data-key="0:homenajeado" value="" placeholder="¿A quién o qué homenajea?">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Título correcto (si difiere)</span>
+      <input type="text" data-key="0:titulo" value="El 7 en Punta" placeholder="Escribí el título tal como figura en la portada">
+    </label>
+      </div>
+      <div class="campo-ancho"><span class="campo-label">Categorías</span><div class="checks"><label class="check"><input type="checkbox" data-key="0:cat:Caballos"> Caballos</label><label class="check"><input type="checkbox" data-key="0:cat:Jockeys y personajes"> Jockeys y personajes</label><label class="check"><input type="checkbox" data-key="0:cat:Studs e instituciones"> Studs e instituciones</label><label class="check"><input type="checkbox" data-key="0:cat:Carreras y apuestas" checked> Carreras y apuestas</label><label class="check"><input type="checkbox" data-key="0:cat:Sin clasificar"> Sin clasificar</label></div></div>
+      <div class="ficha-campos">
+        <label class="campo campo-ancho">
+          <span class="campo-label">Descripción histórica</span>
+          <textarea data-key="0:descripcion" rows="4" placeholder="Historia de la obra, autor, intérprete, datos de la época…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Datos de la portada (dedicatoria, editor, ilustración)</span>
+          <textarea data-key="0:portada" rows="3" placeholder="Copiá textos, dedicatorias, sellos, número de placa…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Grabaciones conocidas / audio</span>
+          <textarea data-key="0:audio" rows="2" placeholder="Sello, año, intérprete, enlace o referencia"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Fuentes y observaciones</span>
+          <textarea data-key="0:fuentes" rows="2" placeholder="Libros, catálogos, archivos, dudas…"></textarea>
+        </label>
+      </div>
+    </article>
+    <article class="ficha" data-idx="1">
+      <div class="ficha-head">
+        <div class="ficha-cover"><img src="imagenes/thumbs/al-final-primero-yo.jpg" alt="Portada de Al Final... ¡Primero Yo!" loading="lazy"></div>
+        <div class="ficha-id">
+          <h2>Al Final... ¡Primero Yo!</h2>
+          <p class="ficha-autor">Autor actual: <strong>sin dato</strong></p>
+          <p class="ficha-motivo">Por qué está en esta lista: Falta autor/compositor documentado · Información histórica sin confirmar</p>
+          <details class="ficha-ref"><summary>Ver ficha actual del archivo</summary><p>El título tiene la forma de un verso de tango canción, con esa construcción retórica de los tangos de Sainz Amador que anteponen una situación de competencia a la afirmación personal. No se localizó ningún registro de esta obra con los datos de autor disponibles, ni aparece en los catálogos de tango ni en el estudio de Crespi y Pinzón sobre las partituras de turf. Sin letra documentada y sin autor identificado, solo puede describirse por su forma: un título que anuncia una rivalidad, dentro de un archivo donde conviven piezas de gran valor documental con otras de atribución incierta.</p></details>
+        </div>
+      </div>
+      <div class="ficha-campos">
+        <label class="campo">
+      <span class="campo-label">Autor / compositor</span>
+      <input type="text" data-key="1:autor" value="" placeholder="Nombre y apellido">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Año / fecha estimada</span>
+      <input type="text" data-key="1:anio" value="" placeholder="p. ej. 1918, circa 1920">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Caballo / jockey / personaje / stud</span>
+      <input type="text" data-key="1:homenajeado" value="" placeholder="¿A quién o qué homenajea?">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Título correcto (si difiere)</span>
+      <input type="text" data-key="1:titulo" value="Al Final... ¡Primero Yo!" placeholder="Escribí el título tal como figura en la portada">
+    </label>
+      </div>
+      <div class="campo-ancho"><span class="campo-label">Categorías</span><div class="checks"><label class="check"><input type="checkbox" data-key="1:cat:Caballos"> Caballos</label><label class="check"><input type="checkbox" data-key="1:cat:Jockeys y personajes"> Jockeys y personajes</label><label class="check"><input type="checkbox" data-key="1:cat:Studs e instituciones"> Studs e instituciones</label><label class="check"><input type="checkbox" data-key="1:cat:Carreras y apuestas" checked> Carreras y apuestas</label><label class="check"><input type="checkbox" data-key="1:cat:Sin clasificar"> Sin clasificar</label></div></div>
+      <div class="ficha-campos">
+        <label class="campo campo-ancho">
+          <span class="campo-label">Descripción histórica</span>
+          <textarea data-key="1:descripcion" rows="4" placeholder="Historia de la obra, autor, intérprete, datos de la época…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Datos de la portada (dedicatoria, editor, ilustración)</span>
+          <textarea data-key="1:portada" rows="3" placeholder="Copiá textos, dedicatorias, sellos, número de placa…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Grabaciones conocidas / audio</span>
+          <textarea data-key="1:audio" rows="2" placeholder="Sello, año, intérprete, enlace o referencia"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Fuentes y observaciones</span>
+          <textarea data-key="1:fuentes" rows="2" placeholder="Libros, catálogos, archivos, dudas…"></textarea>
+        </label>
+      </div>
+    </article>
+    <article class="ficha" data-idx="2">
+      <div class="ficha-head">
+        <div class="ficha-cover"><img src="imagenes/thumbs/el-tapado.jpg" alt="Portada de El Tapado" loading="lazy"></div>
+        <div class="ficha-id">
+          <h2>El Tapado</h2>
+          <p class="ficha-autor">Autor actual: <strong>sin dato</strong></p>
+          <p class="ficha-motivo">Por qué está en esta lista: Falta autor/compositor documentado · Información histórica sin confirmar</p>
+          <details class="ficha-ref"><summary>Ver ficha actual del archivo</summary><p>El catálogo registra «El Tapado», pero la obra documentada más cercana es «El tapao», tango de Leopoldo Thompson, uno de los grandes violinistas de la guardia vieja, con una dedicatoria que el estudio de Crespi y Pinzón recoge textualmente: «Dedicado a mi cuñado José Bonano y a mi amigo Juan Manuel Firpo». Juan Manuel Firpo fue profesor de bandoneón de Osvaldo Fresedo y, junto a Hernani Macchi, Bonano y el propio Thompson, formó parte del cuarteto La Armonía, de modo que la pieza documenta las redes de música y de sangre que sostenían la actividad porteña. Entre «tapao» y «tapado» media una sola letra, así que es muy probable que la portada archivada se haya leído de forma imprecisa al transcribirla. Conviene revisar el original antes de dar por cerrado el título.</p></details>
+        </div>
+      </div>
+      <div class="ficha-campos">
+        <label class="campo">
+      <span class="campo-label">Autor / compositor</span>
+      <input type="text" data-key="2:autor" value="" placeholder="Nombre y apellido">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Año / fecha estimada</span>
+      <input type="text" data-key="2:anio" value="" placeholder="p. ej. 1918, circa 1920">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Caballo / jockey / personaje / stud</span>
+      <input type="text" data-key="2:homenajeado" value="" placeholder="¿A quién o qué homenajea?">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Título correcto (si difiere)</span>
+      <input type="text" data-key="2:titulo" value="El Tapado" placeholder="Escribí el título tal como figura en la portada">
+    </label>
+      </div>
+      <div class="campo-ancho"><span class="campo-label">Categorías</span><div class="checks"><label class="check"><input type="checkbox" data-key="2:cat:Caballos"> Caballos</label><label class="check"><input type="checkbox" data-key="2:cat:Jockeys y personajes"> Jockeys y personajes</label><label class="check"><input type="checkbox" data-key="2:cat:Studs e instituciones"> Studs e instituciones</label><label class="check"><input type="checkbox" data-key="2:cat:Carreras y apuestas" checked> Carreras y apuestas</label><label class="check"><input type="checkbox" data-key="2:cat:Sin clasificar"> Sin clasificar</label></div></div>
+      <div class="ficha-campos">
+        <label class="campo campo-ancho">
+          <span class="campo-label">Descripción histórica</span>
+          <textarea data-key="2:descripcion" rows="4" placeholder="Historia de la obra, autor, intérprete, datos de la época…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Datos de la portada (dedicatoria, editor, ilustración)</span>
+          <textarea data-key="2:portada" rows="3" placeholder="Copiá textos, dedicatorias, sellos, número de placa…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Grabaciones conocidas / audio</span>
+          <textarea data-key="2:audio" rows="2" placeholder="Sello, año, intérprete, enlace o referencia"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Fuentes y observaciones</span>
+          <textarea data-key="2:fuentes" rows="2" placeholder="Libros, catálogos, archivos, dudas…"></textarea>
+        </label>
+      </div>
+    </article>
+    <article class="ficha" data-idx="3">
+      <div class="ficha-head">
+        <div class="ficha-cover"><img src="imagenes/thumbs/el-gran-juntero.jpg" alt="Portada de El gran Juntero" loading="lazy"></div>
+        <div class="ficha-id">
+          <h2>El gran Juntero</h2>
+          <p class="ficha-autor">Autor actual: <strong>sin dato</strong></p>
+          <p class="ficha-motivo">Por qué está en esta lista: Falta autor/compositor documentado · Información histórica sin confirmar · Sin categoría temática</p>
+          <details class="ficha-ref"><summary>Ver ficha actual del archivo</summary><p>Es uno de los títulos del archivo que no ha podido vincularse con ninguna obra registrada. La palabra «juntero» no pertenece al léxico conocido del tango ni al vocabulario hípico documentado, lo que sugiere que la portada contenga una lectura defectuosa, un nombre propio de difícil transcripción o una anotación interna del archivista. No hay autor identificado ni registro en los catálogos de tango, y el estudio de Crespi y Pinzón no arroja coincidencia. La partitura se conserva dentro de un conjunto cuyo tema dominante es la relación entre el tango y el mundo de las carreras, de modo que su valor es el de un documento de archivo, no el de una composición identificable.</p></details>
+        </div>
+      </div>
+      <div class="ficha-campos">
+        <label class="campo">
+      <span class="campo-label">Autor / compositor</span>
+      <input type="text" data-key="3:autor" value="" placeholder="Nombre y apellido">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Año / fecha estimada</span>
+      <input type="text" data-key="3:anio" value="" placeholder="p. ej. 1918, circa 1920">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Caballo / jockey / personaje / stud</span>
+      <input type="text" data-key="3:homenajeado" value="" placeholder="¿A quién o qué homenajea?">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Título correcto (si difiere)</span>
+      <input type="text" data-key="3:titulo" value="El gran Juntero" placeholder="Escribí el título tal como figura en la portada">
+    </label>
+      </div>
+      <div class="campo-ancho"><span class="campo-label">Categorías</span><div class="checks"><label class="check"><input type="checkbox" data-key="3:cat:Caballos"> Caballos</label><label class="check"><input type="checkbox" data-key="3:cat:Jockeys y personajes"> Jockeys y personajes</label><label class="check"><input type="checkbox" data-key="3:cat:Studs e instituciones"> Studs e instituciones</label><label class="check"><input type="checkbox" data-key="3:cat:Carreras y apuestas"> Carreras y apuestas</label><label class="check"><input type="checkbox" data-key="3:cat:Sin clasificar" checked> Sin clasificar</label></div></div>
+      <div class="ficha-campos">
+        <label class="campo campo-ancho">
+          <span class="campo-label">Descripción histórica</span>
+          <textarea data-key="3:descripcion" rows="4" placeholder="Historia de la obra, autor, intérprete, datos de la época…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Datos de la portada (dedicatoria, editor, ilustración)</span>
+          <textarea data-key="3:portada" rows="3" placeholder="Copiá textos, dedicatorias, sellos, número de placa…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Grabaciones conocidas / audio</span>
+          <textarea data-key="3:audio" rows="2" placeholder="Sello, año, intérprete, enlace o referencia"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Fuentes y observaciones</span>
+          <textarea data-key="3:fuentes" rows="2" placeholder="Libros, catálogos, archivos, dudas…"></textarea>
+        </label>
+      </div>
+    </article>
+    <article class="ficha" data-idx="4">
+      <div class="ficha-head">
+        <div class="ficha-cover"><img src="imagenes/thumbs/el-catedratico.jpg" alt="Portada de El Catedrático" loading="lazy"></div>
+        <div class="ficha-id">
+          <h2>El Catedrático</h2>
+          <p class="ficha-autor">Autor actual: <strong>sin dato</strong></p>
+          <p class="ficha-motivo">Por qué está en esta lista: Falta autor/compositor documentado</p>
+          <details class="ficha-ref"><summary>Ver ficha actual del archivo</summary><p>Por su forma, el título pertenece a la familia de los tangos dedicatorios de las primeras décadas: el sustantivo único, de corte académico, funciona casi siempre como apodo o alias de la persona a la que la obra se destina. No se ha encontrado registro de este tango en los catálogos de tango ni en el estudio de Crespi y Pinzón sobre las partituras de turf, y el catálogo no consigna autor, de modo que no es posible asignar compositor ni fecha. El contraste con el resto del archivo es notorio: casi todas las piezas de esta colección llevan el nombre de un caballo, un jinete o un propietario, mientras que «El Catedrático» apunta a alguien del mundo académico. Queda como un título de documento sin atribución.</p></details>
+        </div>
+      </div>
+      <div class="ficha-campos">
+        <label class="campo">
+      <span class="campo-label">Autor / compositor</span>
+      <input type="text" data-key="4:autor" value="" placeholder="Nombre y apellido">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Año / fecha estimada</span>
+      <input type="text" data-key="4:anio" value="" placeholder="p. ej. 1918, circa 1920">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Caballo / jockey / personaje / stud</span>
+      <input type="text" data-key="4:homenajeado" value="" placeholder="¿A quién o qué homenajea?">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Título correcto (si difiere)</span>
+      <input type="text" data-key="4:titulo" value="El Catedrático" placeholder="Escribí el título tal como figura en la portada">
+    </label>
+      </div>
+      <div class="campo-ancho"><span class="campo-label">Categorías</span><div class="checks"><label class="check"><input type="checkbox" data-key="4:cat:Caballos"> Caballos</label><label class="check"><input type="checkbox" data-key="4:cat:Jockeys y personajes" checked> Jockeys y personajes</label><label class="check"><input type="checkbox" data-key="4:cat:Studs e instituciones"> Studs e instituciones</label><label class="check"><input type="checkbox" data-key="4:cat:Carreras y apuestas"> Carreras y apuestas</label><label class="check"><input type="checkbox" data-key="4:cat:Sin clasificar"> Sin clasificar</label></div></div>
+      <div class="ficha-campos">
+        <label class="campo campo-ancho">
+          <span class="campo-label">Descripción histórica</span>
+          <textarea data-key="4:descripcion" rows="4" placeholder="Historia de la obra, autor, intérprete, datos de la época…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Datos de la portada (dedicatoria, editor, ilustración)</span>
+          <textarea data-key="4:portada" rows="3" placeholder="Copiá textos, dedicatorias, sellos, número de placa…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Grabaciones conocidas / audio</span>
+          <textarea data-key="4:audio" rows="2" placeholder="Sello, año, intérprete, enlace o referencia"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Fuentes y observaciones</span>
+          <textarea data-key="4:fuentes" rows="2" placeholder="Libros, catálogos, archivos, dudas…"></textarea>
+        </label>
+      </div>
+    </article>
+    <article class="ficha" data-idx="5">
+      <div class="ficha-head">
+        <div class="ficha-cover"><img src="imagenes/thumbs/la-sayada.jpg" alt="Portada de La Sayada" loading="lazy"></div>
+        <div class="ficha-id">
+          <h2>La Sayada</h2>
+          <p class="ficha-autor">Autor actual: <strong>sin dato</strong></p>
+          <p class="ficha-motivo">Por qué está en esta lista: Falta autor/compositor documentado · Información histórica sin confirmar · Sin categoría temática</p>
+          <details class="ficha-ref"><summary>Ver ficha actual del archivo</summary><p>La Sayada aparece en el archivo sin autor identificado. Sin documentación externa localizada en los catálogos de tango ni en el estudio de Crespi y Pinzón sobre las partituras primitivas de turf. Pertenece al vocabulario rural porteño y podría evocar una despedida vespertina.</p></details>
+        </div>
+      </div>
+      <div class="ficha-campos">
+        <label class="campo">
+      <span class="campo-label">Autor / compositor</span>
+      <input type="text" data-key="5:autor" value="" placeholder="Nombre y apellido">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Año / fecha estimada</span>
+      <input type="text" data-key="5:anio" value="" placeholder="p. ej. 1918, circa 1920">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Caballo / jockey / personaje / stud</span>
+      <input type="text" data-key="5:homenajeado" value="" placeholder="¿A quién o qué homenajea?">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Título correcto (si difiere)</span>
+      <input type="text" data-key="5:titulo" value="La Sayada" placeholder="Escribí el título tal como figura en la portada">
+    </label>
+      </div>
+      <div class="campo-ancho"><span class="campo-label">Categorías</span><div class="checks"><label class="check"><input type="checkbox" data-key="5:cat:Caballos"> Caballos</label><label class="check"><input type="checkbox" data-key="5:cat:Jockeys y personajes"> Jockeys y personajes</label><label class="check"><input type="checkbox" data-key="5:cat:Studs e instituciones"> Studs e instituciones</label><label class="check"><input type="checkbox" data-key="5:cat:Carreras y apuestas"> Carreras y apuestas</label><label class="check"><input type="checkbox" data-key="5:cat:Sin clasificar" checked> Sin clasificar</label></div></div>
+      <div class="ficha-campos">
+        <label class="campo campo-ancho">
+          <span class="campo-label">Descripción histórica</span>
+          <textarea data-key="5:descripcion" rows="4" placeholder="Historia de la obra, autor, intérprete, datos de la época…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Datos de la portada (dedicatoria, editor, ilustración)</span>
+          <textarea data-key="5:portada" rows="3" placeholder="Copiá textos, dedicatorias, sellos, número de placa…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Grabaciones conocidas / audio</span>
+          <textarea data-key="5:audio" rows="2" placeholder="Sello, año, intérprete, enlace o referencia"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Fuentes y observaciones</span>
+          <textarea data-key="5:fuentes" rows="2" placeholder="Libros, catálogos, archivos, dudas…"></textarea>
+        </label>
+      </div>
+    </article>
+    <article class="ficha" data-idx="6">
+      <div class="ficha-head">
+        <div class="ficha-cover"><img src="imagenes/thumbs/la-redoblona.jpg" alt="Portada de La Redoblona" loading="lazy"></div>
+        <div class="ficha-id">
+          <h2>La Redoblona</h2>
+          <p class="ficha-autor">Autor actual: <strong>sin dato</strong></p>
+          <p class="ficha-motivo">Por qué está en esta lista: Falta autor/compositor documentado · Información histórica sin confirmar</p>
+          <details class="ficha-ref"><summary>Ver ficha actual del archivo</summary><p>La Redoblona aparece en el archivo sin autor identificado. «Redoblona» remite a la jerga militar, la carga de la caballería y el redoble de tambores; También funcionó como nombre de caballos en el ambiente del turf; No se ha encontrado un tango documentado con este título. El catálogo no consigna autor, pese a que la obra conserva una versión grabada.</p></details>
+        </div>
+      </div>
+      <div class="ficha-campos">
+        <label class="campo">
+      <span class="campo-label">Autor / compositor</span>
+      <input type="text" data-key="6:autor" value="" placeholder="Nombre y apellido">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Año / fecha estimada</span>
+      <input type="text" data-key="6:anio" value="" placeholder="p. ej. 1918, circa 1920">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Caballo / jockey / personaje / stud</span>
+      <input type="text" data-key="6:homenajeado" value="" placeholder="¿A quién o qué homenajea?">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Título correcto (si difiere)</span>
+      <input type="text" data-key="6:titulo" value="La Redoblona" placeholder="Escribí el título tal como figura en la portada">
+    </label>
+      </div>
+      <div class="campo-ancho"><span class="campo-label">Categorías</span><div class="checks"><label class="check"><input type="checkbox" data-key="6:cat:Caballos" checked> Caballos</label><label class="check"><input type="checkbox" data-key="6:cat:Jockeys y personajes"> Jockeys y personajes</label><label class="check"><input type="checkbox" data-key="6:cat:Studs e instituciones"> Studs e instituciones</label><label class="check"><input type="checkbox" data-key="6:cat:Carreras y apuestas"> Carreras y apuestas</label><label class="check"><input type="checkbox" data-key="6:cat:Sin clasificar"> Sin clasificar</label></div></div>
+      <div class="ficha-campos">
+        <label class="campo campo-ancho">
+          <span class="campo-label">Descripción histórica</span>
+          <textarea data-key="6:descripcion" rows="4" placeholder="Historia de la obra, autor, intérprete, datos de la época…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Datos de la portada (dedicatoria, editor, ilustración)</span>
+          <textarea data-key="6:portada" rows="3" placeholder="Copiá textos, dedicatorias, sellos, número de placa…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Grabaciones conocidas / audio</span>
+          <textarea data-key="6:audio" rows="2" placeholder="Sello, año, intérprete, enlace o referencia"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Fuentes y observaciones</span>
+          <textarea data-key="6:fuentes" rows="2" placeholder="Libros, catálogos, archivos, dudas…"></textarea>
+        </label>
+      </div>
+    </article>
+    <article class="ficha" data-idx="7">
+      <div class="ficha-head">
+        <div class="ficha-cover"><img src="imagenes/thumbs/carrio.jpg" alt="Portada de Carrió" loading="lazy"></div>
+        <div class="ficha-id">
+          <h2>Carrió</h2>
+          <p class="ficha-autor">Autor actual: <strong>sin dato</strong></p>
+          <p class="ficha-motivo">Por qué está en esta lista: Falta autor/compositor documentado · Información histórica sin confirmar</p>
+          <details class="ficha-ref"><summary>Ver ficha actual del archivo</summary><p>Carrió aparece en el archivo sin autor identificado. No se ha localizado un tango documentado con este título en los catálogos consultados; «Carrió» puede ser un nombre propio o un nombre de caballo. El catálogo no consigna autor.</p></details>
+        </div>
+      </div>
+      <div class="ficha-campos">
+        <label class="campo">
+      <span class="campo-label">Autor / compositor</span>
+      <input type="text" data-key="7:autor" value="" placeholder="Nombre y apellido">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Año / fecha estimada</span>
+      <input type="text" data-key="7:anio" value="" placeholder="p. ej. 1918, circa 1920">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Caballo / jockey / personaje / stud</span>
+      <input type="text" data-key="7:homenajeado" value="" placeholder="¿A quién o qué homenajea?">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Título correcto (si difiere)</span>
+      <input type="text" data-key="7:titulo" value="Carrió" placeholder="Escribí el título tal como figura en la portada">
+    </label>
+      </div>
+      <div class="campo-ancho"><span class="campo-label">Categorías</span><div class="checks"><label class="check"><input type="checkbox" data-key="7:cat:Caballos" checked> Caballos</label><label class="check"><input type="checkbox" data-key="7:cat:Jockeys y personajes" checked> Jockeys y personajes</label><label class="check"><input type="checkbox" data-key="7:cat:Studs e instituciones"> Studs e instituciones</label><label class="check"><input type="checkbox" data-key="7:cat:Carreras y apuestas"> Carreras y apuestas</label><label class="check"><input type="checkbox" data-key="7:cat:Sin clasificar"> Sin clasificar</label></div></div>
+      <div class="ficha-campos">
+        <label class="campo campo-ancho">
+          <span class="campo-label">Descripción histórica</span>
+          <textarea data-key="7:descripcion" rows="4" placeholder="Historia de la obra, autor, intérprete, datos de la época…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Datos de la portada (dedicatoria, editor, ilustración)</span>
+          <textarea data-key="7:portada" rows="3" placeholder="Copiá textos, dedicatorias, sellos, número de placa…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Grabaciones conocidas / audio</span>
+          <textarea data-key="7:audio" rows="2" placeholder="Sello, año, intérprete, enlace o referencia"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Fuentes y observaciones</span>
+          <textarea data-key="7:fuentes" rows="2" placeholder="Libros, catálogos, archivos, dudas…"></textarea>
+        </label>
+      </div>
+    </article>
+    <article class="ficha" data-idx="8">
+      <div class="ficha-head">
+        <div class="ficha-cover"><img src="imagenes/thumbs/volunteer.jpg" alt="Portada de Volunteer" loading="lazy"></div>
+        <div class="ficha-id">
+          <h2>Volunteer</h2>
+          <p class="ficha-autor">Autor actual: <strong>sin dato</strong></p>
+          <p class="ficha-motivo">Por qué está en esta lista: Falta autor/compositor documentado · Información histórica sin confirmar</p>
+          <details class="ficha-ref"><summary>Ver ficha actual del archivo</summary><p>Volunteer aparece en el archivo sin autor identificado. «Volunteer» es un nombre habitual en la cría de purasangres ingleses; No se ha localizado un tango documentado con este título en los catálogos consultados. El catálogo no consigna autor.</p></details>
+        </div>
+      </div>
+      <div class="ficha-campos">
+        <label class="campo">
+      <span class="campo-label">Autor / compositor</span>
+      <input type="text" data-key="8:autor" value="" placeholder="Nombre y apellido">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Año / fecha estimada</span>
+      <input type="text" data-key="8:anio" value="" placeholder="p. ej. 1918, circa 1920">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Caballo / jockey / personaje / stud</span>
+      <input type="text" data-key="8:homenajeado" value="" placeholder="¿A quién o qué homenajea?">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Título correcto (si difiere)</span>
+      <input type="text" data-key="8:titulo" value="Volunteer" placeholder="Escribí el título tal como figura en la portada">
+    </label>
+      </div>
+      <div class="campo-ancho"><span class="campo-label">Categorías</span><div class="checks"><label class="check"><input type="checkbox" data-key="8:cat:Caballos" checked> Caballos</label><label class="check"><input type="checkbox" data-key="8:cat:Jockeys y personajes"> Jockeys y personajes</label><label class="check"><input type="checkbox" data-key="8:cat:Studs e instituciones"> Studs e instituciones</label><label class="check"><input type="checkbox" data-key="8:cat:Carreras y apuestas"> Carreras y apuestas</label><label class="check"><input type="checkbox" data-key="8:cat:Sin clasificar"> Sin clasificar</label></div></div>
+      <div class="ficha-campos">
+        <label class="campo campo-ancho">
+          <span class="campo-label">Descripción histórica</span>
+          <textarea data-key="8:descripcion" rows="4" placeholder="Historia de la obra, autor, intérprete, datos de la época…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Datos de la portada (dedicatoria, editor, ilustración)</span>
+          <textarea data-key="8:portada" rows="3" placeholder="Copiá textos, dedicatorias, sellos, número de placa…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Grabaciones conocidas / audio</span>
+          <textarea data-key="8:audio" rows="2" placeholder="Sello, año, intérprete, enlace o referencia"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Fuentes y observaciones</span>
+          <textarea data-key="8:fuentes" rows="2" placeholder="Libros, catálogos, archivos, dudas…"></textarea>
+        </label>
+      </div>
+    </article>
+    <article class="ficha" data-idx="9">
+      <div class="ficha-head">
+        <div class="ficha-cover"><img src="imagenes/thumbs/duc-de-fleury.jpg" alt="Portada de Duc de Fleury" loading="lazy"></div>
+        <div class="ficha-id">
+          <h2>Duc de Fleury</h2>
+          <p class="ficha-autor">Autor actual: <strong>sin dato</strong></p>
+          <p class="ficha-motivo">Por qué está en esta lista: Falta autor/compositor documentado · Información histórica sin confirmar</p>
+          <details class="ficha-ref"><summary>Ver ficha actual del archivo</summary><p>Duc de Fleury aparece en el archivo sin autor identificado. «Duc de Fleury» es un nombre propio de raíz francesa; No se ha localizado un tango documentado con este título en los catálogos consultados. El catálogo no consigna autor.</p></details>
+        </div>
+      </div>
+      <div class="ficha-campos">
+        <label class="campo">
+      <span class="campo-label">Autor / compositor</span>
+      <input type="text" data-key="9:autor" value="" placeholder="Nombre y apellido">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Año / fecha estimada</span>
+      <input type="text" data-key="9:anio" value="" placeholder="p. ej. 1918, circa 1920">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Caballo / jockey / personaje / stud</span>
+      <input type="text" data-key="9:homenajeado" value="" placeholder="¿A quién o qué homenajea?">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Título correcto (si difiere)</span>
+      <input type="text" data-key="9:titulo" value="Duc de Fleury" placeholder="Escribí el título tal como figura en la portada">
+    </label>
+      </div>
+      <div class="campo-ancho"><span class="campo-label">Categorías</span><div class="checks"><label class="check"><input type="checkbox" data-key="9:cat:Caballos" checked> Caballos</label><label class="check"><input type="checkbox" data-key="9:cat:Jockeys y personajes"> Jockeys y personajes</label><label class="check"><input type="checkbox" data-key="9:cat:Studs e instituciones"> Studs e instituciones</label><label class="check"><input type="checkbox" data-key="9:cat:Carreras y apuestas"> Carreras y apuestas</label><label class="check"><input type="checkbox" data-key="9:cat:Sin clasificar"> Sin clasificar</label></div></div>
+      <div class="ficha-campos">
+        <label class="campo campo-ancho">
+          <span class="campo-label">Descripción histórica</span>
+          <textarea data-key="9:descripcion" rows="4" placeholder="Historia de la obra, autor, intérprete, datos de la época…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Datos de la portada (dedicatoria, editor, ilustración)</span>
+          <textarea data-key="9:portada" rows="3" placeholder="Copiá textos, dedicatorias, sellos, número de placa…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Grabaciones conocidas / audio</span>
+          <textarea data-key="9:audio" rows="2" placeholder="Sello, año, intérprete, enlace o referencia"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Fuentes y observaciones</span>
+          <textarea data-key="9:fuentes" rows="2" placeholder="Libros, catálogos, archivos, dudas…"></textarea>
+        </label>
+      </div>
+    </article>
+    <article class="ficha" data-idx="10">
+      <div class="ficha-head">
+        <div class="ficha-cover"><img src="imagenes/thumbs/diogenes.jpg" alt="Portada de Diógenes" loading="lazy"></div>
+        <div class="ficha-id">
+          <h2>Diógenes</h2>
+          <p class="ficha-autor">Autor actual: <strong>sin dato</strong></p>
+          <p class="ficha-motivo">Por qué está en esta lista: Falta autor/compositor documentado · Información histórica sin confirmar · Sin categoría temática</p>
+          <details class="ficha-ref"><summary>Ver ficha actual del archivo</summary><p>Diógenes aparece en el archivo sin autor identificado. No se ha localizado un tango documentado con este título en los catálogos consultados; «Diógenes» puede evocar al filósofo griego o funcionar como apodo. El catálogo no consigna autor.</p></details>
+        </div>
+      </div>
+      <div class="ficha-campos">
+        <label class="campo">
+      <span class="campo-label">Autor / compositor</span>
+      <input type="text" data-key="10:autor" value="" placeholder="Nombre y apellido">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Año / fecha estimada</span>
+      <input type="text" data-key="10:anio" value="" placeholder="p. ej. 1918, circa 1920">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Caballo / jockey / personaje / stud</span>
+      <input type="text" data-key="10:homenajeado" value="" placeholder="¿A quién o qué homenajea?">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Título correcto (si difiere)</span>
+      <input type="text" data-key="10:titulo" value="Diógenes" placeholder="Escribí el título tal como figura en la portada">
+    </label>
+      </div>
+      <div class="campo-ancho"><span class="campo-label">Categorías</span><div class="checks"><label class="check"><input type="checkbox" data-key="10:cat:Caballos"> Caballos</label><label class="check"><input type="checkbox" data-key="10:cat:Jockeys y personajes"> Jockeys y personajes</label><label class="check"><input type="checkbox" data-key="10:cat:Studs e instituciones"> Studs e instituciones</label><label class="check"><input type="checkbox" data-key="10:cat:Carreras y apuestas"> Carreras y apuestas</label><label class="check"><input type="checkbox" data-key="10:cat:Sin clasificar" checked> Sin clasificar</label></div></div>
+      <div class="ficha-campos">
+        <label class="campo campo-ancho">
+          <span class="campo-label">Descripción histórica</span>
+          <textarea data-key="10:descripcion" rows="4" placeholder="Historia de la obra, autor, intérprete, datos de la época…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Datos de la portada (dedicatoria, editor, ilustración)</span>
+          <textarea data-key="10:portada" rows="3" placeholder="Copiá textos, dedicatorias, sellos, número de placa…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Grabaciones conocidas / audio</span>
+          <textarea data-key="10:audio" rows="2" placeholder="Sello, año, intérprete, enlace o referencia"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Fuentes y observaciones</span>
+          <textarea data-key="10:fuentes" rows="2" placeholder="Libros, catálogos, archivos, dudas…"></textarea>
+        </label>
+      </div>
+    </article>
+    <article class="ficha" data-idx="11">
+      <div class="ficha-head">
+        <div class="ficha-cover"><img src="imagenes/thumbs/raspail.jpg" alt="Portada de Raspail" loading="lazy"></div>
+        <div class="ficha-id">
+          <h2>Raspail</h2>
+          <p class="ficha-autor">Autor actual: <strong>sin dato</strong></p>
+          <p class="ficha-motivo">Por qué está en esta lista: Falta autor/compositor documentado · Información histórica sin confirmar</p>
+          <details class="ficha-ref"><summary>Ver ficha actual del archivo</summary><p>Raspail aparece en el archivo sin autor identificado. No se ha localizado un tango documentado con este título en los catálogos consultados; «Raspail» es un nombre habitual en la cría de purasangres franceses. El catálogo no consigna autor.</p></details>
+        </div>
+      </div>
+      <div class="ficha-campos">
+        <label class="campo">
+      <span class="campo-label">Autor / compositor</span>
+      <input type="text" data-key="11:autor" value="" placeholder="Nombre y apellido">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Año / fecha estimada</span>
+      <input type="text" data-key="11:anio" value="" placeholder="p. ej. 1918, circa 1920">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Caballo / jockey / personaje / stud</span>
+      <input type="text" data-key="11:homenajeado" value="" placeholder="¿A quién o qué homenajea?">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Título correcto (si difiere)</span>
+      <input type="text" data-key="11:titulo" value="Raspail" placeholder="Escribí el título tal como figura en la portada">
+    </label>
+      </div>
+      <div class="campo-ancho"><span class="campo-label">Categorías</span><div class="checks"><label class="check"><input type="checkbox" data-key="11:cat:Caballos" checked> Caballos</label><label class="check"><input type="checkbox" data-key="11:cat:Jockeys y personajes"> Jockeys y personajes</label><label class="check"><input type="checkbox" data-key="11:cat:Studs e instituciones"> Studs e instituciones</label><label class="check"><input type="checkbox" data-key="11:cat:Carreras y apuestas"> Carreras y apuestas</label><label class="check"><input type="checkbox" data-key="11:cat:Sin clasificar"> Sin clasificar</label></div></div>
+      <div class="ficha-campos">
+        <label class="campo campo-ancho">
+          <span class="campo-label">Descripción histórica</span>
+          <textarea data-key="11:descripcion" rows="4" placeholder="Historia de la obra, autor, intérprete, datos de la época…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Datos de la portada (dedicatoria, editor, ilustración)</span>
+          <textarea data-key="11:portada" rows="3" placeholder="Copiá textos, dedicatorias, sellos, número de placa…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Grabaciones conocidas / audio</span>
+          <textarea data-key="11:audio" rows="2" placeholder="Sello, año, intérprete, enlace o referencia"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Fuentes y observaciones</span>
+          <textarea data-key="11:fuentes" rows="2" placeholder="Libros, catálogos, archivos, dudas…"></textarea>
+        </label>
+      </div>
+    </article>
+    <article class="ficha" data-idx="12">
+      <div class="ficha-head">
+        <div class="ficha-cover"><img src="imagenes/thumbs/el-crack-de-los-cracks.jpg" alt="Portada de El Crack de los Cracks" loading="lazy"></div>
+        <div class="ficha-id">
+          <h2>El Crack de los Cracks</h2>
+          <p class="ficha-autor">Autor actual: <strong>sin dato</strong></p>
+          <p class="ficha-motivo">Por qué está en esta lista: Falta autor/compositor documentado · Información histórica sin confirmar</p>
+          <details class="ficha-ref"><summary>Ver ficha actual del archivo</summary><p>El Crack de los Cracks aparece en el archivo sin autor identificado. «Crack» es la palabra que el turf usa para designar a un campeón; No se ha localizado un tango documentado con este título en los catálogos consultados. El catálogo no consigna autor.</p></details>
+        </div>
+      </div>
+      <div class="ficha-campos">
+        <label class="campo">
+      <span class="campo-label">Autor / compositor</span>
+      <input type="text" data-key="12:autor" value="" placeholder="Nombre y apellido">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Año / fecha estimada</span>
+      <input type="text" data-key="12:anio" value="" placeholder="p. ej. 1918, circa 1920">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Caballo / jockey / personaje / stud</span>
+      <input type="text" data-key="12:homenajeado" value="" placeholder="¿A quién o qué homenajea?">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Título correcto (si difiere)</span>
+      <input type="text" data-key="12:titulo" value="El Crack de los Cracks" placeholder="Escribí el título tal como figura en la portada">
+    </label>
+      </div>
+      <div class="campo-ancho"><span class="campo-label">Categorías</span><div class="checks"><label class="check"><input type="checkbox" data-key="12:cat:Caballos"> Caballos</label><label class="check"><input type="checkbox" data-key="12:cat:Jockeys y personajes"> Jockeys y personajes</label><label class="check"><input type="checkbox" data-key="12:cat:Studs e instituciones"> Studs e instituciones</label><label class="check"><input type="checkbox" data-key="12:cat:Carreras y apuestas" checked> Carreras y apuestas</label><label class="check"><input type="checkbox" data-key="12:cat:Sin clasificar"> Sin clasificar</label></div></div>
+      <div class="ficha-campos">
+        <label class="campo campo-ancho">
+          <span class="campo-label">Descripción histórica</span>
+          <textarea data-key="12:descripcion" rows="4" placeholder="Historia de la obra, autor, intérprete, datos de la época…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Datos de la portada (dedicatoria, editor, ilustración)</span>
+          <textarea data-key="12:portada" rows="3" placeholder="Copiá textos, dedicatorias, sellos, número de placa…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Grabaciones conocidas / audio</span>
+          <textarea data-key="12:audio" rows="2" placeholder="Sello, año, intérprete, enlace o referencia"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Fuentes y observaciones</span>
+          <textarea data-key="12:fuentes" rows="2" placeholder="Libros, catálogos, archivos, dudas…"></textarea>
+        </label>
+      </div>
+    </article>
+    <article class="ficha" data-idx="13">
+      <div class="ficha-head">
+        <div class="ficha-cover"><img src="imagenes/thumbs/volvio-leguisamo.jpg" alt="Portada de Volvio Leguisamo" loading="lazy"></div>
+        <div class="ficha-id">
+          <h2>Volvio Leguisamo</h2>
+          <p class="ficha-autor">Autor actual: <strong>sin dato</strong></p>
+          <p class="ficha-motivo">Por qué está en esta lista: Falta autor/compositor documentado · Información histórica sin confirmar</p>
+          <details class="ficha-ref"><summary>Ver ficha actual del archivo</summary><p>Volvio Leguisamo aparece en el archivo sin autor identificado. El título refiere a Irineo Leguisamo, el más grande jockey uruguayo-argentino; Leguisamo ganó 144 carreras en su mejor temporada, 1944; Obtuvo el Gran Premio Carlos Pellegrini en diez ocasiones y el Gran Premio Jockey Club en siete; Conquistó once Copas de Oro y dieciocho Pollas de Potrillos o Potrancas; Fue amigo de Carlos Gardel, a quien conoció en el Hipódromo de Maroñas. El catálogo no consigna autor; no se ha localizado un tango documentado con este título.</p></details>
+        </div>
+      </div>
+      <div class="ficha-campos">
+        <label class="campo">
+      <span class="campo-label">Autor / compositor</span>
+      <input type="text" data-key="13:autor" value="" placeholder="Nombre y apellido">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Año / fecha estimada</span>
+      <input type="text" data-key="13:anio" value="" placeholder="p. ej. 1918, circa 1920">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Caballo / jockey / personaje / stud</span>
+      <input type="text" data-key="13:homenajeado" value="" placeholder="¿A quién o qué homenajea?">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Título correcto (si difiere)</span>
+      <input type="text" data-key="13:titulo" value="Volvio Leguisamo" placeholder="Escribí el título tal como figura en la portada">
+    </label>
+      </div>
+      <div class="campo-ancho"><span class="campo-label">Categorías</span><div class="checks"><label class="check"><input type="checkbox" data-key="13:cat:Caballos"> Caballos</label><label class="check"><input type="checkbox" data-key="13:cat:Jockeys y personajes" checked> Jockeys y personajes</label><label class="check"><input type="checkbox" data-key="13:cat:Studs e instituciones"> Studs e instituciones</label><label class="check"><input type="checkbox" data-key="13:cat:Carreras y apuestas"> Carreras y apuestas</label><label class="check"><input type="checkbox" data-key="13:cat:Sin clasificar"> Sin clasificar</label></div></div>
+      <div class="ficha-campos">
+        <label class="campo campo-ancho">
+          <span class="campo-label">Descripción histórica</span>
+          <textarea data-key="13:descripcion" rows="4" placeholder="Historia de la obra, autor, intérprete, datos de la época…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Datos de la portada (dedicatoria, editor, ilustración)</span>
+          <textarea data-key="13:portada" rows="3" placeholder="Copiá textos, dedicatorias, sellos, número de placa…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Grabaciones conocidas / audio</span>
+          <textarea data-key="13:audio" rows="2" placeholder="Sello, año, intérprete, enlace o referencia"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Fuentes y observaciones</span>
+          <textarea data-key="13:fuentes" rows="2" placeholder="Libros, catálogos, archivos, dudas…"></textarea>
+        </label>
+      </div>
+    </article>
+    <article class="ficha" data-idx="14">
+      <div class="ficha-head">
+        <div class="ficha-cover"><img src="imagenes/thumbs/vilmar-sanguinetti.jpg" alt="Portada de Vilmar Sanguinetti" loading="lazy"></div>
+        <div class="ficha-id">
+          <h2>Vilmar Sanguinetti</h2>
+          <p class="ficha-autor">Autor actual: <strong>sin dato</strong></p>
+          <p class="ficha-motivo">Por qué está en esta lista: Falta autor/compositor documentado · Información histórica sin confirmar · Sin categoría temática</p>
+          <details class="ficha-ref"><summary>Ver ficha actual del archivo</summary><p>Vilmar Sanguinetti aparece en el archivo sin autor identificado. «Vilmar Sanguinetti» es un nombre propio de raíz italiana; No se ha localizado un tango documentado con este título en los catálogos consultados. El catálogo no consigna autor.</p></details>
+        </div>
+      </div>
+      <div class="ficha-campos">
+        <label class="campo">
+      <span class="campo-label">Autor / compositor</span>
+      <input type="text" data-key="14:autor" value="" placeholder="Nombre y apellido">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Año / fecha estimada</span>
+      <input type="text" data-key="14:anio" value="" placeholder="p. ej. 1918, circa 1920">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Caballo / jockey / personaje / stud</span>
+      <input type="text" data-key="14:homenajeado" value="" placeholder="¿A quién o qué homenajea?">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Título correcto (si difiere)</span>
+      <input type="text" data-key="14:titulo" value="Vilmar Sanguinetti" placeholder="Escribí el título tal como figura en la portada">
+    </label>
+      </div>
+      <div class="campo-ancho"><span class="campo-label">Categorías</span><div class="checks"><label class="check"><input type="checkbox" data-key="14:cat:Caballos"> Caballos</label><label class="check"><input type="checkbox" data-key="14:cat:Jockeys y personajes"> Jockeys y personajes</label><label class="check"><input type="checkbox" data-key="14:cat:Studs e instituciones"> Studs e instituciones</label><label class="check"><input type="checkbox" data-key="14:cat:Carreras y apuestas"> Carreras y apuestas</label><label class="check"><input type="checkbox" data-key="14:cat:Sin clasificar" checked> Sin clasificar</label></div></div>
+      <div class="ficha-campos">
+        <label class="campo campo-ancho">
+          <span class="campo-label">Descripción histórica</span>
+          <textarea data-key="14:descripcion" rows="4" placeholder="Historia de la obra, autor, intérprete, datos de la época…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Datos de la portada (dedicatoria, editor, ilustración)</span>
+          <textarea data-key="14:portada" rows="3" placeholder="Copiá textos, dedicatorias, sellos, número de placa…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Grabaciones conocidas / audio</span>
+          <textarea data-key="14:audio" rows="2" placeholder="Sello, año, intérprete, enlace o referencia"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Fuentes y observaciones</span>
+          <textarea data-key="14:fuentes" rows="2" placeholder="Libros, catálogos, archivos, dudas…"></textarea>
+        </label>
+      </div>
+    </article>
+    <article class="ficha" data-idx="15">
+      <div class="ficha-head">
+        <div class="ficha-cover"><img src="imagenes/thumbs/salvame-legui.jpg" alt="Portada de Salvame, Legui" loading="lazy"></div>
+        <div class="ficha-id">
+          <h2>Salvame, Legui</h2>
+          <p class="ficha-autor">Autor actual: <strong>sin dato</strong></p>
+          <p class="ficha-motivo">Por qué está en esta lista: Falta autor/compositor documentado · Información histórica sin confirmar</p>
+          <details class="ficha-ref"><summary>Ver ficha actual del archivo</summary><p>Salvame, Legui aparece en el archivo sin autor identificado. El título es un pedido de auxilio dirigido al jockey Irineo Leguisamo; Leguisamo ganó 144 carreras en 1944, diez Pelletrini, siete Jockey Club, once Copas de Oro y dieciocho Pollas de Potrillos; Gardel lo conoció en el Hipódromo de Maroñas. El catálogo no consigna autor.</p></details>
+        </div>
+      </div>
+      <div class="ficha-campos">
+        <label class="campo">
+      <span class="campo-label">Autor / compositor</span>
+      <input type="text" data-key="15:autor" value="" placeholder="Nombre y apellido">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Año / fecha estimada</span>
+      <input type="text" data-key="15:anio" value="" placeholder="p. ej. 1918, circa 1920">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Caballo / jockey / personaje / stud</span>
+      <input type="text" data-key="15:homenajeado" value="" placeholder="¿A quién o qué homenajea?">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Título correcto (si difiere)</span>
+      <input type="text" data-key="15:titulo" value="Salvame, Legui" placeholder="Escribí el título tal como figura en la portada">
+    </label>
+      </div>
+      <div class="campo-ancho"><span class="campo-label">Categorías</span><div class="checks"><label class="check"><input type="checkbox" data-key="15:cat:Caballos"> Caballos</label><label class="check"><input type="checkbox" data-key="15:cat:Jockeys y personajes" checked> Jockeys y personajes</label><label class="check"><input type="checkbox" data-key="15:cat:Studs e instituciones"> Studs e instituciones</label><label class="check"><input type="checkbox" data-key="15:cat:Carreras y apuestas"> Carreras y apuestas</label><label class="check"><input type="checkbox" data-key="15:cat:Sin clasificar"> Sin clasificar</label></div></div>
+      <div class="ficha-campos">
+        <label class="campo campo-ancho">
+          <span class="campo-label">Descripción histórica</span>
+          <textarea data-key="15:descripcion" rows="4" placeholder="Historia de la obra, autor, intérprete, datos de la época…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Datos de la portada (dedicatoria, editor, ilustración)</span>
+          <textarea data-key="15:portada" rows="3" placeholder="Copiá textos, dedicatorias, sellos, número de placa…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Grabaciones conocidas / audio</span>
+          <textarea data-key="15:audio" rows="2" placeholder="Sello, año, intérprete, enlace o referencia"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Fuentes y observaciones</span>
+          <textarea data-key="15:fuentes" rows="2" placeholder="Libros, catálogos, archivos, dudas…"></textarea>
+        </label>
+      </div>
+    </article>
+    <article class="ficha" data-idx="16">
+      <div class="ficha-head">
+        <div class="ficha-cover"><img src="imagenes/thumbs/pelusita.jpg" alt="Portada de Pelusita" loading="lazy"></div>
+        <div class="ficha-id">
+          <h2>Pelusita</h2>
+          <p class="ficha-autor">Autor actual: <strong>sin dato</strong></p>
+          <p class="ficha-motivo">Por qué está en esta lista: Falta autor/compositor documentado · Información histórica sin confirmar · Sin categoría temática</p>
+          <details class="ficha-ref"><summary>Ver ficha actual del archivo</summary><p>Pelusita aparece en el archivo sin autor identificado. «Pelusita» es un diminutivo familiar habitual; No se ha localizado un tango documentado con este título en los catálogos consultados. El catálogo no consigna autor.</p></details>
+        </div>
+      </div>
+      <div class="ficha-campos">
+        <label class="campo">
+      <span class="campo-label">Autor / compositor</span>
+      <input type="text" data-key="16:autor" value="" placeholder="Nombre y apellido">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Año / fecha estimada</span>
+      <input type="text" data-key="16:anio" value="" placeholder="p. ej. 1918, circa 1920">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Caballo / jockey / personaje / stud</span>
+      <input type="text" data-key="16:homenajeado" value="" placeholder="¿A quién o qué homenajea?">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Título correcto (si difiere)</span>
+      <input type="text" data-key="16:titulo" value="Pelusita" placeholder="Escribí el título tal como figura en la portada">
+    </label>
+      </div>
+      <div class="campo-ancho"><span class="campo-label">Categorías</span><div class="checks"><label class="check"><input type="checkbox" data-key="16:cat:Caballos"> Caballos</label><label class="check"><input type="checkbox" data-key="16:cat:Jockeys y personajes"> Jockeys y personajes</label><label class="check"><input type="checkbox" data-key="16:cat:Studs e instituciones"> Studs e instituciones</label><label class="check"><input type="checkbox" data-key="16:cat:Carreras y apuestas"> Carreras y apuestas</label><label class="check"><input type="checkbox" data-key="16:cat:Sin clasificar" checked> Sin clasificar</label></div></div>
+      <div class="ficha-campos">
+        <label class="campo campo-ancho">
+          <span class="campo-label">Descripción histórica</span>
+          <textarea data-key="16:descripcion" rows="4" placeholder="Historia de la obra, autor, intérprete, datos de la época…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Datos de la portada (dedicatoria, editor, ilustración)</span>
+          <textarea data-key="16:portada" rows="3" placeholder="Copiá textos, dedicatorias, sellos, número de placa…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Grabaciones conocidas / audio</span>
+          <textarea data-key="16:audio" rows="2" placeholder="Sello, año, intérprete, enlace o referencia"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Fuentes y observaciones</span>
+          <textarea data-key="16:fuentes" rows="2" placeholder="Libros, catálogos, archivos, dudas…"></textarea>
+        </label>
+      </div>
+    </article>
+    <article class="ficha" data-idx="17">
+      <div class="ficha-head">
+        <div class="ficha-cover"><img src="imagenes/thumbs/pelletier-toda-la-vida.jpg" alt="Portada de Pelletier!..Toda la Vida!" loading="lazy"></div>
+        <div class="ficha-id">
+          <h2>Pelletier!..Toda la Vida!</h2>
+          <p class="ficha-autor">Autor actual: <strong>sin dato</strong></p>
+          <p class="ficha-motivo">Por qué está en esta lista: Falta autor/compositor documentado · Información histórica sin confirmar</p>
+          <details class="ficha-ref"><summary>Ver ficha actual del archivo</summary><p>Pelletier!..Toda la Vida! aparece en el archivo sin autor identificado. No se ha localizado un tango documentado con este título en los catálogos consultados; El formato del título, con exclamación y promesa, es típico de los tangos dedicatorios de la primera mitad del siglo XX. El catálogo no consigna autor.</p></details>
+        </div>
+      </div>
+      <div class="ficha-campos">
+        <label class="campo">
+      <span class="campo-label">Autor / compositor</span>
+      <input type="text" data-key="17:autor" value="" placeholder="Nombre y apellido">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Año / fecha estimada</span>
+      <input type="text" data-key="17:anio" value="" placeholder="p. ej. 1918, circa 1920">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Caballo / jockey / personaje / stud</span>
+      <input type="text" data-key="17:homenajeado" value="" placeholder="¿A quién o qué homenajea?">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Título correcto (si difiere)</span>
+      <input type="text" data-key="17:titulo" value="Pelletier!..Toda la Vida!" placeholder="Escribí el título tal como figura en la portada">
+    </label>
+      </div>
+      <div class="campo-ancho"><span class="campo-label">Categorías</span><div class="checks"><label class="check"><input type="checkbox" data-key="17:cat:Caballos"> Caballos</label><label class="check"><input type="checkbox" data-key="17:cat:Jockeys y personajes" checked> Jockeys y personajes</label><label class="check"><input type="checkbox" data-key="17:cat:Studs e instituciones"> Studs e instituciones</label><label class="check"><input type="checkbox" data-key="17:cat:Carreras y apuestas"> Carreras y apuestas</label><label class="check"><input type="checkbox" data-key="17:cat:Sin clasificar"> Sin clasificar</label></div></div>
+      <div class="ficha-campos">
+        <label class="campo campo-ancho">
+          <span class="campo-label">Descripción histórica</span>
+          <textarea data-key="17:descripcion" rows="4" placeholder="Historia de la obra, autor, intérprete, datos de la época…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Datos de la portada (dedicatoria, editor, ilustración)</span>
+          <textarea data-key="17:portada" rows="3" placeholder="Copiá textos, dedicatorias, sellos, número de placa…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Grabaciones conocidas / audio</span>
+          <textarea data-key="17:audio" rows="2" placeholder="Sello, año, intérprete, enlace o referencia"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Fuentes y observaciones</span>
+          <textarea data-key="17:fuentes" rows="2" placeholder="Libros, catálogos, archivos, dudas…"></textarea>
+        </label>
+      </div>
+    </article>
+    <article class="ficha" data-idx="18">
+      <div class="ficha-head">
+        <div class="ficha-cover"><img src="imagenes/thumbs/mereces-un-monumento.jpg" alt="Portada de Mereces un Monumento" loading="lazy"></div>
+        <div class="ficha-id">
+          <h2>Mereces un Monumento</h2>
+          <p class="ficha-autor">Autor actual: <strong>sin dato</strong></p>
+          <p class="ficha-motivo">Por qué está en esta lista: Falta autor/compositor documentado · Información histórica sin confirmar</p>
+          <details class="ficha-ref"><summary>Ver ficha actual del archivo</summary><p>Mereces un Monumento aparece en el archivo sin autor identificado. La fórmula «mereces un monumento» es típica de los tangos homenaje a una persona o un caballo; No se ha localizado un tango documentado con este título en los catálogos consultados. El catálogo no consigna autor.</p></details>
+        </div>
+      </div>
+      <div class="ficha-campos">
+        <label class="campo">
+      <span class="campo-label">Autor / compositor</span>
+      <input type="text" data-key="18:autor" value="" placeholder="Nombre y apellido">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Año / fecha estimada</span>
+      <input type="text" data-key="18:anio" value="" placeholder="p. ej. 1918, circa 1920">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Caballo / jockey / personaje / stud</span>
+      <input type="text" data-key="18:homenajeado" value="" placeholder="¿A quién o qué homenajea?">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Título correcto (si difiere)</span>
+      <input type="text" data-key="18:titulo" value="Mereces un Monumento" placeholder="Escribí el título tal como figura en la portada">
+    </label>
+      </div>
+      <div class="campo-ancho"><span class="campo-label">Categorías</span><div class="checks"><label class="check"><input type="checkbox" data-key="18:cat:Caballos"> Caballos</label><label class="check"><input type="checkbox" data-key="18:cat:Jockeys y personajes" checked> Jockeys y personajes</label><label class="check"><input type="checkbox" data-key="18:cat:Studs e instituciones"> Studs e instituciones</label><label class="check"><input type="checkbox" data-key="18:cat:Carreras y apuestas"> Carreras y apuestas</label><label class="check"><input type="checkbox" data-key="18:cat:Sin clasificar"> Sin clasificar</label></div></div>
+      <div class="ficha-campos">
+        <label class="campo campo-ancho">
+          <span class="campo-label">Descripción histórica</span>
+          <textarea data-key="18:descripcion" rows="4" placeholder="Historia de la obra, autor, intérprete, datos de la época…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Datos de la portada (dedicatoria, editor, ilustración)</span>
+          <textarea data-key="18:portada" rows="3" placeholder="Copiá textos, dedicatorias, sellos, número de placa…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Grabaciones conocidas / audio</span>
+          <textarea data-key="18:audio" rows="2" placeholder="Sello, año, intérprete, enlace o referencia"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Fuentes y observaciones</span>
+          <textarea data-key="18:fuentes" rows="2" placeholder="Libros, catálogos, archivos, dudas…"></textarea>
+        </label>
+      </div>
+    </article>
+    <article class="ficha" data-idx="19">
+      <div class="ficha-head">
+        <div class="ficha-cover"><img src="imagenes/thumbs/el-zurdo.jpg" alt="Portada de El Zurdo" loading="lazy"></div>
+        <div class="ficha-id">
+          <h2>El Zurdo</h2>
+          <p class="ficha-autor">Autor actual: <strong>sin dato</strong></p>
+          <p class="ficha-motivo">Por qué está en esta lista: Falta autor/compositor documentado · Información histórica sin confirmar</p>
+          <details class="ficha-ref"><summary>Ver ficha actual del archivo</summary><p>El Zurdo aparece en el archivo sin autor identificado. «El Zurdo» es un apodo corriente en el ambiente del fútbol y del turf; No se ha localizado un tango documentado con este título en los catálogos consultados. El catálogo no consigna autor.</p></details>
+        </div>
+      </div>
+      <div class="ficha-campos">
+        <label class="campo">
+      <span class="campo-label">Autor / compositor</span>
+      <input type="text" data-key="19:autor" value="" placeholder="Nombre y apellido">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Año / fecha estimada</span>
+      <input type="text" data-key="19:anio" value="" placeholder="p. ej. 1918, circa 1920">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Caballo / jockey / personaje / stud</span>
+      <input type="text" data-key="19:homenajeado" value="" placeholder="¿A quién o qué homenajea?">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Título correcto (si difiere)</span>
+      <input type="text" data-key="19:titulo" value="El Zurdo" placeholder="Escribí el título tal como figura en la portada">
+    </label>
+      </div>
+      <div class="campo-ancho"><span class="campo-label">Categorías</span><div class="checks"><label class="check"><input type="checkbox" data-key="19:cat:Caballos"> Caballos</label><label class="check"><input type="checkbox" data-key="19:cat:Jockeys y personajes" checked> Jockeys y personajes</label><label class="check"><input type="checkbox" data-key="19:cat:Studs e instituciones"> Studs e instituciones</label><label class="check"><input type="checkbox" data-key="19:cat:Carreras y apuestas"> Carreras y apuestas</label><label class="check"><input type="checkbox" data-key="19:cat:Sin clasificar"> Sin clasificar</label></div></div>
+      <div class="ficha-campos">
+        <label class="campo campo-ancho">
+          <span class="campo-label">Descripción histórica</span>
+          <textarea data-key="19:descripcion" rows="4" placeholder="Historia de la obra, autor, intérprete, datos de la época…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Datos de la portada (dedicatoria, editor, ilustración)</span>
+          <textarea data-key="19:portada" rows="3" placeholder="Copiá textos, dedicatorias, sellos, número de placa…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Grabaciones conocidas / audio</span>
+          <textarea data-key="19:audio" rows="2" placeholder="Sello, año, intérprete, enlace o referencia"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Fuentes y observaciones</span>
+          <textarea data-key="19:fuentes" rows="2" placeholder="Libros, catálogos, archivos, dudas…"></textarea>
+        </label>
+      </div>
+    </article>
+    <article class="ficha" data-idx="20">
+      <div class="ficha-head">
+        <div class="ficha-cover"><img src="imagenes/thumbs/di-tomaso.jpg" alt="Portada de Di Tomaso" loading="lazy"></div>
+        <div class="ficha-id">
+          <h2>Di Tomaso</h2>
+          <p class="ficha-autor">Autor actual: <strong>sin dato</strong></p>
+          <p class="ficha-motivo">Por qué está en esta lista: Falta autor/compositor documentado · Información histórica sin confirmar</p>
+          <details class="ficha-ref"><summary>Ver ficha actual del archivo</summary><p>Di Tomaso aparece en el archivo sin autor identificado. «Di Tomaso» es un apellido de raíz italiana; No se ha localizado un tango documentado con este título en los catálogos consultados. El catálogo no consigna autor.</p></details>
+        </div>
+      </div>
+      <div class="ficha-campos">
+        <label class="campo">
+      <span class="campo-label">Autor / compositor</span>
+      <input type="text" data-key="20:autor" value="" placeholder="Nombre y apellido">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Año / fecha estimada</span>
+      <input type="text" data-key="20:anio" value="" placeholder="p. ej. 1918, circa 1920">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Caballo / jockey / personaje / stud</span>
+      <input type="text" data-key="20:homenajeado" value="" placeholder="¿A quién o qué homenajea?">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Título correcto (si difiere)</span>
+      <input type="text" data-key="20:titulo" value="Di Tomaso" placeholder="Escribí el título tal como figura en la portada">
+    </label>
+      </div>
+      <div class="campo-ancho"><span class="campo-label">Categorías</span><div class="checks"><label class="check"><input type="checkbox" data-key="20:cat:Caballos"> Caballos</label><label class="check"><input type="checkbox" data-key="20:cat:Jockeys y personajes" checked> Jockeys y personajes</label><label class="check"><input type="checkbox" data-key="20:cat:Studs e instituciones"> Studs e instituciones</label><label class="check"><input type="checkbox" data-key="20:cat:Carreras y apuestas"> Carreras y apuestas</label><label class="check"><input type="checkbox" data-key="20:cat:Sin clasificar"> Sin clasificar</label></div></div>
+      <div class="ficha-campos">
+        <label class="campo campo-ancho">
+          <span class="campo-label">Descripción histórica</span>
+          <textarea data-key="20:descripcion" rows="4" placeholder="Historia de la obra, autor, intérprete, datos de la época…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Datos de la portada (dedicatoria, editor, ilustración)</span>
+          <textarea data-key="20:portada" rows="3" placeholder="Copiá textos, dedicatorias, sellos, número de placa…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Grabaciones conocidas / audio</span>
+          <textarea data-key="20:audio" rows="2" placeholder="Sello, año, intérprete, enlace o referencia"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Fuentes y observaciones</span>
+          <textarea data-key="20:fuentes" rows="2" placeholder="Libros, catálogos, archivos, dudas…"></textarea>
+        </label>
+      </div>
+    </article>
+    <article class="ficha" data-idx="21">
+      <div class="ficha-head">
+        <div class="ficha-cover"><img src="imagenes/thumbs/dale-pulpo.jpg" alt="Portada de Dale Pulpo" loading="lazy"></div>
+        <div class="ficha-id">
+          <h2>Dale Pulpo</h2>
+          <p class="ficha-autor">Autor actual: <strong>sin dato</strong></p>
+          <p class="ficha-motivo">Por qué está en esta lista: Falta autor/compositor documentado · Información histórica sin confirmar · Sin categoría temática</p>
+          <details class="ficha-ref"><summary>Ver ficha actual del archivo</summary><p>Dale Pulpo aparece en el archivo sin autor identificado. «Dale Pulpo» es una expresión coloquial sin equivalente claro en el léxico hípico; No se ha localizado un tango documentado con este título en los catálogos consultados. El catálogo no consigna autor.</p></details>
+        </div>
+      </div>
+      <div class="ficha-campos">
+        <label class="campo">
+      <span class="campo-label">Autor / compositor</span>
+      <input type="text" data-key="21:autor" value="" placeholder="Nombre y apellido">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Año / fecha estimada</span>
+      <input type="text" data-key="21:anio" value="" placeholder="p. ej. 1918, circa 1920">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Caballo / jockey / personaje / stud</span>
+      <input type="text" data-key="21:homenajeado" value="" placeholder="¿A quién o qué homenajea?">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Título correcto (si difiere)</span>
+      <input type="text" data-key="21:titulo" value="Dale Pulpo" placeholder="Escribí el título tal como figura en la portada">
+    </label>
+      </div>
+      <div class="campo-ancho"><span class="campo-label">Categorías</span><div class="checks"><label class="check"><input type="checkbox" data-key="21:cat:Caballos"> Caballos</label><label class="check"><input type="checkbox" data-key="21:cat:Jockeys y personajes"> Jockeys y personajes</label><label class="check"><input type="checkbox" data-key="21:cat:Studs e instituciones"> Studs e instituciones</label><label class="check"><input type="checkbox" data-key="21:cat:Carreras y apuestas"> Carreras y apuestas</label><label class="check"><input type="checkbox" data-key="21:cat:Sin clasificar" checked> Sin clasificar</label></div></div>
+      <div class="ficha-campos">
+        <label class="campo campo-ancho">
+          <span class="campo-label">Descripción histórica</span>
+          <textarea data-key="21:descripcion" rows="4" placeholder="Historia de la obra, autor, intérprete, datos de la época…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Datos de la portada (dedicatoria, editor, ilustración)</span>
+          <textarea data-key="21:portada" rows="3" placeholder="Copiá textos, dedicatorias, sellos, número de placa…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Grabaciones conocidas / audio</span>
+          <textarea data-key="21:audio" rows="2" placeholder="Sello, año, intérprete, enlace o referencia"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Fuentes y observaciones</span>
+          <textarea data-key="21:fuentes" rows="2" placeholder="Libros, catálogos, archivos, dudas…"></textarea>
+        </label>
+      </div>
+    </article>
+    <article class="ficha" data-idx="22">
+      <div class="ficha-head">
+        <div class="ficha-cover"><img src="imagenes/thumbs/correntino.jpg" alt="Portada de Correntino" loading="lazy"></div>
+        <div class="ficha-id">
+          <h2>Correntino</h2>
+          <p class="ficha-autor">Autor actual: <strong>sin dato</strong></p>
+          <p class="ficha-motivo">Por qué está en esta lista: Falta autor/compositor documentado · Información histórica sin confirmar</p>
+          <details class="ficha-ref"><summary>Ver ficha actual del archivo</summary><p>Correntino aparece en el archivo sin autor identificado. «Correntino» designa a una persona o a un caballo proveniente de la provincia de Corrientes; No se ha localizado un tango documentado con este título en los catálogos consultados. El catálogo no consigna autor.</p></details>
+        </div>
+      </div>
+      <div class="ficha-campos">
+        <label class="campo">
+      <span class="campo-label">Autor / compositor</span>
+      <input type="text" data-key="22:autor" value="" placeholder="Nombre y apellido">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Año / fecha estimada</span>
+      <input type="text" data-key="22:anio" value="" placeholder="p. ej. 1918, circa 1920">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Caballo / jockey / personaje / stud</span>
+      <input type="text" data-key="22:homenajeado" value="" placeholder="¿A quién o qué homenajea?">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Título correcto (si difiere)</span>
+      <input type="text" data-key="22:titulo" value="Correntino" placeholder="Escribí el título tal como figura en la portada">
+    </label>
+      </div>
+      <div class="campo-ancho"><span class="campo-label">Categorías</span><div class="checks"><label class="check"><input type="checkbox" data-key="22:cat:Caballos" checked> Caballos</label><label class="check"><input type="checkbox" data-key="22:cat:Jockeys y personajes"> Jockeys y personajes</label><label class="check"><input type="checkbox" data-key="22:cat:Studs e instituciones"> Studs e instituciones</label><label class="check"><input type="checkbox" data-key="22:cat:Carreras y apuestas"> Carreras y apuestas</label><label class="check"><input type="checkbox" data-key="22:cat:Sin clasificar"> Sin clasificar</label></div></div>
+      <div class="ficha-campos">
+        <label class="campo campo-ancho">
+          <span class="campo-label">Descripción histórica</span>
+          <textarea data-key="22:descripcion" rows="4" placeholder="Historia de la obra, autor, intérprete, datos de la época…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Datos de la portada (dedicatoria, editor, ilustración)</span>
+          <textarea data-key="22:portada" rows="3" placeholder="Copiá textos, dedicatorias, sellos, número de placa…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Grabaciones conocidas / audio</span>
+          <textarea data-key="22:audio" rows="2" placeholder="Sello, año, intérprete, enlace o referencia"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Fuentes y observaciones</span>
+          <textarea data-key="22:fuentes" rows="2" placeholder="Libros, catálogos, archivos, dudas…"></textarea>
+        </label>
+      </div>
+    </article>
+    <article class="ficha" data-idx="23">
+      <div class="ficha-head">
+        <div class="ficha-cover"><img src="imagenes/thumbs/antunez.jpg" alt="Portada de Antunez" loading="lazy"></div>
+        <div class="ficha-id">
+          <h2>Antunez</h2>
+          <p class="ficha-autor">Autor actual: <strong>sin dato</strong></p>
+          <p class="ficha-motivo">Por qué está en esta lista: Falta autor/compositor documentado · Información histórica sin confirmar</p>
+          <details class="ficha-ref"><summary>Ver ficha actual del archivo</summary><p>Antunez aparece en el archivo sin autor identificado. «Antúnez» es un apellido de origen ibérico; No se ha localizado un tango documentado con este título en los catálogos consultados. El catálogo no consigna autor.</p></details>
+        </div>
+      </div>
+      <div class="ficha-campos">
+        <label class="campo">
+      <span class="campo-label">Autor / compositor</span>
+      <input type="text" data-key="23:autor" value="" placeholder="Nombre y apellido">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Año / fecha estimada</span>
+      <input type="text" data-key="23:anio" value="" placeholder="p. ej. 1918, circa 1920">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Caballo / jockey / personaje / stud</span>
+      <input type="text" data-key="23:homenajeado" value="" placeholder="¿A quién o qué homenajea?">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Título correcto (si difiere)</span>
+      <input type="text" data-key="23:titulo" value="Antunez" placeholder="Escribí el título tal como figura en la portada">
+    </label>
+      </div>
+      <div class="campo-ancho"><span class="campo-label">Categorías</span><div class="checks"><label class="check"><input type="checkbox" data-key="23:cat:Caballos"> Caballos</label><label class="check"><input type="checkbox" data-key="23:cat:Jockeys y personajes" checked> Jockeys y personajes</label><label class="check"><input type="checkbox" data-key="23:cat:Studs e instituciones"> Studs e instituciones</label><label class="check"><input type="checkbox" data-key="23:cat:Carreras y apuestas"> Carreras y apuestas</label><label class="check"><input type="checkbox" data-key="23:cat:Sin clasificar"> Sin clasificar</label></div></div>
+      <div class="ficha-campos">
+        <label class="campo campo-ancho">
+          <span class="campo-label">Descripción histórica</span>
+          <textarea data-key="23:descripcion" rows="4" placeholder="Historia de la obra, autor, intérprete, datos de la época…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Datos de la portada (dedicatoria, editor, ilustración)</span>
+          <textarea data-key="23:portada" rows="3" placeholder="Copiá textos, dedicatorias, sellos, número de placa…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Grabaciones conocidas / audio</span>
+          <textarea data-key="23:audio" rows="2" placeholder="Sello, año, intérprete, enlace o referencia"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Fuentes y observaciones</span>
+          <textarea data-key="23:fuentes" rows="2" placeholder="Libros, catálogos, archivos, dudas…"></textarea>
+        </label>
+      </div>
+    </article>
+    <article class="ficha" data-idx="24">
+      <div class="ficha-head">
+        <div class="ficha-cover"><img src="imagenes/thumbs/anibal-etchart.jpg" alt="Portada de Anibal Etchart" loading="lazy"></div>
+        <div class="ficha-id">
+          <h2>Anibal Etchart</h2>
+          <p class="ficha-autor">Autor actual: <strong>sin dato</strong></p>
+          <p class="ficha-motivo">Por qué está en esta lista: Falta autor/compositor documentado · Información histórica sin confirmar</p>
+          <details class="ficha-ref"><summary>Ver ficha actual del archivo</summary><p>Anibal Etchart aparece en el archivo sin autor identificado. «Etchart» es un apellido muy vinculado a las carreras argentinas y uruguayas; Aníbal puede ser nombre de jockey, de caballo o de persona allegada al turf. El catálogo no consigna autor.</p></details>
+        </div>
+      </div>
+      <div class="ficha-campos">
+        <label class="campo">
+      <span class="campo-label">Autor / compositor</span>
+      <input type="text" data-key="24:autor" value="" placeholder="Nombre y apellido">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Año / fecha estimada</span>
+      <input type="text" data-key="24:anio" value="" placeholder="p. ej. 1918, circa 1920">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Caballo / jockey / personaje / stud</span>
+      <input type="text" data-key="24:homenajeado" value="" placeholder="¿A quién o qué homenajea?">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Título correcto (si difiere)</span>
+      <input type="text" data-key="24:titulo" value="Anibal Etchart" placeholder="Escribí el título tal como figura en la portada">
+    </label>
+      </div>
+      <div class="campo-ancho"><span class="campo-label">Categorías</span><div class="checks"><label class="check"><input type="checkbox" data-key="24:cat:Caballos"> Caballos</label><label class="check"><input type="checkbox" data-key="24:cat:Jockeys y personajes" checked> Jockeys y personajes</label><label class="check"><input type="checkbox" data-key="24:cat:Studs e instituciones"> Studs e instituciones</label><label class="check"><input type="checkbox" data-key="24:cat:Carreras y apuestas"> Carreras y apuestas</label><label class="check"><input type="checkbox" data-key="24:cat:Sin clasificar"> Sin clasificar</label></div></div>
+      <div class="ficha-campos">
+        <label class="campo campo-ancho">
+          <span class="campo-label">Descripción histórica</span>
+          <textarea data-key="24:descripcion" rows="4" placeholder="Historia de la obra, autor, intérprete, datos de la época…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Datos de la portada (dedicatoria, editor, ilustración)</span>
+          <textarea data-key="24:portada" rows="3" placeholder="Copiá textos, dedicatorias, sellos, número de placa…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Grabaciones conocidas / audio</span>
+          <textarea data-key="24:audio" rows="2" placeholder="Sello, año, intérprete, enlace o referencia"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Fuentes y observaciones</span>
+          <textarea data-key="24:fuentes" rows="2" placeholder="Libros, catálogos, archivos, dudas…"></textarea>
+        </label>
+      </div>
+    </article>
+    <article class="ficha" data-idx="25">
+      <div class="ficha-head">
+        <div class="ficha-cover"><img src="imagenes/thumbs/vamos-topo-todavia.jpg" alt="Portada de ¡Vamos Topo Todavia!" loading="lazy"></div>
+        <div class="ficha-id">
+          <h2>¡Vamos Topo Todavia!</h2>
+          <p class="ficha-autor">Autor actual: <strong>sin dato</strong></p>
+          <p class="ficha-motivo">Por qué está en esta lista: Falta autor/compositor documentado · Información histórica sin confirmar</p>
+          <details class="ficha-ref"><summary>Ver ficha actual del archivo</summary><p>¡Vamos Topo Todavia! aparece en el archivo sin autor identificado. «Topo» es un apode corriente en la sociedad porteña para alguien discreto o subterranean; No se ha localizado un tango documentado con este título en los catálogos consultados. El catálogo no consigna autor.</p></details>
+        </div>
+      </div>
+      <div class="ficha-campos">
+        <label class="campo">
+      <span class="campo-label">Autor / compositor</span>
+      <input type="text" data-key="25:autor" value="" placeholder="Nombre y apellido">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Año / fecha estimada</span>
+      <input type="text" data-key="25:anio" value="" placeholder="p. ej. 1918, circa 1920">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Caballo / jockey / personaje / stud</span>
+      <input type="text" data-key="25:homenajeado" value="" placeholder="¿A quién o qué homenajea?">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Título correcto (si difiere)</span>
+      <input type="text" data-key="25:titulo" value="¡Vamos Topo Todavia!" placeholder="Escribí el título tal como figura en la portada">
+    </label>
+      </div>
+      <div class="campo-ancho"><span class="campo-label">Categorías</span><div class="checks"><label class="check"><input type="checkbox" data-key="25:cat:Caballos"> Caballos</label><label class="check"><input type="checkbox" data-key="25:cat:Jockeys y personajes" checked> Jockeys y personajes</label><label class="check"><input type="checkbox" data-key="25:cat:Studs e instituciones"> Studs e instituciones</label><label class="check"><input type="checkbox" data-key="25:cat:Carreras y apuestas"> Carreras y apuestas</label><label class="check"><input type="checkbox" data-key="25:cat:Sin clasificar"> Sin clasificar</label></div></div>
+      <div class="ficha-campos">
+        <label class="campo campo-ancho">
+          <span class="campo-label">Descripción histórica</span>
+          <textarea data-key="25:descripcion" rows="4" placeholder="Historia de la obra, autor, intérprete, datos de la época…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Datos de la portada (dedicatoria, editor, ilustración)</span>
+          <textarea data-key="25:portada" rows="3" placeholder="Copiá textos, dedicatorias, sellos, número de placa…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Grabaciones conocidas / audio</span>
+          <textarea data-key="25:audio" rows="2" placeholder="Sello, año, intérprete, enlace o referencia"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Fuentes y observaciones</span>
+          <textarea data-key="25:fuentes" rows="2" placeholder="Libros, catálogos, archivos, dudas…"></textarea>
+        </label>
+      </div>
+    </article>
+    <article class="ficha" data-idx="26">
+      <div class="ficha-head">
+        <div class="ficha-cover"><img src="imagenes/thumbs/perseus.jpg" alt="Portada de Perseus" loading="lazy"></div>
+        <div class="ficha-id">
+          <h2>Perseus</h2>
+          <p class="ficha-autor">Autor actual: <strong>sin dato</strong></p>
+          <p class="ficha-motivo">Por qué está en esta lista: Falta autor/compositor documentado · Información histórica sin confirmar</p>
+          <details class="ficha-ref"><summary>Ver ficha actual del archivo</summary><p>Perseus aparece en el archivo sin autor identificado. «Perseus» es un nombre propio de raíz griega; No se ha localizado un tango documentado con este título en los catálogos consultados. El catálogo no consigna autor.</p></details>
+        </div>
+      </div>
+      <div class="ficha-campos">
+        <label class="campo">
+      <span class="campo-label">Autor / compositor</span>
+      <input type="text" data-key="26:autor" value="" placeholder="Nombre y apellido">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Año / fecha estimada</span>
+      <input type="text" data-key="26:anio" value="" placeholder="p. ej. 1918, circa 1920">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Caballo / jockey / personaje / stud</span>
+      <input type="text" data-key="26:homenajeado" value="" placeholder="¿A quién o qué homenajea?">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Título correcto (si difiere)</span>
+      <input type="text" data-key="26:titulo" value="Perseus" placeholder="Escribí el título tal como figura en la portada">
+    </label>
+      </div>
+      <div class="campo-ancho"><span class="campo-label">Categorías</span><div class="checks"><label class="check"><input type="checkbox" data-key="26:cat:Caballos" checked> Caballos</label><label class="check"><input type="checkbox" data-key="26:cat:Jockeys y personajes"> Jockeys y personajes</label><label class="check"><input type="checkbox" data-key="26:cat:Studs e instituciones"> Studs e instituciones</label><label class="check"><input type="checkbox" data-key="26:cat:Carreras y apuestas"> Carreras y apuestas</label><label class="check"><input type="checkbox" data-key="26:cat:Sin clasificar"> Sin clasificar</label></div></div>
+      <div class="ficha-campos">
+        <label class="campo campo-ancho">
+          <span class="campo-label">Descripción histórica</span>
+          <textarea data-key="26:descripcion" rows="4" placeholder="Historia de la obra, autor, intérprete, datos de la época…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Datos de la portada (dedicatoria, editor, ilustración)</span>
+          <textarea data-key="26:portada" rows="3" placeholder="Copiá textos, dedicatorias, sellos, número de placa…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Grabaciones conocidas / audio</span>
+          <textarea data-key="26:audio" rows="2" placeholder="Sello, año, intérprete, enlace o referencia"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Fuentes y observaciones</span>
+          <textarea data-key="26:fuentes" rows="2" placeholder="Libros, catálogos, archivos, dudas…"></textarea>
+        </label>
+      </div>
+    </article>
+    <article class="ficha" data-idx="27">
+      <div class="ficha-head">
+        <div class="ficha-cover"><img src="imagenes/thumbs/crack-penny-post.jpg" alt="Portada de Crack Penny Post" loading="lazy"></div>
+        <div class="ficha-id">
+          <h2>Crack Penny Post</h2>
+          <p class="ficha-autor">Autor actual: <strong>sin dato</strong></p>
+          <p class="ficha-motivo">Por qué está en esta lista: Falta autor/compositor documentado · Información histórica sin confirmar</p>
+          <details class="ficha-ref"><summary>Ver ficha actual del archivo</summary><p>Crack Penny Post aparece en el archivo sin autor identificado. «Crack» es la palabra del turf para un campeón; «Penny» y «Post» sugieren un nombre de caballo con resonancia inglesa; No se ha localizado un tango documentado con este título en los catálogos consultados. El catálogo no consigna autor.</p></details>
+        </div>
+      </div>
+      <div class="ficha-campos">
+        <label class="campo">
+      <span class="campo-label">Autor / compositor</span>
+      <input type="text" data-key="27:autor" value="" placeholder="Nombre y apellido">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Año / fecha estimada</span>
+      <input type="text" data-key="27:anio" value="" placeholder="p. ej. 1918, circa 1920">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Caballo / jockey / personaje / stud</span>
+      <input type="text" data-key="27:homenajeado" value="" placeholder="¿A quién o qué homenajea?">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Título correcto (si difiere)</span>
+      <input type="text" data-key="27:titulo" value="Crack Penny Post" placeholder="Escribí el título tal como figura en la portada">
+    </label>
+      </div>
+      <div class="campo-ancho"><span class="campo-label">Categorías</span><div class="checks"><label class="check"><input type="checkbox" data-key="27:cat:Caballos" checked> Caballos</label><label class="check"><input type="checkbox" data-key="27:cat:Jockeys y personajes"> Jockeys y personajes</label><label class="check"><input type="checkbox" data-key="27:cat:Studs e instituciones"> Studs e instituciones</label><label class="check"><input type="checkbox" data-key="27:cat:Carreras y apuestas"> Carreras y apuestas</label><label class="check"><input type="checkbox" data-key="27:cat:Sin clasificar"> Sin clasificar</label></div></div>
+      <div class="ficha-campos">
+        <label class="campo campo-ancho">
+          <span class="campo-label">Descripción histórica</span>
+          <textarea data-key="27:descripcion" rows="4" placeholder="Historia de la obra, autor, intérprete, datos de la época…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Datos de la portada (dedicatoria, editor, ilustración)</span>
+          <textarea data-key="27:portada" rows="3" placeholder="Copiá textos, dedicatorias, sellos, número de placa…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Grabaciones conocidas / audio</span>
+          <textarea data-key="27:audio" rows="2" placeholder="Sello, año, intérprete, enlace o referencia"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Fuentes y observaciones</span>
+          <textarea data-key="27:fuentes" rows="2" placeholder="Libros, catálogos, archivos, dudas…"></textarea>
+        </label>
+      </div>
+    </article>
+    <article class="ficha" data-idx="28">
+      <div class="ficha-head">
+        <div class="ficha-cover"><img src="imagenes/thumbs/cocles.jpg" alt="Portada de Cocles" loading="lazy"></div>
+        <div class="ficha-id">
+          <h2>Cocles</h2>
+          <p class="ficha-autor">Autor actual: <strong>sin dato</strong></p>
+          <p class="ficha-motivo">Por qué está en esta lista: Falta autor/compositor documentado · Información histórica sin confirmar · Sin categoría temática</p>
+          <details class="ficha-ref"><summary>Ver ficha actual del archivo</summary><p>Cocles aparece en el archivo sin autor identificado. «Cocles» puede ser un nombre propio o una lectura defectuosa de otro título; No se ha localizado un tango documentado con este título en los catálogos consultados. El catálogo no consigna autor.</p></details>
+        </div>
+      </div>
+      <div class="ficha-campos">
+        <label class="campo">
+      <span class="campo-label">Autor / compositor</span>
+      <input type="text" data-key="28:autor" value="" placeholder="Nombre y apellido">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Año / fecha estimada</span>
+      <input type="text" data-key="28:anio" value="" placeholder="p. ej. 1918, circa 1920">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Caballo / jockey / personaje / stud</span>
+      <input type="text" data-key="28:homenajeado" value="" placeholder="¿A quién o qué homenajea?">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Título correcto (si difiere)</span>
+      <input type="text" data-key="28:titulo" value="Cocles" placeholder="Escribí el título tal como figura en la portada">
+    </label>
+      </div>
+      <div class="campo-ancho"><span class="campo-label">Categorías</span><div class="checks"><label class="check"><input type="checkbox" data-key="28:cat:Caballos"> Caballos</label><label class="check"><input type="checkbox" data-key="28:cat:Jockeys y personajes"> Jockeys y personajes</label><label class="check"><input type="checkbox" data-key="28:cat:Studs e instituciones"> Studs e instituciones</label><label class="check"><input type="checkbox" data-key="28:cat:Carreras y apuestas"> Carreras y apuestas</label><label class="check"><input type="checkbox" data-key="28:cat:Sin clasificar" checked> Sin clasificar</label></div></div>
+      <div class="ficha-campos">
+        <label class="campo campo-ancho">
+          <span class="campo-label">Descripción histórica</span>
+          <textarea data-key="28:descripcion" rows="4" placeholder="Historia de la obra, autor, intérprete, datos de la época…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Datos de la portada (dedicatoria, editor, ilustración)</span>
+          <textarea data-key="28:portada" rows="3" placeholder="Copiá textos, dedicatorias, sellos, número de placa…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Grabaciones conocidas / audio</span>
+          <textarea data-key="28:audio" rows="2" placeholder="Sello, año, intérprete, enlace o referencia"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Fuentes y observaciones</span>
+          <textarea data-key="28:fuentes" rows="2" placeholder="Libros, catálogos, archivos, dudas…"></textarea>
+        </label>
+      </div>
+    </article>
+    <article class="ficha" data-idx="29">
+      <div class="ficha-head">
+        <div class="ficha-cover"><img src="imagenes/thumbs/a-la-vuelta.jpg" alt="Portada de A la Vuelta" loading="lazy"></div>
+        <div class="ficha-id">
+          <h2>A la Vuelta</h2>
+          <p class="ficha-autor">Autor actual: <strong>Hugo Matienzo</strong></p>
+          <p class="ficha-motivo">Por qué está en esta lista: Sin categoría temática</p>
+          <details class="ficha-ref"><summary>Ver ficha actual del archivo</summary><p>Hay una grabación muy temprana de este tango: la Victor Argentine Orchestra, matriz B-3605, publicada como Victor 3274 y fechada el 25 de julio de 1906, cuando el tango apenas entraba al disco. La base tango.info atribuye ese registro a Próspero Cimaglia y no a Hugo Matienzo, como figura en el catálogo, y la diferencia importa: en 1906 Matienzo tenía seis años, así que la obra de esa fecha no puede ser suya. Lo más probable es que existan dos obras homónimas o que la atribución del catálogo sea errónea. Se conserva como instrumentación de orquesta típica, con el carácter de archivo de las partituras más antiguas.</p></details>
+        </div>
+      </div>
+      <div class="ficha-campos">
+        <label class="campo">
+      <span class="campo-label">Autor / compositor</span>
+      <input type="text" data-key="29:autor" value="Hugo Matienzo" placeholder="Nombre y apellido">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Año / fecha estimada</span>
+      <input type="text" data-key="29:anio" value="" placeholder="p. ej. 1918, circa 1920">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Caballo / jockey / personaje / stud</span>
+      <input type="text" data-key="29:homenajeado" value="" placeholder="¿A quién o qué homenajea?">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Título correcto (si difiere)</span>
+      <input type="text" data-key="29:titulo" value="A la Vuelta" placeholder="Escribí el título tal como figura en la portada">
+    </label>
+      </div>
+      <div class="campo-ancho"><span class="campo-label">Categorías</span><div class="checks"><label class="check"><input type="checkbox" data-key="29:cat:Caballos"> Caballos</label><label class="check"><input type="checkbox" data-key="29:cat:Jockeys y personajes"> Jockeys y personajes</label><label class="check"><input type="checkbox" data-key="29:cat:Studs e instituciones"> Studs e instituciones</label><label class="check"><input type="checkbox" data-key="29:cat:Carreras y apuestas"> Carreras y apuestas</label><label class="check"><input type="checkbox" data-key="29:cat:Sin clasificar" checked> Sin clasificar</label></div></div>
+      <div class="ficha-campos">
+        <label class="campo campo-ancho">
+          <span class="campo-label">Descripción histórica</span>
+          <textarea data-key="29:descripcion" rows="4" placeholder="Historia de la obra, autor, intérprete, datos de la época…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Datos de la portada (dedicatoria, editor, ilustración)</span>
+          <textarea data-key="29:portada" rows="3" placeholder="Copiá textos, dedicatorias, sellos, número de placa…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Grabaciones conocidas / audio</span>
+          <textarea data-key="29:audio" rows="2" placeholder="Sello, año, intérprete, enlace o referencia"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Fuentes y observaciones</span>
+          <textarea data-key="29:fuentes" rows="2" placeholder="Libros, catálogos, archivos, dudas…"></textarea>
+        </label>
+      </div>
+    </article>
+    <article class="ficha" data-idx="30">
+      <div class="ficha-head">
+        <div class="ficha-cover"><img src="imagenes/thumbs/jockey-club.jpg" alt="Portada de Jockey Club" loading="lazy"></div>
+        <div class="ficha-id">
+          <h2>Jockey Club</h2>
+          <p class="ficha-autor">Autor actual: <strong>P. Rafaelli (h)</strong></p>
+          <p class="ficha-motivo">Por qué está en esta lista: Información histórica sin confirmar</p>
+          <details class="ficha-ref"><summary>Ver ficha actual del archivo</summary><p>El título remite al Jockey Club de Buenos Aires, la institución que administró la actividad hípica del país durante más de un siglo y que fue fundada en 1882 por Carlos Pellegrini, cuando el turf empezaba a organizarse como industria de ocio. El Hipódromo de Palermo, nacido hacia 1876, fue su escenario principal, y el Gran Premio Jockey Club se convirtió en uno de los clásicos de mayor prestigio del calendario. No se encontró un tango documentado con este título y la firma que figura en el catálogo, P. Rafaelli, de modo que la atribución queda sin confirmar.</p></details>
+        </div>
+      </div>
+      <div class="ficha-campos">
+        <label class="campo">
+      <span class="campo-label">Autor / compositor</span>
+      <input type="text" data-key="30:autor" value="P. Rafaelli (h)" placeholder="Nombre y apellido">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Año / fecha estimada</span>
+      <input type="text" data-key="30:anio" value="" placeholder="p. ej. 1918, circa 1920">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Caballo / jockey / personaje / stud</span>
+      <input type="text" data-key="30:homenajeado" value="" placeholder="¿A quién o qué homenajea?">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Título correcto (si difiere)</span>
+      <input type="text" data-key="30:titulo" value="Jockey Club" placeholder="Escribí el título tal como figura en la portada">
+    </label>
+      </div>
+      <div class="campo-ancho"><span class="campo-label">Categorías</span><div class="checks"><label class="check"><input type="checkbox" data-key="30:cat:Caballos"> Caballos</label><label class="check"><input type="checkbox" data-key="30:cat:Jockeys y personajes"> Jockeys y personajes</label><label class="check"><input type="checkbox" data-key="30:cat:Studs e instituciones" checked> Studs e instituciones</label><label class="check"><input type="checkbox" data-key="30:cat:Carreras y apuestas"> Carreras y apuestas</label><label class="check"><input type="checkbox" data-key="30:cat:Sin clasificar"> Sin clasificar</label></div></div>
+      <div class="ficha-campos">
+        <label class="campo campo-ancho">
+          <span class="campo-label">Descripción histórica</span>
+          <textarea data-key="30:descripcion" rows="4" placeholder="Historia de la obra, autor, intérprete, datos de la época…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Datos de la portada (dedicatoria, editor, ilustración)</span>
+          <textarea data-key="30:portada" rows="3" placeholder="Copiá textos, dedicatorias, sellos, número de placa…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Grabaciones conocidas / audio</span>
+          <textarea data-key="30:audio" rows="2" placeholder="Sello, año, intérprete, enlace o referencia"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Fuentes y observaciones</span>
+          <textarea data-key="30:fuentes" rows="2" placeholder="Libros, catálogos, archivos, dudas…"></textarea>
+        </label>
+      </div>
+    </article>
+    <article class="ficha" data-idx="31">
+      <div class="ficha-head">
+        <div class="ficha-cover"><img src="imagenes/thumbs/la-recta-final.jpg" alt="Portada de La Recta Final" loading="lazy"></div>
+        <div class="ficha-id">
+          <h2>La Recta Final</h2>
+          <p class="ficha-autor">Autor actual: <strong>Augusto A. Gentile</strong></p>
+          <p class="ficha-motivo">Por qué está en esta lista: Datos a verificar</p>
+          <details class="ficha-ref"><summary>Ver ficha actual del archivo</summary><p>La obra documentada con este título es de Antonio Romano y Javier Mossa, no de Augusto A. Gentile como figura en el catálogo, y el estudio de Crespi y Pinzón recoge su dedicatoria: «Dedicado a nuestros amigos Luis Pozzi (Luiggin), Juan Podestá y Francisco Ledda». Es llamativa la coincidencia entre esos nombres y los que aparecen en el catálogo bajo otros títulos, ya que Luis Pozzi vuelve a figurar en «Gritería», lo que sugiere una red estable entre los músicos de la época. El título pertenece a la jerga de las carreras: la recta final es el último tramo de la pista, donde se deciden las carreras, y por eso funciona tan bien como dedicatoria a un grupo de amigos del turf.</p></details>
+        </div>
+      </div>
+      <div class="ficha-campos">
+        <label class="campo">
+      <span class="campo-label">Autor / compositor</span>
+      <input type="text" data-key="31:autor" value="Augusto A. Gentile" placeholder="Nombre y apellido">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Año / fecha estimada</span>
+      <input type="text" data-key="31:anio" value="" placeholder="p. ej. 1918, circa 1920">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Caballo / jockey / personaje / stud</span>
+      <input type="text" data-key="31:homenajeado" value="" placeholder="¿A quién o qué homenajea?">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Título correcto (si difiere)</span>
+      <input type="text" data-key="31:titulo" value="La Recta Final" placeholder="Escribí el título tal como figura en la portada">
+    </label>
+      </div>
+      <div class="campo-ancho"><span class="campo-label">Categorías</span><div class="checks"><label class="check"><input type="checkbox" data-key="31:cat:Caballos"> Caballos</label><label class="check"><input type="checkbox" data-key="31:cat:Jockeys y personajes"> Jockeys y personajes</label><label class="check"><input type="checkbox" data-key="31:cat:Studs e instituciones"> Studs e instituciones</label><label class="check"><input type="checkbox" data-key="31:cat:Carreras y apuestas" checked> Carreras y apuestas</label><label class="check"><input type="checkbox" data-key="31:cat:Sin clasificar"> Sin clasificar</label></div></div>
+      <div class="ficha-campos">
+        <label class="campo campo-ancho">
+          <span class="campo-label">Descripción histórica</span>
+          <textarea data-key="31:descripcion" rows="4" placeholder="Historia de la obra, autor, intérprete, datos de la época…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Datos de la portada (dedicatoria, editor, ilustración)</span>
+          <textarea data-key="31:portada" rows="3" placeholder="Copiá textos, dedicatorias, sellos, número de placa…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Grabaciones conocidas / audio</span>
+          <textarea data-key="31:audio" rows="2" placeholder="Sello, año, intérprete, enlace o referencia"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Fuentes y observaciones</span>
+          <textarea data-key="31:fuentes" rows="2" placeholder="Libros, catálogos, archivos, dudas…"></textarea>
+        </label>
+      </div>
+    </article>
+    <article class="ficha" data-idx="32">
+      <div class="ficha-head">
+        <div class="ficha-cover"><img src="imagenes/thumbs/la-polla.jpg" alt="Portada de La Polla" loading="lazy"></div>
+        <div class="ficha-id">
+          <h2>La Polla</h2>
+          <p class="ficha-autor">Autor actual: <strong>A. Romano / J. Mossa</strong></p>
+          <p class="ficha-motivo">Por qué está en esta lista: Información histórica sin confirmar</p>
+          <details class="ficha-ref"><summary>Ver ficha actual del archivo</summary><p>La Polla es un tango de Francisco Canaro. Compuesta hacia 1915 por Francisco Canaro; Unos años después recibió letra de Luis César Amadori y se transformó en el celebérrimo «Madreselva»; El cambio de título no fue casual: «madreselva» desplazó el vocabulario hípico original. Otras obras del autor presentes en el catálogo: «Madreselva». El catálogo atribuye la obra a Antonio Romano y Javier Mossa, nombres que corresponden a la dedicatoria de «La recta final»; probablemente un cruce de datos.</p></details>
+        </div>
+      </div>
+      <div class="ficha-campos">
+        <label class="campo">
+      <span class="campo-label">Autor / compositor</span>
+      <input type="text" data-key="32:autor" value="A. Romano / J. Mossa" placeholder="Nombre y apellido">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Año / fecha estimada</span>
+      <input type="text" data-key="32:anio" value="" placeholder="p. ej. 1918, circa 1920">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Caballo / jockey / personaje / stud</span>
+      <input type="text" data-key="32:homenajeado" value="" placeholder="¿A quién o qué homenajea?">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Título correcto (si difiere)</span>
+      <input type="text" data-key="32:titulo" value="La Polla" placeholder="Escribí el título tal como figura en la portada">
+    </label>
+      </div>
+      <div class="campo-ancho"><span class="campo-label">Categorías</span><div class="checks"><label class="check"><input type="checkbox" data-key="32:cat:Caballos"> Caballos</label><label class="check"><input type="checkbox" data-key="32:cat:Jockeys y personajes"> Jockeys y personajes</label><label class="check"><input type="checkbox" data-key="32:cat:Studs e instituciones"> Studs e instituciones</label><label class="check"><input type="checkbox" data-key="32:cat:Carreras y apuestas" checked> Carreras y apuestas</label><label class="check"><input type="checkbox" data-key="32:cat:Sin clasificar"> Sin clasificar</label></div></div>
+      <div class="ficha-campos">
+        <label class="campo campo-ancho">
+          <span class="campo-label">Descripción histórica</span>
+          <textarea data-key="32:descripcion" rows="4" placeholder="Historia de la obra, autor, intérprete, datos de la época…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Datos de la portada (dedicatoria, editor, ilustración)</span>
+          <textarea data-key="32:portada" rows="3" placeholder="Copiá textos, dedicatorias, sellos, número de placa…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Grabaciones conocidas / audio</span>
+          <textarea data-key="32:audio" rows="2" placeholder="Sello, año, intérprete, enlace o referencia"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Fuentes y observaciones</span>
+          <textarea data-key="32:fuentes" rows="2" placeholder="Libros, catálogos, archivos, dudas…"></textarea>
+        </label>
+      </div>
+    </article>
+    <article class="ficha" data-idx="33">
+      <div class="ficha-head">
+        <div class="ficha-cover"><img src="imagenes/thumbs/telescopico.jpg" alt="Portada de Telescópico" loading="lazy"></div>
+        <div class="ficha-id">
+          <h2>Telescópico</h2>
+          <p class="ficha-autor">Autor actual: <strong>C. García Dávila y José R. Valotta</strong></p>
+          <p class="ficha-motivo">Por qué está en esta lista: Información histórica sin confirmar · Sin categoría temática</p>
+          <details class="ficha-ref"><summary>Ver ficha actual del archivo</summary><p>«Telescópico» es un tango de C. García Dávila y José R. Valotta, editado en primera edición por la M.A.I. Editorial. La portada anuncia que fue «grabado en Discos BE por Víctor D&#x27;Amario y su Orquesta Típica» y reproduce la fotografía de Alfredo De Angelis. La grabación no se ha localizado en línea. No ha podido establecerse un vínculo hípico preciso del título, por lo que la obra se conserva sin clasificar en el archivo.</p></details>
+        </div>
+      </div>
+      <div class="ficha-campos">
+        <label class="campo">
+      <span class="campo-label">Autor / compositor</span>
+      <input type="text" data-key="33:autor" value="C. García Dávila y José R. Valotta" placeholder="Nombre y apellido">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Año / fecha estimada</span>
+      <input type="text" data-key="33:anio" value="" placeholder="p. ej. 1918, circa 1920">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Caballo / jockey / personaje / stud</span>
+      <input type="text" data-key="33:homenajeado" value="" placeholder="¿A quién o qué homenajea?">
+    </label>
+        <label class="campo">
+      <span class="campo-label">Título correcto (si difiere)</span>
+      <input type="text" data-key="33:titulo" value="Telescópico" placeholder="Escribí el título tal como figura en la portada">
+    </label>
+      </div>
+      <div class="campo-ancho"><span class="campo-label">Categorías</span><div class="checks"><label class="check"><input type="checkbox" data-key="33:cat:Caballos"> Caballos</label><label class="check"><input type="checkbox" data-key="33:cat:Jockeys y personajes"> Jockeys y personajes</label><label class="check"><input type="checkbox" data-key="33:cat:Studs e instituciones"> Studs e instituciones</label><label class="check"><input type="checkbox" data-key="33:cat:Carreras y apuestas"> Carreras y apuestas</label><label class="check"><input type="checkbox" data-key="33:cat:Sin clasificar" checked> Sin clasificar</label></div></div>
+      <div class="ficha-campos">
+        <label class="campo campo-ancho">
+          <span class="campo-label">Descripción histórica</span>
+          <textarea data-key="33:descripcion" rows="4" placeholder="Historia de la obra, autor, intérprete, datos de la época…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Datos de la portada (dedicatoria, editor, ilustración)</span>
+          <textarea data-key="33:portada" rows="3" placeholder="Copiá textos, dedicatorias, sellos, número de placa…"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Grabaciones conocidas / audio</span>
+          <textarea data-key="33:audio" rows="2" placeholder="Sello, año, intérprete, enlace o referencia"></textarea>
+        </label>
+        <label class="campo campo-ancho">
+          <span class="campo-label">Fuentes y observaciones</span>
+          <textarea data-key="33:fuentes" rows="2" placeholder="Libros, catálogos, archivos, dudas…"></textarea>
+        </label>
+      </div>
+    </article>
+  <p class="pie">Archivo del Turf Rioplatense · Tangos y Partituras · Fichas de colaboración</p>
+</div>
+<script>
+(function () {
+  const KEY = 'turf-completar-v1';
+  const estado = document.getElementById('estado');
+  let timer = null;
+  function recoger() {
+    const data = {};
+    document.querySelectorAll('[data-key]').forEach(function (el) {
+      data[el.dataset.key] = el.type === 'checkbox' ? el.checked : el.value;
+    });
+    return data;
+  }
+  function pintar(data) {
+    document.querySelectorAll('[data-key]').forEach(function (el) {
+      if (!(el.dataset.key in data)) return;
+      if (el.type === 'checkbox') el.checked = !!data[el.dataset.key];
+      else el.value = data[el.dataset.key];
+    });
+  }
+  function guardar(silencioso) {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(recoger()));
+      if (!silencioso) {
+        estado.textContent = 'Borrador guardado ' + new Date().toLocaleTimeString();
+        setTimeout(function () { estado.textContent = ''; }, 2500);
+      }
+    } catch (e) { estado.textContent = 'No se pudo guardar: ' + e.message; }
+  }
+  function cargar() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) { pintar(JSON.parse(raw)); estado.textContent = 'Borrador restaurado'; setTimeout(function () { estado.textContent = ''; }, 2500); }
+    } catch (e) {}
+  }
+  document.addEventListener('input', function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () { guardar(true); }, 700);
+  });
+  document.addEventListener('change', function () { guardar(true); });
+  document.getElementById('guardar').addEventListener('click', function () { guardar(false); });
+  document.getElementById('borrar').addEventListener('click', function () {
+    if (!confirm('¿Borrar todo el borrador guardado?')) return;
+    localStorage.removeItem(KEY);
+    document.querySelectorAll('[data-key]').forEach(function (el) { if (el.type === 'checkbox') el.checked = false; else el.value = ''; });
+    estado.textContent = 'Borrador borrado';
+  });
+  document.getElementById('exportar').addEventListener('click', function () {
+    const data = recoger();
+    const fichas = [];
+    document.querySelectorAll('.ficha').forEach(function (f) {
+      const idx = f.dataset.idx;
+      const titulo = f.querySelector('h2').textContent;
+      const item = { titulo: titulo };
+      f.querySelectorAll('[data-key]').forEach(function (el) {
+        const parts = el.dataset.key.split(':');
+        if (parts[0] !== idx) return;
+        if (parts[1] === 'cat') {
+          item.categorias = item.categorias || [];
+          if (el.checked) item.categorias.push(parts.slice(2).join(':'));
+        } else {
+          item[parts[1]] = el.value;
+        }
+      });
+      fichas.push(item);
+    });
+    const salida = { colaborador: data['colab:nombre'] || '', fecha: data['colab:fecha'] || '', fichas: fichas };
+    const blob = new Blob([JSON.stringify(salida, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'respuestas-fichas-turf.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  });
+  cargar();
+})();
+</script>
+</body>
+</html>
