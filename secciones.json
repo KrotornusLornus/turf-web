@@ -111,6 +111,20 @@
           "meta": "Caballo · tango de Victorio Pierre",
           "texto": "Victorio Pierre dedicó este tango a Ignacio Correas, propietario y criador del caballo Moloch, «salvador del Honor Nacional», y al entrenador P. Zanzottera y al jockey F. Arcuri. La portada ilustra la escena de la pista dentro de una herradura, uno de los motivos gráficos más repetidos del repertorio hípico.",
           "obras": ["Moloch"]
+        },
+        {
+          "nombre": "Correntino",
+          "etiqueta": "Dos tangos para un título incierto",
+          "meta": "Caballo o personaje · dos obras homónimas",
+          "texto": "El archivo conserva dos tangos homónimos titulados «Correntino»: uno sin autor identificado y otro de Agustín José Delafranca, editado en 1955. El nombre puede designar a un caballo o a una persona de Corrientes, y no se ha localizado una carrera o un ejemplar documentado que permita cerrar la atribución. La ficha queda abierta, como la de «Telescópico», a la espera de documentación más precisa.",
+          "obras": ["Correntino"]
+        },
+        {
+          "nombre": "Yacaré",
+          "etiqueta": "El caballo que también fue apodo",
+          "meta": "Caballo · dos tangos del archivo",
+          "texto": "El caballo Yacaré es el dedicatario de dos tangos del lote: «El Yacaré» de Alfredo Attadia y Mario Sotto y «Te Fuiste Yacaré» de Mario Canaro y Juan Scudieri. El mismo nombre aparece como apodo del jockey Elías «Yacaré» Antúnez, que junto a «Pelusa» protagoniza el artículo «Artiguitas»; las dos partituras permiten seguir esa duplicidad entre caballos y jinetes.",
+          "obras": ["El Yacaré", "Te Fuiste Yacaré"]
         }
       ]
     },
@@ -118,14 +132,77 @@
       "id": "jockeys",
       "titulo": "Jockeys y personajes",
       "subtitulo": "Los nombres que montaron la fama",
-      "intro": "Detrás de cada caballo hubo un jockey, un entrenador o un propietario que quedó en la dedicatoria. El archivo conserva tangos dedicados a figuras del turf por su talento, por una victoria memorable o simplemente por amistad. Estos son los personajes que aparecen con más fuerza en las portadas.",
+      "intro": "Detrás de cada caballo hubo un jockey, un entrenador o un propietario que quedó en la dedicatoria. El archivo conserva tangos dedicados a figuras del turf por su talento, por una victoria memorable o simplemente por amistad. Estos son los personajes que aparecen con más fuerza en las portadas, de Leguisamo y Baratucci a Acosta, Falero y las jockeys Marina Lezcano y Susana Davis.",
       "items": [
         {
           "nombre": "Irineo Leguisamo",
           "etiqueta": "El jockey más celebrado del Río de la Plata",
           "meta": "Jockey uruguayo-argentino · 1903-1985",
-          "texto": "Leguisamo fue el jockey más grande de su tiempo y una presencia constante en el cancionero hípico. Ganó 144 carreras en su mejor temporada, 1944; obtuvo diez veces el Gran Premio Carlos Pellegrini y siete el Gran Premio Jockey Club, además de once Copas de Oro y dieciocho Pollas de Potrillos o Potrancas. Fue amigo de Carlos Gardel, a quien conoció en el Hipódromo de Maroñas, y su nombre inspiró «Leguisamo Solo!», «¡Paralo Legui!», «¡Legui Viejo!», «Salvame, Legui», «Volvio Leguisamo» y «Mereces un Monumento».",
-          "obras": ["Leguisamo Solo!", "¡Paralo Legui!", "¡Legui Viejo!", "Salvame, Legui", "Volvio Leguisamo", "Mereces un Monumento"]
+          "texto": "Leguisamo fue el jockey más grande de su tiempo y una presencia constante en el cancionero hípico. Ganó 144 carreras en su mejor temporada, 1944; obtuvo diez veces el Gran Premio Carlos Pellegrini y siete el Gran Premio Jockey Club, además de once Copas de Oro y dieciocho Pollas de Potrillos o Potrancas. Fue amigo de Carlos Gardel, a quien conoció en el Hipódromo de Maroñas, y su nombre inspiró «Leguisamo Solo!», «¡Paralo Legui!», «¡Legui Viejo!», «Salvame, Legui», «Volvio Leguisamo» y «Mereces un Monumento». El lote reciente amplía su retrato con «A Leguisamo», «Ireneo, Mano de Oro», «Pulpo Viejo», «De Gardel a Leguisamo», «Legui... para todo el mundo» y «Para Acosta y Leguisamo», que van del homenaje de salón al recuerdo de su vejez.",
+          "obras": ["Leguisamo Solo!", "¡Paralo Legui!", "¡Legui Viejo!", "Salvame, Legui", "Volvio Leguisamo", "Mereces un Monumento", "A Leguisamo", "Ireneo, Mano de Oro", "Pulpo Viejo", "De Gardel a Leguisamo", "Legui... para todo el mundo", "Para Acosta y Leguisamo"]
+        },
+        {
+          "nombre": "Ángel O. Baratucci",
+          "etiqueta": "El jockey de las ocho carreras",
+          "meta": "Jockey · hazaña de 1957",
+          "texto": "Baratucci ganó las ocho carreras del programa del 15 de diciembre de 1957 en el Hipódromo Independencia de Rosario, una marca que quedó en el Libro de los Récords Guinness y que desde 2012 se recuerda como Día Nacional del Jockey Argentino. El archivo reúne tres obras dedicadas a su figura: la milonga «A Baratucci» de Lucio Urraco, el tango «A. Baratucci» de Goyito y Juan Triccarichi y «Barattucci al hilo!» de Federico Ducheín Mayada y Alejandro Schneider. La primera conserva la letra mecanografiada completa, con el «Salvame Baratucci» y la mención de las ocho carreras.",
+          "obras": ["A Baratucci", "A. Baratucci", "Barattucci al hilo!"]
+        },
+        {
+          "nombre": "Máximo Acosta",
+          "etiqueta": "El Jockey del Pueblo",
+          "meta": "Jockey · Palermo, campaña de 1944",
+          "texto": "Máximo Acosta fue una de las figuras más populares de Palermo y el archivo lo recuerda con seis obras. «Acosta (El Jockey del Pueblo)» lo presenta con ese apodo; «Acosta Solo!...» tiene dos ediciones, una fechada en 1938 y dedicada a su triunfo en el Clásico Carlos Pellegrini y a Santos Arosa, y otra de Casa Romano (1942) que lo llama «orgullo de las fustas argentinas»; «Acosta, el as de la punta» celebra su campaña de 1944, y «Negro Acosta» y «Para Acosta y Leguisamo» completan el retrato. La serie muestra cómo un mismo jockey podía inspirar tangos, milongas y ediciones de lujo.",
+          "obras": ["Acosta (El Jockey del Pueblo)", "Acosta Solo!...", "Acosta, el «as» de la punta", "Negro Acosta", "Para Acosta y Leguisamo"]
+        },
+        {
+          "nombre": "Pablo Falero",
+          "etiqueta": "El mago de la fusta",
+          "meta": "Jockey · «Aladino»",
+          "texto": "Pablo Gustavo Falero, conocido como «Aladino», es el homenajeado de tres piezas del lote. «A Pablo Falero» de Alberto Cohen Zuanny conserva la letra mecanografiada; «Alguien llamado Falero» de Oscar Barrios y Rubén Rey reproduce la portada del CD «El Tango llegó al disco»; y «Falero!!!» de Hugo Miguel Pérez lo retrata en una caricatura ecuestre con la leyenda «Es un mago...». Las tres confirman la vigencia del homenaje al jockey en la segunda mitad del siglo XX.",
+          "obras": ["A Pablo Falero", "Alguien llamado Falero", "Falero!!!"]
+        },
+        {
+          "nombre": "Héctor Padula",
+          "etiqueta": "El jockey de las milongas",
+          "meta": "Jockey",
+          "texto": "Héctor Padula recibe dos homenajes en el lote: la milonga «A Héctor Padula» de Miguel Genovese y José Cifarelli, con dedicatoria a Francisco Angeli y su familia, y el tango «Héctor Padula» de Francisco Laino y Francisco M. Laino (Fran), con una portada en forma de estrella. Ambas piezas lo presentan como un jockey de la posguerra y se suman a la galería de retratos personales de la sección.",
+          "obras": ["A Héctor Padula", "Héctor Padula"]
+        },
+        {
+          "nombre": "Marina Lezcano",
+          "etiqueta": "La jockey de Palermo",
+          "meta": "Jockey",
+          "texto": "Marina Lezcano es una de las jockeys argentinas más reconocidas y protagonista de uno de los homenajes femeninos del lote. El tango «Linda Piba de Palermo» de Ángel Genta y Ampelio M. Liberali la retrata con una portada que la muestra llevada en andas por el público. La ficha amplía la galería de retratos de la sección y documenta la presencia femenina en el turf y en el cancionero.",
+          "obras": ["Linda Piba de Palermo"]
+        },
+        {
+          "nombre": "Susana Davis",
+          "etiqueta": "La jockey de «Un Tango para Suzana»",
+          "meta": "Jockey",
+          "texto": "Susana Davis es la dedicataria del tango «Un Tango para Suzana» de David Rivero Silvestre, conservado a través de una nota periodística de Marco Oliveira. La pieza amplía la presencia femenina en el cancionero turfístico y muestra cómo el homenaje a una jockey podía llegar a la prensa y al disco. Su ficha acompaña la de Marina Lezcano en la sección.",
+          "obras": ["Un Tango para Suzana"]
+        },
+        {
+          "nombre": "Cayetano Sauro",
+          "etiqueta": "El Mago de la Fusta",
+          "meta": "Jockey",
+          "texto": "Cayetano Sauro, «el Mago de la Fusta», es el homenajeado de dos tangos del lote: «Paralo Sauro...» de Oscar Cittadino y Roberto Morel, que retoma el grito de «¡Paralo Legui!», y «Siempre al Frente» de Alfredo H. Liporace y Dante F. Donadio. El primero lo muestra como el jockey que se escapa en punta; el segundo lo presenta como ejemplo de constancia. Juntos construyen un retrato doble del jinete.",
+          "obras": ["Paralo Sauro...", "Siempre al Frente"]
+        },
+        {
+          "nombre": "Cayetano Zearo",
+          "etiqueta": "El jockey de la campana",
+          "meta": "Jockey · Hipódromo Independencia",
+          "texto": "Cayetano Zearo, consignado en una portada como Máximo Cayetano Zearo, recibe dos homenajes en el lote: «Campana de largada» de Francisco Gorrindo y Rafael Rossi, que toma el sonido que abre cada carrera, y «Cayetano» de José Valotta, José Zelante y Horacio Panella, que prefiere el nombre de pila. Las dos piezas lo vinculan con el Hipódromo Independencia y con la rutina de las carreras.",
+          "obras": ["Campana de largada", "Cayetano"]
+        },
+        {
+          "nombre": "Eduardo Jara",
+          "etiqueta": "El Rey del Filete",
+          "meta": "Jockey",
+          "texto": "Eduardo Jara, «El Rey del Filete», es el dedicatario de «¡Arriba Jara!» de Héctor Mario y de «Eduardo Jara (El Rey del Filete)» de Luis Servetano. La primera pieza lo presenta como grito de aliento; la segunda, como retrato caligráfico del jockey. El apodo «Rey del Filete» alude a su delgadez y a su elegancia en la monta.",
+          "obras": ["¡Arriba Jara!", "Eduardo Jara (El Rey del Filete)"]
         },
         {
           "nombre": "Francisco Arcuri",
@@ -178,17 +255,17 @@
         },
         {
           "nombre": "Aníbal Etchart",
-          "etiqueta": "Un apellido ligado a las carreras",
-          "meta": "Personaje del turf",
-          "texto": "Aníbal Etchart da título a un tango del archivo sin autor identificado. El apellido está muy vinculado a las carreras argentinas y uruguayas, y el nombre puede corresponder a un jockey, a un caballo o a una persona allegada al ambiente. La ficha queda abierta a la espera de documentación más precisa.",
-          "obras": ["Anibal Etchart"]
+          "etiqueta": "El látigo de Carlos Molina",
+          "meta": "Jockey",
+          "texto": "Aníbal Etchart fue un jockey argentino homenajeado en dos tangos del archivo, ambos con música de Carlos Molina (Carlos Molina Borges): «Aníbal Etchart», que llegó sin autor identificado y hoy se atribuye a Molina, y «A Aníbal Etchart», dedicado «al gran látigo argentino» y grabado por Miguel Montero. La portada de este último reproduce el retrato del cantor y permite cerrar la atribución del tango anterior. La ficha reúne ambas obras y muestra cómo el cruce de dos partituras completa la historia de un mismo personaje.",
+          "obras": ["Aníbal Etchart", "A Aníbal Etchart"]
         },
         {
           "nombre": "Los apodos del turf",
-          "etiqueta": "El Zurdo, el Jockey del Bosque, Manos de Seda",
+          "etiqueta": "El Zurdo, La Fiera, Manos de Seda y otros apodos",
           "meta": "Tradición del apodo",
-          "texto": "El turf fue una usina de apodos, y el tango los adoptó como títulos: «El Zurdo», «El Jockey del Bosque» y «Manos de Seda» son ejemplos de esa costumbre de nombrar al jinete por un rasgo físico, un origen o una habilidad. Muchas veces el apodo reemplazaba al nombre y se volvía la única forma en que el público recordaba a un personaje.",
-          "obras": ["El Zurdo", "El Jockey del Bosque", "Manos de Seda"]
+          "texto": "El turf fue una usina de apodos, y el tango los adoptó como títulos: «El Zurdo», «El Jockey del Bosque» y «Manos de Seda» son ejemplos de esa costumbre de nombrar al jinete por un rasgo físico, un origen o una habilidad. Muchas veces el apodo reemplazaba al nombre y se volvía la única forma en que el público recordaba a un personaje. El lote reciente suma «P'al Cráneo», «La Fiera», «Mano Suave», «El Mago de Palermo», «El Mago del Bosque» y «Pulguita», que confirman la vitalidad del apodo como título de tango. También se suman «A Pelusa» y «¡Cucarito Solo!...», dos apodos que pasaron del hipódromo al título de una partitura. El artículo «Artiguitas» documenta los apodos de Elías «Yacaré» Antúnez y «Pelusa», y completa el mapa de nombres que el turf convirtió en títulos.",
+          "obras": ["El Zurdo", "El Jockey del Bosque", "Manos de Seda", "P'al Cráneo", "La Fiera", "Mano Suave", "El Mago de Palermo", "El Mago del Bosque", "Pulguita", "A Pelusa", "¡Cucarito Solo!...", "El «Yacaré» y «Pelusa» (Artiguitas)"]
         }
       ]
     },
@@ -281,6 +358,34 @@
           "meta": "Expresión de tribuna",
           "texto": "«Dale Pulpo» es una expresión coloquial de aliento, sin equivalente claro en el léxico hípico, que el tango del archivo adopta como título. Como tantas frases de tribuna, funciona por el tono más que por el significado literal: es la voz del que sigue la carrera desde la baranda.",
           "obras": ["Dale Pulpo"]
+        },
+        {
+          "nombre": "«Salvame Baratucci»",
+          "etiqueta": "El grito al jockey de las ocho carreras",
+          "meta": "Frase de tango · milonga de Lucio Urraco",
+          "texto": "La milonga «A Baratucci» de Lucio Urraco, conservada como hoja mecanografiada, recoge el ruego de los apostadores: «Salvame Baratucci / yo te jugué diez mangos». La frase repite la estructura de «Salvame, Legui» y muestra cómo el nombre del jockey se convierte en invocación de la tribuna. El texto remata con las ocho carreras y el récord mundial de Baratucci.",
+          "obras": ["A Baratucci"]
+        },
+        {
+          "nombre": "«Acosta solo»",
+          "etiqueta": "El eco de «Leguisamo solo»",
+          "meta": "Frase de tango · dos ediciones de 1938 y 1942",
+          "texto": "«Acosta Solo!...» traslada la fórmula de «Leguisamo Solo!» a Máximo Acosta, el jockey popular de Palermo. Las dos ediciones del archivo, una fechada en 1938 y otra de Casa Romano (1942), lo presentan como un jinete que corre sin rivales y como «orgullo de las fustas argentinas». La frase demuestra que el «solo» no era exclusivo de Leguisamo: era un molde para celebrar a cualquier jockey dominante.",
+          "obras": ["Acosta Solo!..."]
+        },
+        {
+          "nombre": "«Paralo Sauro»",
+          "etiqueta": "La súplica que cambia de jockey",
+          "meta": "Frase de tango · homenaje a Cayetano Sauro",
+          "texto": "El tango «Paralo Sauro...» de Oscar Cittadino y Roberto Morel repite el gesto de «¡Paralo Legui!»: la tribuna pide que alguien detenga al jockey que se escapa en punta. El cambio de nombre muestra cómo las frases de carrera se convertían en fórmulas intercambiables, adaptables a cada ídolo del momento.",
+          "obras": ["Paralo Sauro..."]
+        },
+        {
+          "nombre": "Los gritos de aliento",
+          "etiqueta": "«Dale», «arriba», «huye»: la tribuna hecha título",
+          "meta": "Fórmulas de aliento · tangos del lote",
+          "texto": "El turf convirtió el aliento de la tribuna en una familia de frases que el tango adoptó como títulos: «¡Dale Fierro!», «¡Dale Rigoni!...», «¡Arriba Saurito!», «¡Huye Cosenza!...», «¡Bianchimano al galope!» y «¡Primero Yo!...». Todas comparten la urgencia de la carrera y el uso del apellido o del apodo del jockey como destinatario del grito. La serie muestra que el cancionero turfístico no solo retrataba a los jinetes: también reproducía el modo en que la tribuna los alentaba.",
+          "obras": ["¡Dale Fierro!", "¡Dale Rigoni!...", "Arriba Saurito", "¡Huye Cosenza!...", "¡Bianchimano al galope!", "¡Primero Yo!..."]
         }
       ]
     },
@@ -343,8 +448,8 @@
           "nombre": "La recta final",
           "etiqueta": "Donde se decide todo",
           "meta": "Término de carrera",
-          "texto": "La recta final es el último tramo de la pista, donde se deciden las carreras. El tango documentado es de Antonio Romano y Javier Mossa, y su dedicatoria a Luis Pozzi, Juan Podestá y Francisco Ledda vuelve a mostrar la red de amistades que sostenía la música de turf.",
-          "obras": ["La Recta Final"]
+          "texto": "La recta final es el último tramo de la pista, donde se deciden las carreras. El tango documentado es de Antonio Romano y Javier Mossa, y su dedicatoria a Luis Pozzi, Juan Podestá y Francisco Ledda vuelve a mostrar la red de amistades que sostenía la música de turf. El tango «No Fallás en un Final» de Alberto Morera, Mariano Mores y Ernesto G. Baffa traslada esa tensión al lenguaje de la apuesta y al riesgo de no acertar.",
+          "obras": ["La Recta Final", "No Fallás en un Final"]
         },
         {
           "nombre": "El clásico y el derby",
@@ -352,6 +457,27 @@
           "meta": "Categorías de carrera",
           "texto": "En el turf argentino, «clásico» designa las grandes carreras del calendario, y «derby» evoca la prueba de mayor prestigio internacional. Los tangos «El Clásico» de Carlos Hernani Macchi y «El Derby» de D. Guerrieri toman esos nombres para hablar de la carrera como acontecimiento social.",
           "obras": ["El Clásico", "El Derby"]
+        },
+        {
+          "nombre": "La largada",
+          "etiqueta": "La campana que abre la carrera",
+          "meta": "Término de carrera",
+          "texto": "La campana de largada marca el instante en que la carrera deja de ser una espera y se convierte en riesgo. El tango «Campana de largada» de Francisco Gorrindo y Rafael Rossi toma ese sonido como título y lo asocia al jockey Máximo Cayetano Zearo. La pieza permite escuchar el vocabulario de la partida, uno de los momentos más reconocibles de la jornada de turf.",
+          "obras": ["Campana de largada"]
+        },
+        {
+          "nombre": "La atropellada",
+          "etiqueta": "La remontada final",
+          "meta": "Término de carrera",
+          "texto": "La atropellada es la remontada que un caballo emprende en los metros finales, cuando parece que ya no puede alcanzar al puntero. El tango «De Atropellada» de Víctor Fernández convierte ese movimiento en título y en programa musical. La pieza se suma al vocabulario de la recta final y a las obras que narran una carrera desde su desarrollo.",
+          "obras": ["De Atropellada"]
+        },
+        {
+          "nombre": "La cotización",
+          "etiqueta": "El precio de una apuesta",
+          "meta": "Jerga de las apuestas",
+          "texto": "La cotización es la relación de probabilidades que la tribuna convierte en conversación y en apuesta. El tango «De Diez... Siete» de José Basso toma esa fórmula numérica como título y la lleva al disco con su orquesta típica. La pieza documenta el costado más cotidiano del turf: el cálculo, la chance y la expectativa antes de la largada.",
+          "obras": ["De Diez... Siete"]
         }
       ]
     },

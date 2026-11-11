@@ -854,14 +854,14 @@
     "descripcion": "Anibal Solo Nomas aparece en el archivo sin autor identificado. «Aníbal solo no más» evoca la imagen de un jockey llamado Aníbal corriendo en solitario; No se ha localizado un tango documentado con este título en los catálogos consultados. El catálogo atribuye la obra a Juan Carlos Rolón."
   },
   {
-    "titulo": "Anibal Etchart",
-    "autor": null,
+    "titulo": "Aníbal Etchart",
+    "autor": "Carlos Molina",
     "imagen": "imagenes/anibal-etchart.jpg",
     "audio": null,
     "categorias": [
       "Jockeys y personajes"
     ],
-    "descripcion": "Anibal Etchart aparece en el archivo sin autor identificado. «Etchart» es un apellido muy vinculado a las carreras argentinas y uruguayas; Aníbal puede ser nombre de jockey, de caballo o de persona allegada al turf. El catálogo no consigna autor."
+    "descripcion": "El tango «Aníbal Etchart», conservado sin autor en la ficha original, quedó identificado como obra de Carlos Molina (Carlos Molina Borges) al cotejarlo con la partitura «A Aníbal Etchart», que lleva su firma y está dedicada al «gran látigo argentino». La portada reproduce una escena de jockey y caballo en el hipódromo y el sello de la Biblioteca Nacional fechado en 1967. El nombre de Etchart remite así a un jockey y no a un caballo o a una persona allegada al turf."
   },
   {
     "titulo": "Acosta en Punta",
@@ -1844,5 +1844,857 @@
       "Carreras y apuestas"
     ],
     "descripcion": "«Yatasto» es una milonga mecanografiada con letra y música de Eulogio B. Ponce y Arnaldo Boccazzi —el mismo Boccazzi del «Pingo de Oro» y editor del «Rondador»—, cantada en primera persona por el propio caballo: «Yo soy Yatasto señores... vengo de nuevo a las pistas con mi nombre de campeón». La letra menciona al jockey J. Contreras y a Legui (Leguisamo), al cuidador Ojeda y al piloto Quinteros como «mi monta oficial», y al rival «Brandy». El nombre del archivo de procedencia («Yo soy Yatasto») toma la primera línea de la letra."
+  },
+  {
+    "titulo": "A Aníbal Etchart",
+    "autor": "Carlos Molina",
+    "imagen": "imagenes/a-anibal-etchart.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango dedicado al jockey argentino Aníbal Etchart, con letra y música de Carlos Molina (Carlos Molina Borges) y grabado por Miguel Montero en Discos Odeón. La portada, de Editorial Ultra Moderna, reproduce un retrato de Montero y presenta el título como «A. Aníbal Etchart»; la pieza se suma al tango «Aníbal Etchart» que ya estaba en el archivo y confirma que ambas obras salieron de la pluma de Molina."
+  },
+  {
+    "titulo": "A Baratucci",
+    "autor": "Lucio Urraco",
+    "imagen": "imagenes/a-baratucci.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Milonga dedicada al jockey Ángel O. Baratucci, con letra y música de Lucio Urraco, grabada por Tito Correa con las guitarras de Cajal, Abaca y C. Peralta. El ejemplar del archivo es una hoja mecanografiada con la letra completa, que reconstruye la jornada del 15 de diciembre de 1957: «Esperando el domingo en la “redonda”...», «Cuando corre los dos mil doscientos metros...», «Salvame Baratucci / yo te jugué diez mangos...» y el remate «Tenés ocho carreras / y eso es todo un récord / sos el campeón mundial». La obra convierte la hazaña de Baratucci en una escena de tribuna y de apuesta, con el jockey como salvador de los jugadores."
+  },
+  {
+    "titulo": "A Héctor Padula",
+    "autor": "Miguel Genovese / José Cifarelli",
+    "imagen": "imagenes/a-hector-padula.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Milonga turfística dedicada al jockey Héctor Padula, con letra de Miguel Genovese y música de José Cifarelli. La portada, de Ediciones Musicales Perrer, lleva una dedicatoria afectuosa a Francisco Angeli y su familia y una ilustración de un jockey sobre un caballo; la pieza integra el conjunto de homenajes a Padula junto con el tango «Héctor Padula»."
+  },
+  {
+    "titulo": "A Justo Ortiz",
+    "autor": "Ricardo Otero / José Sirviente",
+    "imagen": "imagenes/a-justo-ortiz.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Milonga dedicada al jockey Justo Ortiz (h.), con letra de Ricardo Otero y música de José Sirviente. La portada reproduce el retrato de Sirviente y una ilustración ecuestre, y lleva la dedicatoria «Dedicada al Jockey Don Justo Ortiz (h.)»; es el único homenaje a Ortiz en el lote y amplía la nómina de jinetes que llegaron a la partitura sin pertenecer al núcleo de las grandes figuras."
+  },
+  {
+    "titulo": "A Leguisamo",
+    "autor": "Horacio Deval",
+    "imagen": "imagenes/a-leguisamo.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Milonga dedicada a Irineo Leguisamo, con letra y música de Horacio Deval, grabada en Discos Alanicky por el propio autor. La portada reproduce un retrato de Leguisamo y lo presenta como «A Leguisamo (Milonga)»; es una de las varias piezas del lote que vuelven sobre el «Pulpo» y su condición de ídolo popular."
+  },
+  {
+    "titulo": "A Pablo Falero",
+    "autor": "Alberto Cohen Zuanny (Chacho)",
+    "imagen": "imagenes/a-pablo-falero.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango dedicado al jockey Pablo Falero, con letra y música de Alberto Cohen Zuanny, «Chacho». El ejemplar es una hoja mecanografiada, con el título y la firma del autor; la pieza se suma a las otras dos obras del lote dedicadas a Falero y documenta la vigencia del homenaje al jockey en la segunda mitad del siglo XX."
+  },
+  {
+    "titulo": "A Pelusa",
+    "autor": "José Petelín / Vicente Filioso / R. Vecchi",
+    "imagen": "imagenes/a-pelusa.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango dedicado al jockey «Pelusa», con letra de José Petelín y música de Vicente Filioso y R. Vecchi. La portada, de Editorial Musical, lo presenta como «A Pelusa» y lleva un sello de registro; el apodo remite a uno de los jinetes que quedó en el lenguaje popular del turf. Es la única obra musical del lote dedicada a «Pelusa»; el artículo «Artiguitas» lo menciona junto a «Yacaré»."
+  },
+  {
+    "titulo": "A Ricardo Aimale",
+    "autor": "Miguel Genovese / Ignacio Muro",
+    "imagen": "imagenes/a-ricardo-aimale.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Milonga dedicada al jockey Ricardo Aimale, con letra de Miguel Genovese y música de Ignacio Muro; el apellido del compositor aparece parcialmente cortado en la portada. La edición reproduce una fotografía de un jockey sobre el caballo y lleva la dedicatoria al jinete; la obra se suma a los homenajes a jockeys que dominan el lote."
+  },
+  {
+    "titulo": "A. Baratucci",
+    "autor": "Goyito / Juan Triccarichi",
+    "imagen": "imagenes/a-baratucci-2.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango dedicado al jockey Ángel O. Baratucci, con letra y música de Goyito y Juan Triccarichi. La portada, editada por Sopar, lleva la dedicatoria «Al gran y querido Jockey Ángel O. Baratucci, le dedicamos afectuosamente — Los Autores» y reproduce un retrato del jockey. Es una de las tres piezas del lote que homenajean a Baratucci, el jinete que ganó las ocho carreras del programa de Rosario en 1957 y dio origen al Día Nacional del Jockey Argentino."
+  },
+  {
+    "titulo": "Acosta (El Jockey del Pueblo)",
+    "autor": "A. G. Paladini / M. H. Papávero",
+    "imagen": "imagenes/acosta.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango dedicado al jockey Máximo Acosta, «El Jockey del Pueblo», por A. G. Paladini y M. H. Papávero. La portada, sobria y sin retrato, presenta el título en letras azules sobre fondo amarillo y lo identifica como tango; es una de las varias obras del lote que celebran a Acosta, figura popular de Palermo y protagonista de la campaña de 1944."
+  },
+  {
+    "titulo": "Acosta Solo!...",
+    "autor": "Cipriano Pérez / Miguel Padula",
+    "imagen": "imagenes/acosta-solo.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango milonga dedicado a Máximo Acosta con motivo de su triunfo en el Clásico Carlos Pellegrini, y a su amigo Santos Arosa. La portada amarilla, fechada en 1938, reproduce un retrato del jockey y lleva la dedicatoria «Dedicado al gran látigo de Palermo, Máximo Acosta...»; letra de Cipriano Pérez y música de Miguel Padula. Es una de las dos ediciones homónimas del archivo y la que mejor documenta el vínculo entre Acosta y la tribuna de Palermo."
+  },
+  {
+    "titulo": "Acosta Solo!...",
+    "autor": "Santiago París",
+    "imagen": "imagenes/acosta-solo-2.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango canción dedicado a Máximo Acosta, con versos y música de Santiago París. La edición de Casa Romano (Rosario de Santa Fe), impresa en 1942, lleva la dedicatoria «Al gran jinete Máximo Acosta, orgullo de las fustas argentinas. Con toda admiración» y una ilustración estilizada de una pareja de baile. Es la segunda versión de «Acosta Solo!...» del archivo y permite comparar dos modos gráficos de homenajear al mismo jockey."
+  },
+  {
+    "titulo": "Acosta, el «as» de la punta",
+    "autor": "Enrique Esviza / Manuel Terán",
+    "imagen": "imagenes/acosta-el-as-de-la-punta.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Milonga turfística dedicada a Máximo Acosta por su segundo triunfo y su campaña de 1944, con música de Enrique Esviza y letra de Manuel Terán. La portada combina el retrato de Acosta con una foto del guitarrista y la dedicatoria «Al gran Jockey Argentino y amigo Máximo Acosta y familia...»; el título lo presenta como «el as de la punta», una imagen de la carrera que lo consagró."
+  },
+  {
+    "titulo": "Al maestro de la fusta",
+    "autor": "Roberto E. Collia",
+    "imagen": "imagenes/al-maestro-de-la-fusta.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango manuscrito de Roberto E. Collia dedicado a un «maestro de la fusta». El ejemplar es una hoja autógrafa con la letra y la indicación «Tango», y el texto celebra la destreza del jinete sin identificar a la figura homenajeada. La pieza pertenece a la zona más íntima del repertorio turfístico: el homenaje personal, no necesariamente destinado a la imprenta."
+  },
+  {
+    "titulo": "Alguien llamado Falero",
+    "autor": "Oscar Barrios / Rubén Rey",
+    "imagen": "imagenes/alguien-llamado-falero.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango dedicado al jockey Pablo Gustavo Falero, «Aladino», con letra y música de Oscar Barrios y Rubén Rey. La imagen reproduce la portada del CD «El Tango llegó al disco», con una foto de Falero montando y el disco compacto; el título juega con la fama del jockey, reconocido como «Aladino» por su habilidad para hacer aparecer triunfos."
+  },
+  {
+    "titulo": "Andá quejate",
+    "autor": "Manuel Lema",
+    "imagen": "imagenes/anda-quejate.jpg",
+    "audio": null,
+    "categorias": [
+      "Sin clasificar"
+    ],
+    "descripcion": "Tango para piano de Manuel Lema, dedicado «a un colega». La portada, de diseño modernista en verde y naranja, lo presenta como «Tango 69» y lo edita Romero Agrimonti; es la única obra del lote clasificada como «Sin clasificar», porque su título y su dedicatoria no remiten al turf. Se conserva como testimonio del costado más doméstico y de salón de la producción de Lema."
+  },
+  {
+    "titulo": "¡Arriba Jara!",
+    "autor": "Héctor Mario",
+    "imagen": "imagenes/arriba-jara.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango dedicado al jockey Eduardo Jara, con letra y música de Héctor Mario. La portada combina una fotografía de Jara con una hoja de letra mecanografiada; el estribillo «Arriba Jara» funciona como grito de aliento y como título. La pieza se relaciona con el tango «Eduardo Jara (El Rey del Filete)» del mismo lote, dedicado al mismo jockey."
+  },
+  {
+    "titulo": "Arriba Saurito",
+    "autor": "Rafael Lauria / Natalio La Micela",
+    "imagen": "imagenes/arriba-saurito.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango dedicado al jockey Saurito, con letra y música de Rafael Lauria y Natalio La Micela. El ejemplar es una portada mecanografiada, con sello de «Duplicado» y el precio de $8, editada por E.M.P.I.; el título repite el esquema de los gritos de tribuna («Arriba...») que abundan en el cancionero turfístico."
+  },
+  {
+    "titulo": "Barattucci al hilo!",
+    "autor": "Federico Ducheín Mayada / Alejandro Schneider",
+    "imagen": "imagenes/barattucci-al-hilo.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango dedicado al jockey Baratucci, con letra de Federico Ducheín Mayada y música de Alejandro Schneider. La portada, de Casa Baina, reproduce un retrato de José Basso y presenta el título como un grito de carrera: «Barattucci al hilo!». La pieza se suma a las otras dos obras del archivo dedicadas a Ángel O. Baratucci y confirma la presencia del jockey en el cancionero del turf."
+  },
+  {
+    "titulo": "¡Bianchimano al galope!",
+    "autor": "José Dodda",
+    "imagen": "imagenes/bianchimano-al-galope.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango dedicado al jockey Bianchimano, con letra y música de José Dodda. La portada presenta un marco ornamental y el título como una exclamación de carrera: «¡Bianchimano al galope!». La obra pertenece al grupo de tangos que convierten el apellido del jockey en una imagen de velocidad."
+  },
+  {
+    "titulo": "Brazo de Oro",
+    "autor": "José Basso",
+    "imagen": "imagenes/brazo-de-oro.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango de José Basso grabado por su orquesta típica, dedicado a Rubén Baltazar Quinteros. La portada, de Editorial B. Beidon Hnos., ilustra a un jockey sobre el caballo en plena carrera y asocia el título «Brazo de Oro» con la destreza del jinete. La pieza se conserva con la referencia de la grabación de Basso, un dato que permite escucharla más allá de la partitura."
+  },
+  {
+    "titulo": "Buena Monta",
+    "autor": "Genaro Nerón Domínguez",
+    "imagen": "imagenes/buena-monta.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango original turfista de Genaro Nerón Domínguez, con nombres de jockeys en la portada. La edición de Casa Alonzo reproduce el retrato de un joven y, alrededor, los apellidos de varios jinetes; el título «Buena Monta» alude a la calidad del jinete y a la relación entre caballo y montura."
+  },
+  {
+    "titulo": "Camoretti",
+    "autor": "Juan José Medrano / Octavio Martingano",
+    "imagen": "imagenes/camoretti.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango dedicado al jockey Camoretti, con letra y música de Juan José Medrano y Octavio Martingano. El ejemplar es una hoja mecanografiada con la letra completa; el texto juega con el apellido del jockey y con la idea de la carrera, y se conserva como documento de la circulación oral de estos homenajes."
+  },
+  {
+    "titulo": "Campana de largada",
+    "autor": "Francisco Gorrindo / Rafael Rossi",
+    "imagen": "imagenes/campana-de-largada.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes",
+      "Carreras y apuestas"
+    ],
+    "descripcion": "Tango dedicado al jockey Máximo Cayetano Zearo, con letra de Francisco Gorrindo y música de Rafael Rossi. La portada, de Editorial Musical Américo A. Etchegorry, ilustra a un jockey junto a un caballo y toma el título de la campana que abre cada carrera; la pieza se relaciona con el tango «Cayetano», dedicado al mismo jockey."
+  },
+  {
+    "titulo": "Cayetano",
+    "autor": "José Valotta / José Zelante / Horacio Panella",
+    "imagen": "imagenes/cayetano.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango dedicado al jockey Cayetano Zearo, con letra y música de José Valotta, José Zelante y Horacio Panella. El ejemplar es una hoja mecanografiada con un marco decorativo y el sello de Editorial Musical Santa Elena; el título prefiere el nombre de pila del jockey, al que también se dedica «Campana de largada»."
+  },
+  {
+    "titulo": "Correntino",
+    "autor": "Agustín José Delafranca",
+    "imagen": "imagenes/correntino-2.jpg",
+    "audio": null,
+    "categorias": [
+      "Caballos"
+    ],
+    "descripcion": "Tango de Agustín José Delafranca, editado en 1955, con portada amarilla ilustrada con una guitarra y herraduras. El archivo conserva otra partitura homónima de H. S. Lonne y P. M. Maffia, de modo que esta edición permite comparar dos obras con el mismo título; la pieza se vincula con el repertorio de caballos y con la circulación del gentilicio «correntino» en el turf."
+  },
+  {
+    "titulo": "¡Cucarito Solo!...",
+    "autor": "Jorge Fernández / Juan G. Quiroga",
+    "imagen": "imagenes/cucarito-solo.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango canción dedicado al jockey Cucarito, con letra de Jorge Fernández y música de Juan G. Quiroga. La portada, de José R. Travíla, reproduce un retrato del jockey dentro de una herradura y lleva la dedicatoria al «jockey Cucarito»; el título repite la fórmula de «Acosta Solo» y «Leguisamo Solo», muestra de la popularidad del sufijo «solo» en el cancionero turfístico."
+  },
+  {
+    "titulo": "¡Dale Fierro!",
+    "autor": "José P. Salgueiro / Antonio Casciani",
+    "imagen": "imagenes/dale-fierro.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes",
+      "Carreras y apuestas"
+    ],
+    "descripcion": "Tango turfístico con música de José P. Salgueiro y letra de Antonio Casciani. La portada ilustra a un jockey montando y, en un medallón, el retrato de un hombre; el título «¡Dale Fierro!» es una expresión de aliento de la tribuna, y la pieza se suma al repertorio de gritos de carrera."
+  },
+  {
+    "titulo": "¡Dale Rigoni!...",
+    "autor": "Antonio Mallos Gullerre / Claudio Edoardi",
+    "imagen": "imagenes/dale-rigoni.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango dedicado al jockey Rigoni, con letra de Antonio Mallos Gullerre y música de Claudio Edoardi. La portada, de Editorial I.M.L., reproduce una fotografía del jockey con la chaquetilla de estrellas y el título «¡Dale Rigoni!...», otro grito de aliento convertido en tango."
+  },
+  {
+    "titulo": "De Atropellada",
+    "autor": "Víctor Fernández",
+    "imagen": "imagenes/de-atropellada.jpg",
+    "audio": null,
+    "categorias": [
+      "Carreras y apuestas"
+    ],
+    "descripcion": "Tango de Víctor Fernández, conservado como partitura con la letra y la música. El título toma el término turfístico «atropellada», la remontada final de un caballo, y lo convierte en programa musical; la pieza pertenece al grupo de obras del lote que reflexionan sobre el vocabulario de la carrera más que sobre un jockey o un caballo concreto."
+  },
+  {
+    "titulo": "De Diez... Siete",
+    "autor": "José Basso",
+    "imagen": "imagenes/de-diez-siete.jpg",
+    "audio": null,
+    "categorias": [
+      "Carreras y apuestas"
+    ],
+    "descripcion": "Tango de José Basso grabado por su orquesta típica, con portada de Editorial Fermata. El título «De Diez... Siete» alude a una cotización de apuestas y convierte una relación de probabilidades en nombre de tango; la pieza se vincula con la sección «Carreras y apuestas» y con el lenguaje de los jugadores."
+  },
+  {
+    "titulo": "De Gardel a Leguisamo",
+    "autor": "José Golver / José Di Napoli",
+    "imagen": "imagenes/de-gardel-a-leguisamo.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Milonga que vincula a Carlos Gardel con Irineo Leguisamo, con letra de José Golver y música de José Di Napoli. El ejemplar es una hoja de partitura con la letra impresa al pie; el título propone un recorrido entre el cantor y el jockey, dos figuras centrales de la cultura rioplatense y amigos fuera de la pista."
+  },
+  {
+    "titulo": "Di Tomaso (Dito)",
+    "autor": "Santiago Adamini / Alfredo Servidio",
+    "imagen": "imagenes/di-tomaso-dito.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango canción dedicado al jockey Salvador Di Tomaso, «Dito», con letra de Santiago Adamini y música de Alfredo Servidio. La portada lleva la dedicatoria «Al popular y simpático jockey de nuestro turf Salvador Di Tomaso...» y el subtítulo «Dito»; la pieza es uno de los retratos más personales del lote."
+  },
+  {
+    "titulo": "Eduardo Jara (El Rey del Filete)",
+    "autor": "Luis Servetano",
+    "imagen": "imagenes/eduardo-jara.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango dedicado al jockey Eduardo Jara, «El Rey del Filete», con letra y música de Luis Servetano. La portada presenta el nombre del jockey en letras caligráficas y el subtítulo «El Rey del Filete», un apodo que lo asocia con la delgadez y la elegancia; la pieza se complementa con «¡Arriba Jara!»."
+  },
+  {
+    "titulo": "El Correntino",
+    "autor": "Horacio G. Pettorossi",
+    "imagen": "imagenes/el-correntino.jpg",
+    "audio": null,
+    "categorias": [
+      "Caballos"
+    ],
+    "descripcion": "Tango milonga para piano de Horacio G. Pettorossi, dedicado al jockey y compositor Daniel Carroso. La portada reproduce la fotografía de un hombre con guitarra en un paisaje campestre; el título «El Correntino» remite a un origen provincial y se suma al repertorio de homenajes a jinetes del interior."
+  },
+  {
+    "titulo": "El Jockey Enmascarado",
+    "autor": "Roberto Fernández",
+    "imagen": "imagenes/el-jockey-enmascarado.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango para piano de Roberto Fernández, dedicado a los artistas Luis F. Correa y Manuel Aróztegui. La portada, de Ediciones Musicales Julio Korn, combina una fotografía teatral con el título «El Jockey Enmascarado»; la pieza se aparta del retrato de un jockey real y juega con la imagen del enmascarado, cercana al mundo del espectáculo."
+  },
+  {
+    "titulo": "El Mago de Palermo",
+    "autor": "Ángel Balestro",
+    "imagen": "imagenes/el-mago-de-palermo.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango canción de Ángel Balestro, con portada de Editorial Musical Julio Korn. El título evoca a un jockey de Palermo, «el mago», y la ilustración lo muestra montando en plena carrera; la pieza pertenece al grupo de obras que construyen el mito del jinete como figura casi sobrenatural."
+  },
+  {
+    "titulo": "El Mago del Bosque",
+    "autor": "José Florio / Alberto J. Bordalonga",
+    "imagen": "imagenes/el-mago-del-bosque.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Milonga de José Florio y Alberto J. Bordalonga, dedicada «con todo aprecio al amigo Miguel Silberman». La portada presenta el título en letras grandes y una pequeña silueta de jockey; el «mago del bosque» es uno de los apodos que el turf y el tango comparten con la tradición del hipódromo."
+  },
+  {
+    "titulo": "El Mago y la Muñeca",
+    "autor": "Luis Antonio Stazo / Medina",
+    "imagen": "imagenes/el-mago-y-la-muneca.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Milonga con música de Luis Antonio Stazo y letra de Medina, editada por Editorial Musical Korn. La portada reproduce una fotografía en tonos azules y el título «El Mago y la Muñeca», que remite a dos apodos del turf; la pieza se suma al repertorio de tangos que juegan con los sobrenombres de jockeys y caballos."
+  },
+  {
+    "titulo": "El Yacaré",
+    "autor": "Alfredo Attadia / Mario Sotto",
+    "imagen": "imagenes/el-yacare.jpg",
+    "audio": null,
+    "categorias": [
+      "Caballos"
+    ],
+    "descripcion": "Tango de Alfredo Attadia y Mario Sotto dedicado al caballo Yacaré. La portada, de Melos de Recordi, ilustra un paisaje rural y el título del caballo; la pieza se complementa con «Te Fuiste Yacaré» y con el artículo sobre los jockeys «Yacaré» y «Pelusa», que muestra la circulación del mismo nombre entre caballos y jinetes."
+  },
+  {
+    "titulo": "El «Yacaré» y «Pelusa» (Artiguitas)",
+    "autor": null,
+    "imagen": "imagenes/artiguitas.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Artículo firmado M. M. sobre los jockeys Elías «Yacaré» Antúnez y «Pelusa», con una fotografía de ambos. El texto menciona el tango «Artiguitas» de Alfonso Luis Salvatti y Pedro Maffia y reconstruye la relación entre los dos jinetes, sus apodos y la vida del turf; es el único documento periodístico del lote y aporta el contexto que falta en las partituras."
+  },
+  {
+    "titulo": "Emilio Ruiz (Hay que creer)",
+    "autor": "Pablo Rodríguez",
+    "imagen": "imagenes/emilio-ruiz-hay-que-creer.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango canción de Pablo Rodríguez dedicado a Emilio Ruiz, «la gran muñeca de Palermo», con portada de Editorial Musical Yadarola. El ejemplar reproduce un retrato de Mercedes Simone, que lo cantó en el Teatro Porteño, y otro del autor; el título «Emilio Ruiz (Hay que creer)» es una de las dos variantes de portada del mismo tango."
+  },
+  {
+    "titulo": "F. T.",
+    "autor": "Pedro Vettori",
+    "imagen": "imagenes/f-t.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango milonga para piano de Pedro Vettori, dedicado al jockey del Hipódromo Independencia que pilotó al crack Cordobés (Nervo). La portada reproduce el retrato del jockey y el título se reduce a las iniciales «F. T.», sin que el impreso permita identificar con certeza su significado; la pieza documenta la relación entre jockeys, caballos e hipódromos del interior."
+  },
+  {
+    "titulo": "Falero!!!",
+    "autor": "Hugo Miguel Pérez",
+    "imagen": "imagenes/falero.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango dedicado al jockey Falero, con letra y música de Hugo Miguel Pérez. La portada es una caricatura ecuestre: Falero monta un caballo y exclama «Es un mago...», en una composición que mezcla el retrato humorístico con el lenguaje de la tribuna. Es la tercera pieza del lote dedicada a Falero y la más gráfica de todas."
+  },
+  {
+    "titulo": "Gran Muñeca Provincial",
+    "autor": "Carlos Marciani",
+    "imagen": "imagenes/gran-muneca-provincial.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango para piano de Carlos Marciani, dedicado al jockey platense José Arismendi. La portada combina el retrato del jockey con una escena de carrera y lo presenta como «Gran Muñeca Provincial», variante del apodo «Muñeca» que el tango aplicó a jinetes y caballos."
+  },
+  {
+    "titulo": "Hay que creer (Emilio Ruiz)",
+    "autor": "Pablo Rodríguez",
+    "imagen": "imagenes/hay-que-creer.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango canción de Pablo Rodríguez dedicado a Emilio Ruiz, con portada de Editorial Musical Yadarola. Es la segunda variante gráfica del mismo tango que «Emilio Ruiz (Hay que creer)»: cambia el orden del título y la composición de la portada, pero conserva la dedicatoria a la «gran muñeca de Palermo» y la referencia a Mercedes Simone."
+  },
+  {
+    "titulo": "Héctor Padula",
+    "autor": "Francisco Laino / Francisco M. Laino (Fran)",
+    "imagen": "imagenes/hector-padula.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango turfístico dedicado al jockey Héctor Padula, con letra de Francisco Laino y música de Francisco M. Laino (Fran). La portada, editada por Nola, presenta una gran estrella con el nombre del jockey y una dedicatoria afectuosa; es la segunda obra del archivo dedicada a Padula y completa el retrato musical del jinete."
+  },
+  {
+    "titulo": "¡Huye Cosenza!...",
+    "autor": "Hugo Buffa",
+    "imagen": "imagenes/huye-cosenza.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango dedicado al jockey Cosenza, con letra y música de Hugo Buffa, en transcripción y arreglos de Marcelo Febula. La portada reproduce una fotografía de un jockey montando y el título «¡Huye Cosenza!...», un grito de carrera que se suma a la serie de tangos de aliento del lote."
+  },
+  {
+    "titulo": "Ireneo, Mano de Oro",
+    "autor": "Juan Carlos Morsles / Hugo E. Gatti",
+    "imagen": "imagenes/ireneo-mano-de-oro.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Milonga dedicada a Irineo Leguisamo, con letra de Juan Carlos Morsles y música de Hugo E. Gatti. La pieza, conservada como partitura para piano y canto, lo homenajea como «Mano de Oro», una variante del repertorio de apodos que rodearon al jockey; se suma a las obras del archivo que lo celebran como el gran ídolo del turf."
+  },
+  {
+    "titulo": "¡Justino nomás!",
+    "autor": "Antonio Casciani / Juan Bauer",
+    "imagen": "imagenes/justino-nomas.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango dedicado al jockey Justino Batista, con letra de Antonio Casciani y música de Juan Bauer («Firpito»). La imagen reproduce una nota periodística con la fotografía del jockey y la letra del tango; el título «¡Justino nomás!» funciona como afirmación de identidad y como grito de tribuna."
+  },
+  {
+    "titulo": "La Fiera",
+    "autor": "Carlos Modernell",
+    "imagen": "imagenes/la-fiera.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Milonga de Carlos Modernell en homenaje al jockey Walter Báez, «La Fiera», grabada por Carlos Torres. La hoja mecanografiada contiene la letra completa y la dedicatoria al jockey; el apodo «La Fiera» subraya el carácter combativo del jinete y se suma a la galería de sobrenombres del turf."
+  },
+  {
+    "titulo": "Legui... para todo el mundo",
+    "autor": null,
+    "imagen": "imagenes/legui-para-todo-el-mundo.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango dedicado a Irineo Leguisamo, conservado como hoja mecanografiada con la letra manuscrita. El texto no permite identificar con certeza al autor, pero la pieza insiste en la popularidad transversal del jockey: «Legui para todo el mundo». Es un testimonio de la circulación oral y doméstica de los homenajes a Leguisamo, más allá de las ediciones impresas."
+  },
+  {
+    "titulo": "¡Lemita, Pibe de Oro!",
+    "autor": "Reynaldo Pignataro / Guillermo Cavazza",
+    "imagen": "imagenes/lemita-pibe-de-oro.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango dedicado al jockey Ricardo Lemita, «el Pibe de Oro», con letra de Reynaldo Pignataro y música de Guillermo Cavazza. La portada, de José R. Travíla, reproduce el retrato del jockey y el subtítulo «Estrenado con gran éxito en el Teatro Porteño. Grabado en discos y rollos»; el apodo «Pibe de Oro» lo presenta como una estrella popular."
+  },
+  {
+    "titulo": "Linda Piba de Palermo",
+    "autor": "Ángel Genta / Ampelio M. Liberali",
+    "imagen": "imagenes/linda-piba-de-palermo.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango dedicado a Marina Lezcano, con música de Ángel Genta y letra de Ampelio M. Liberali. La portada, de Editorial Musical Korn, reproduce una fotografía de la jockey llevada en andas y el título «Linda Piba de Palermo»; es uno de los pocos homenajes del lote a una mujer jinete y vincula el turf con la cultura popular de Palermo."
+  },
+  {
+    "titulo": "Lo Corre... Julián Rosales",
+    "autor": "Nicolás Lungarzo",
+    "imagen": "imagenes/lo-corre-julian-rosales.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Milonga de Nicolás Lungarzo dedicada al jockey Julián Rosales. La portada lleva una dedicatoria manuscrita y el título «Lo Corre... Julián Rosales», que describe la persecución de un rival en la pista; la pieza pertenece al grupo de tangos que narran una carrera concreta."
+  },
+  {
+    "titulo": "Lucrecia Carabajal",
+    "autor": "Juan Carlos Macri",
+    "imagen": "imagenes/lucrecia-carabajal.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Milonga de Juan Carlos Macri en homenaje a los aprendices y jockeys, fechada en 2014. La hoja mecanografiada contiene la letra completa y una posdata «en homenaje a las aprendices y jockeys»; el título, «Lucrecia Carabajal», pone nombre femenino a una figura del turf y amplía la galería de retratos del lote."
+  },
+  {
+    "titulo": "Mano Suave",
+    "autor": "Nicolás A. Trimani",
+    "imagen": "imagenes/mano-suave.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango de Nicolás A. Trimani dedicado al jockey Pedro Felipe Falcón. La portada reproduce el retrato del jockey y el título «Mano Suave», un apodo que alude a la delicadeza de la mano en la conducción del caballo; la pieza se suma a los homenajes a jinetes de la segunda mitad del siglo XX."
+  },
+  {
+    "titulo": "Manuel Lema",
+    "autor": "Genaro Espósito",
+    "imagen": "imagenes/manuel-lema.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango para piano de Genaro Espósito dedicado al jockey Manuel Lema. La portada, de Romero Agrimonti, ilustra a un hombre de galera y a un paisaje rural, y el título lleva el nombre del jockey; la pieza se vincula con la tradición de tangos de salón dedicados a figuras del turf."
+  },
+  {
+    "titulo": "Marchant Solo",
+    "autor": "Roberto Díaz",
+    "imagen": "imagenes/marchant-solo.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Milonga de Roberto Díaz dedicada al jockey Francisco Marchant. La hoja mecanografiada contiene la letra completa y la indicación «Marchant Solo», que repite la fórmula de «Leguisamo Solo» y «Acosta Solo»; el texto narra la carrera y el vínculo entre el jockey y la tribuna."
+  },
+  {
+    "titulo": "Milonga para Valdivia",
+    "autor": "Jacinto Ali / Roberto Collia",
+    "imagen": "imagenes/milonga-para-valdivia.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Milonga dedicada al jockey Valdivia, con música de Jacinto Ali y letra de Roberto Collia. La portada, de Editorial Musical Korn, reproduce el retrato de un hombre y el título «Milonga para Valdivia»; la pieza se suma a los homenajes a jinetes que circulaban en el circuito de Palermo y sus alrededores."
+  },
+  {
+    "titulo": "Milonga para «El Topo»",
+    "autor": "Sixto Lucero / Alejandro Cunsé",
+    "imagen": "imagenes/milonga-para-el-topo.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Milonga con música de Sixto Lucero y letra de Alejandro Cunsé, dedicada al jockey «El Topo». La portada, de M.A.I., reproduce el retrato de Jorge Vidal y el título «Milonga para ‘El Topo’»; la pieza se relaciona con «¡Vamos Topo todavía!», el grito de aliento que el archivo ya conserva."
+  },
+  {
+    "titulo": "Monta Brava",
+    "autor": "Luis A. Cardozo / Horacio Chelle",
+    "imagen": "imagenes/monta-brava.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango de Luis A. Cardozo y Horacio Chelle, conservado como partitura con la letra y la música. El título «Monta Brava» alude a la doma y a la destreza del jinete; la pieza pertenece al grupo de obras del lote que traducen el vocabulario ecuestre al lenguaje del tango."
+  },
+  {
+    "titulo": "Moralito",
+    "autor": "Ferrazzano / Pollero",
+    "imagen": "imagenes/moralito.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango milonga para piano de Ferrazzano y Pollero, dedicado a O. Morales, Obiña, Luhiller y otros «fustas». La portada ilustra a un hombre en un paisaje rural y el título «Moralito»; la dedicatoria múltiple muestra la costumbre de homenajear a varios jinetes en una misma obra."
+  },
+  {
+    "titulo": "Moyano",
+    "autor": "Carlos Gandolfo",
+    "imagen": "imagenes/moyano.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango de Carlos Gandolfo dedicado al recordado jockey Manuel Moyano. La portada, de Editorial Musical Julio Korn, reproduce el retrato del jockey y la dedicatoria «Al recordado jockey Manuel Moyano»; el título, breve y directo, es el nombre del homenajeado."
+  },
+  {
+    "titulo": "Muñeca Brava (Nadie te puede olvidar)",
+    "autor": "A. De Caro",
+    "imagen": "imagenes/muneca-brava.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango canción «Muñeca Brava (Nadie te puede olvidar)» presentado por A. De Caro y creado por Ernesto Famá. La portada reproduce el retrato de Famá en un medallón y el subtítulo «Nadie te puede olvidar»; la pieza se relaciona con el repertorio de «muñecas» del turf y con la circulación del tango en el teatro."
+  },
+  {
+    "titulo": "Negro Acosta",
+    "autor": "Juan Carlos Caccaviello / Francisco Bernardis",
+    "imagen": "imagenes/negro-acosta.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango dedicado al jockey Máximo Acosta, con música de Juan Carlos Caccaviello y letra de Francisco Bernardis. La portada, editada por Bocozzi en 1940, reproduce un retrato del jockey y lleva la dedicatoria «Dedicado al Jockey Máximo Acosta»; el título apela al apodo «Negro» con el que se lo conocía en el ambiente."
+  },
+  {
+    "titulo": "No Fallás en un Final",
+    "autor": "Alberto Morera / Mariano Mores / Ernesto G. Baffa",
+    "imagen": "imagenes/no-fallas-en-un-final.jpg",
+    "audio": null,
+    "categorias": [
+      "Carreras y apuestas"
+    ],
+    "descripcion": "Tango con letra de Alberto Morera y música de Mariano Mores y Ernesto G. Baffa, editado por Pamco. La portada reproduce una fotografía de una mujer en una escalera y el título «No Fallás en un Final»; la pieza pertenece a la sección «Carreras y apuestas» y toma el lenguaje de la recta final como imagen del riesgo."
+  },
+  {
+    "titulo": "P'al Cráneo",
+    "autor": "Roberto Morel (Oscar Norberto Spinelli)",
+    "imagen": "imagenes/pal-craneo.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Milonga dedicada al jockey Jorge «Cráneo» Valdivieso, con letra y música de Roberto Morel (Oscar Norberto Spinelli). La hoja mecanografiada contiene la letra completa y el apodo «Cráneo»; la pieza se suma a la galería de sobrenombres que el turf y el tango comparten."
+  },
+  {
+    "titulo": "Para Acosta y Leguisamo",
+    "autor": "Bautista Boltri / Luis Lafont",
+    "imagen": "imagenes/para-acosta-y-leguisamo.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Milonga dedicada a los jockeys Máximo Acosta e Irineo Leguisamo, con música de Bautista Boltri y letra de Luis Lafont. El ejemplar del archivo es una portada manuscrita, con el título y los nombres de los autores escritos a mano; la pieza reúne a dos de los jinetes más celebrados del archivo y muestra cómo una misma obra podía homenajear a varias figuras del turf."
+  },
+  {
+    "titulo": "Para el «Chupino» Noriega",
+    "autor": "Hernán Ceres / Oscar Barrios",
+    "imagen": "imagenes/para-el-chupino-noriega.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango dedicado al jockey «Chupino» Noriega, con letra de Hernán Ceres y música de Oscar Barrios. La imagen reproduce la portada de un CD y una fotografía del reloj de la estación; el título usa el apodo del jockey y se suma a los homenajes del lote a figuras del turf."
+  },
+  {
+    "titulo": "Paralo Sauro...",
+    "autor": "Oscar Cittadino / Roberto Morel",
+    "imagen": "imagenes/paralo-sauro.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango dedicado al jockey Cayetano Sauro, con letra de Oscar Cittadino y música de Roberto Morel. La portada reproduce una fotografía del jockey de cuerpo entero y el título «Paralo Sauro...», que repite el gesto de «¡Paralo Legui!»: la tribuna pide que alguien detenga al jockey que se escapa en punta."
+  },
+  {
+    "titulo": "Parodi",
+    "autor": "Néstor Villagra G.",
+    "imagen": "imagenes/parodi.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango dedicado al jockey Parodi, con letra y música de Néstor Villagra G. La hoja mecanografiada contiene la letra completa y el título «Parodi»; la pieza pertenece al grupo de tangos que toman el apellido del jockey como único programa."
+  },
+  {
+    "titulo": "Primero el Colorao",
+    "autor": "Francisco Pacino / Rodolfo M. González",
+    "imagen": "imagenes/primero-el-colorao.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango dedicado al jockey Miguel A. Coronel, con letra de Francisco Pacino y música de Rodolfo M. González. La portada, con el sello de SADAIC, reproduce una fotografía del jockey y el título «Primero el Colorao», que alude al apodo y a la posición de punta en la carrera."
+  },
+  {
+    "titulo": "¡Primero Yo!...",
+    "autor": "J. Curi / J. y L. Servidio",
+    "imagen": "imagenes/primero-yo.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango dedicado a Ernesto Bianchi, con letra de J. Curi y música de J. y L. Servidio. La portada reproduce un retrato del jockey con la chaquetilla y el título «¡Primero Yo!...», una afirmación de ambición deportiva que se suma a los gritos de carrera del lote."
+  },
+  {
+    "titulo": "Pulguita",
+    "autor": "Antonio L. Bausano",
+    "imagen": "imagenes/pulguita.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango de Antonio L. Bausano dedicado al jockey «Pulguita». La portada, de Ediciones Musicales Argital, fechada en 1963, presenta el título en letras azules y el nombre del autor; el apodo «Pulguita» remite a un jinete de contextura menuda y se suma a la galería de sobrenombres."
+  },
+  {
+    "titulo": "Pulpo Viejo",
+    "autor": "Jorge Vidal (Orlando Vidal)",
+    "imagen": "imagenes/pulpo-viejo.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Milonga dedicada a Irineo Leguisamo, «El Pulpo», con letra y música de Jorge Vidal (Orlando Vidal). La hoja mecanografiada contiene la letra completa y está dedicada «al inolvidable Leguisamo, apodado ‘El Pulpo’»; el título lo presenta en su vejez, cuando el apodo ya formaba parte del lenguaje de la tribuna."
+  },
+  {
+    "titulo": "¡Qué Muñeca!",
+    "autor": "Alberto Tavarozzi / E. Carrera Sotelo",
+    "imagen": "imagenes/que-muneca.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Gran tango turfístico con música de Alberto Tavarozzi y letra de E. Carrera Sotelo, dedicado al jockey Jacinto Sola. La portada reproduce el retrato del jockey y anuncia «Grabado en discos Nacional»; el título «¡Qué Muñeca!» se suma al repertorio de tangos que elogian la destreza del jinete."
+  },
+  {
+    "titulo": "¿Qué Querés?...",
+    "autor": "Domingo Greco",
+    "imagen": "imagenes/que-queres.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango para piano de Domingo Greco dedicado al jockey Martín Duro. La portada ilustra a un jockey y el título «¿Qué Querés?...»; la pieza pertenece al grupo de tangos de salón que llevan el nombre o el apodo de un jinete."
+  },
+  {
+    "titulo": "Ricardinho (El Más Grande Do Mundo)",
+    "autor": "Juan Carlos Macri / Miguel Arcuri",
+    "imagen": "imagenes/ricardinho.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango dedicado al jockey Ricardinho, con letra y música de Juan Carlos Macri y Miguel Arcuri. La portada reproduce una fotografía del jockey montando el caballo número 2 y el subtítulo «El Más Grande Do Mundo»; la pieza documenta la dimensión internacional del turf rioplatense."
+  },
+  {
+    "titulo": "Rumorcito",
+    "autor": "E. N. de la Cruz / Arrecifes",
+    "imagen": "imagenes/rumorcito.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango canción dedicado al jockey Ezequiel Orduña, con música de E. N. de la Cruz y letra de Arrecifes. La portada combina el retrato del jockey con una ilustración ecuestre y el título «Rumorcito»; la pieza se suma a los homenajes a jinetes de la provincia."
+  },
+  {
+    "titulo": "Siempre al Frente",
+    "autor": "Alfredo H. Liporace / Dante F. Donadio",
+    "imagen": "imagenes/siempre-al-frente.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango dedicado al jockey Cayetano Sauro, «el Mago de la Fusta», con letra de Alfredo H. Liporace y música de Dante F. Donadio. La portada ilustra una escena rural y el título «Siempre al Frente»; la pieza se relaciona con «Paralo Sauro...», del mismo jockey, y completa su retrato musical."
+  },
+  {
+    "titulo": "Te Fuiste Yacaré",
+    "autor": "Mario Canaro / Juan Scudieri",
+    "imagen": "imagenes/te-fuiste-yacare.jpg",
+    "audio": null,
+    "categorias": [
+      "Caballos"
+    ],
+    "descripcion": "Tango de Mario Canaro y Juan Scudieri dedicado al caballo Yacaré. La portada ilustra a un jockey sobre el caballo y el título «Te Fuiste Yacaré»; la pieza se complementa con «El Yacaré» y con el artículo sobre los jockeys homónimos, que muestra la duplicidad del nombre entre caballos y personas."
+  },
+  {
+    "titulo": "Toto",
+    "autor": "Alfredo Sánchez",
+    "imagen": "imagenes/toto.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango para piano de Alfredo Sánchez dedicado al jockey Roberto V. Lanatti (Totó). La portada ilustra una carrera de caballos y el título «Toto»; la pieza pertenece al grupo de tangos de salón dedicados a jinetes y conserva el apodo familiar del homenajeado."
+  },
+  {
+    "titulo": "Un Tango para Suzana",
+    "autor": "David Rivero Silvestre",
+    "imagen": "imagenes/un-tango-para-suzana.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango de David Rivero Silvestre dedicado a la jockey Susana Davis. La imagen reproduce una nota periodística de Marco Oliveira, con fotografía y texto, y el título «Un Tango para Suzana»; es uno de los pocos documentos del lote dedicados a una mujer jinete y vincula el tango con la prensa turfística."
+  },
+  {
+    "titulo": "Volvió Leguisamo",
+    "autor": "Juan Alberto Belando / Pedro Arturo Ciarallo",
+    "imagen": "imagenes/volvio-leguisamo-2.jpg",
+    "audio": null,
+    "categorias": [
+      "Jockeys y personajes"
+    ],
+    "descripcion": "Tango dedicado a Irineo Leguisamo, con letra de Juan Alberto Belando y música de Pedro Arturo Ciarallo. La portada, de Editorial Musical Alfonso Pellotti, lo anuncia como el regreso del ídolo: «Volvió Leguisamo». El archivo conserva otra edición con el título «Volvio Leguisamo», de modo que ambas se complementan en la sección dedicada al jockey."
   }
 ]
