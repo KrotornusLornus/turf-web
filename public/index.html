@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tangos y Partituras del Turf</title>
-  <meta name="description" content="Archivo de partituras históricas y tangos dedicados a los grandes caballos, jockeys y leyendas del turf rioplatense.">
+  <title>Archivo del Turf · Tangos, partituras y cultura</title>
+  <meta name="description" content="Archivo cultural del turf rioplatense: partituras históricas, tangos y, próximamente, teatro y cómic dedicados a los grandes caballos, jockeys y leyendas de las carreras.">
   <link rel="icon" href="/favicon.ico?v=2" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2">
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=2">
@@ -16,60 +16,89 @@
 </head>
 <body>
 
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
   <header class="site-header">
-    <nav class="nav">
-      <a class="nav-brand" href="#inicio">Turf &amp; Tango</a>
+    <nav class="nav" aria-label="Navegación principal">
+      <a class="nav-brand" href="#/inicio" data-route-link data-nav="inicio">Archivo del Turf</a>
       <div class="nav-links">
-        <a href="#inicio">Inicio</a>
-        <a href="#secciones" data-vista-link="secciones">Secciones</a>
-        <a href="#catalogo" data-vista-link="catalogo">Catálogo</a>
-        <a href="#jockey" data-vista-link="jockey" data-especial-jockey>Día del Jockey</a>
-        <a href="#acerca">Acerca de</a>
+        <a href="#/colecciones" data-route-link data-nav="colecciones">Colecciones</a>
+        <a href="#/temas" data-route-link data-nav="temas">Temas</a>
+        <a href="#/especiales" data-route-link data-nav="especiales">Especiales</a>
+        <a href="#/acerca" data-route-link data-nav="acerca">Acerca de</a>
       </div>
+      <form id="nav-search" class="nav-search" role="search">
+        <button id="nav-search-toggle" class="nav-search-toggle" type="button"
+          aria-label="Buscar en el archivo" aria-expanded="false" aria-controls="buscador-global">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+            <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"></circle>
+            <line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>
+          </svg>
+        </button>
+        <input id="buscador-global" type="search" class="nav-search-input"
+          placeholder="Buscar en el archivo…" aria-label="Buscar en el archivo" autocomplete="off">
+      </form>
     </nav>
   </header>
 
-  <main>
-    <section id="inicio" class="hero">
-      <p class="hero-eyebrow">Archivo del Turf Rioplatense</p>
-      <h1 class="hero-title">Tangos y Partituras</h1>
-      <p class="hero-subtitle">El turf sobre el pentagrama</p>
-      <p class="hero-text">
-        Un archivo de partituras históricas y tangos dedicados a los grandes
-        caballos, jockeys y campeones del turf. Cada obra conserva su lámina,
-        su ficha documental y, cuando existe registro fonográfico, su sonido.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-gold" href="#catalogo" data-vista-link="catalogo">Ver el catálogo completo</a>
-        <a class="btn btn-outline" href="#acerca">Sobre el archivo</a>
-      </div>
-      <a class="hero-especial" href="#jockey" data-vista-link="jockey" data-especial-jockey>
-        <span class="hero-especial-fecha">15 dic</span>
-        <span class="hero-especial-texto">Día Nacional del Jockey Argentino</span>
-        <span class="hero-especial-flecha" aria-hidden="true">→</span>
-      </a>
-    </section>
+  <main id="contenido">
 
-    <div class="vista-switch" role="tablist" aria-label="Vistas del archivo">
-      <button id="tab-catalogo" class="vista-tab" type="button" role="tab"
-        aria-selected="false" aria-controls="catalogo" data-vista="catalogo" tabindex="-1">
-        Catálogo <span class="vista-count" id="vista-count-catalogo">178</span>
-      </button>
-      <button id="tab-secciones" class="vista-tab is-active" type="button" role="tab"
-        aria-selected="true" aria-controls="secciones" data-vista="secciones">
-        Secciones <span class="vista-count" id="vista-count-secciones">51</span>
-      </button>
-      <button id="tab-jockey" class="vista-tab vista-tab-especial" type="button" role="tab"
-        aria-selected="false" aria-controls="jockey" data-vista="jockey"
-        data-especial-jockey tabindex="-1">
-        Día del Jockey <span class="vista-count">15 dic</span>
-      </button>
+    <!-- ============ Portada ============ -->
+    <div id="inicio" data-route-panel="inicio">
+      <section class="hero hero--portada">
+        <div class="hero-bg" aria-hidden="true">
+          <img class="hero-bg-img is-active" src="/imagenes/leguisamo-solo.jpg" alt="">
+          <img class="hero-bg-img" src="/imagenes/griteria.jpg" alt="">
+          <img class="hero-bg-img" src="/imagenes/botafogo.jpg" alt="">
+        </div>
+        <div class="hero-overlay" aria-hidden="true"></div>
+        <div class="hero-contenido">
+          <h1 class="hero-title">Archivo del Turf</h1>
+          <p class="hero-subtitle">Tangos, partituras y cultura del turf rioplatense</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#/coleccion/partituras" data-route-link>Ver el catálogo completo</a>
+            <a class="hero-link" href="#/especial/jockey" data-route-link>Día del Jockey →</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section portada-bloque">
+        <div class="section-head">
+          <h2 class="section-title">Partituras</h2>
+          <p class="section-desc">
+            La colección principal: tangos, milongas y valses dedicados al turf.
+          </p>
+        </div>
+        <div id="portada-partituras-grid" class="grid"></div>
+        <div class="portada-grid-footer">
+          <button id="portada-partituras-mas" type="button" class="btn-secundario" hidden>Ver más partituras</button>
+          <a class="link-flecha" href="#/coleccion/partituras" data-route-link>Ver el catálogo completo →</a>
+        </div>
+        <p class="portada-proximamente">Próximamente: Teatro y Cómics.</p>
+      </section>
     </div>
 
-    <section id="catalogo" class="section" data-vista-panel="catalogo"
-      role="tabpanel" aria-labelledby="tab-catalogo" hidden>
+    <!-- ============ Colecciones ============ -->
+    <section id="colecciones" class="section" data-route-panel="colecciones" hidden>
       <div class="section-head">
-        <h2 class="section-title">Catálogo</h2>
+        <p class="section-eyebrow">El archivo</p>
+        <h2 class="section-title">Colecciones</h2>
+        <p class="section-desc">
+          Cada colección reúne un tipo de obra. Las partituras son la colección
+          fundacional; el teatro y el cómic se irán incorporando al archivo.
+        </p>
+      </div>
+      <div id="colecciones-grid" class="colecciones-grid"></div>
+    </section>
+
+    <!-- ============ Colección: Partituras ============ -->
+    <section id="coleccion-partituras" class="section" data-route-panel="coleccion-partituras" hidden>
+      <p class="coleccion-breadcrumb">
+        <a href="#/colecciones" data-route-link>← Todas las colecciones</a>
+      </p>
+      <div class="section-head">
+        <p class="section-eyebrow">Colección</p>
+        <h2 class="section-title">Partituras</h2>
         <p class="section-desc">
           Obras vinculadas al mundo de las carreras: caballos, jockeys,
           entrenadores y propietarios. Hacé clic en una tarjeta para ver la
@@ -78,10 +107,8 @@
         </p>
       </div>
       <div class="filtros">
-        <input id="buscador" type="search" class="buscador"
-          placeholder="Buscar por título, autor o ficha…"
-          aria-label="Buscar en el catálogo">
-        <div id="chips" class="chips" role="group" aria-label="Filtrar por categoría"></div>
+        <div id="chips" class="chips" role="group" aria-label="Filtrar por tema"></div>
+        <div id="facetas" class="chips chips-facet" role="group" aria-label="Filtros adicionales"></div>
       </div>
       <div id="estado-filtros" class="estado-filtros" hidden>
         <p id="resultado-count" class="resultado-count"></p>
@@ -91,24 +118,27 @@
         </div>
       </div>
       <div id="catalogo-grid" class="grid"></div>
+      <div class="grid-footer">
+        <button id="cargar-mas" type="button" class="link-btn" hidden>Cargar más partituras</button>
+      </div>
     </section>
 
-    <section id="secciones" class="section section-secciones" data-vista-panel="secciones"
-      role="tabpanel" aria-labelledby="tab-secciones">
+    <!-- ============ Temas ============ -->
+    <section id="temas" class="section section-secciones" data-route-panel="temas" hidden>
       <div class="section-head">
         <p class="section-eyebrow">Más allá del catálogo</p>
-        <h2 class="section-title">Secciones</h2>
+        <h2 class="section-title">Temas</h2>
         <p id="secciones-intro" class="section-desc"></p>
       </div>
       <nav id="secciones-nav" class="secciones-nav" aria-label="Secciones temáticas"></nav>
       <div id="secciones-app" class="secciones"></div>
       <div class="secciones-cta">
-        <a class="btn btn-gold" href="#catalogo" data-vista-link="catalogo">Ver el catálogo completo →</a>
+        <a class="link-flecha" href="#/coleccion/partituras" data-route-link>Ver las partituras →</a>
       </div>
     </section>
 
-    <section id="jockey" class="section section-jockey" data-vista-panel="jockey"
-      data-especial-jockey role="tabpanel" aria-labelledby="tab-jockey" hidden>
+    <!-- ============ Especiales ============ -->
+    <section id="especiales" class="section section-jockey" data-route-panel="especiales" hidden>
       <div class="jockey-hero">
         <div>
           <p class="jockey-eyebrow">Especial · 15 de diciembre</p>
@@ -161,24 +191,38 @@
             </p>
           </div>
           <button id="jockey-ver-seccion" class="jockey-link" type="button">
-            Ver la sección completa →
+            Ver el tema completo →
           </button>
         </div>
         <div id="jockey-jockeys-grid" class="tema-grid"></div>
       </div>
     </section>
 
-    <section id="acerca" class="section section-alt">
+    <!-- ============ Búsqueda global ============ -->
+    <section id="buscar" class="section" data-route-panel="buscar" hidden>
+      <div class="section-head">
+        <p class="section-eyebrow">Búsqueda global</p>
+        <h2 class="section-title">Resultados</h2>
+        <p id="buscar-resumen" class="section-desc"></p>
+      </div>
+      <div id="buscar-vacio" class="sin-resultados" hidden>
+        <p>No hay obras que coincidan con la búsqueda.</p>
+        <button id="buscar-limpiar" type="button" class="btn-limpiar">Limpiar búsqueda</button>
+      </div>
+      <div id="buscar-grid" class="grid"></div>
+    </section>
+
+    <!-- ============ Acerca de ============ -->
+    <section id="acerca" class="section section-alt" data-route-panel="acerca" hidden>
       <div class="section-head">
         <h2 class="section-title">Acerca de</h2>
       </div>
       <div class="about">
         <p>
-          Este archivo reúne <strong id="about-count">178</strong> obras vinculadas al mundo del
-          turf: partituras, tangos, milongas y valses compuestos entre las
-          primeras décadas del siglo XX y mediados del siglo XX para conmemorar
-          a los caballos, jockeys, entrenadores y propietarios que dieron
-          prestigio a las carreras.
+          Este archivo reúne <strong id="about-count">263</strong> partituras vinculadas al mundo del
+          turf: tangos, milongas y valses compuestos entre las primeras décadas
+          del siglo XX y mediados del siglo XX para conmemorar a los caballos,
+          jockeys, entrenadores y propietarios que dieron prestigio a las carreras.
         </p>
         <p>
           El turf funcionó como un tema generador de música popular en Buenos
@@ -188,19 +232,26 @@
           hipódromo y el compás salió un repertorio propio, poco conocido hoy,
           que este archivo se propone difundir.
         </p>
+        <p>
+          La colección de partituras es el corazón del archivo. A futuro se
+          incorporarán teatro, cómic y otras obras que también tomaron el turf
+          como materia cultural, manteniendo siempre la música y el tango como
+          eje central.
+        </p>
       </div>
     </section>
+
   </main>
 
   <footer class="site-footer">
-    <p>Archivo del Turf Rioplatense · Tangos y Partituras</p>
+    <p>Archivo del Turf · Tangos, partituras y cultura</p>
     <p>
       Obras difundidas con fines culturales · Archivo reunido por
       <strong>Carlos Wolf</strong>
     </p>
   </footer>
 
-  <div id="lightbox" class="lightbox" hidden>
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Ficha de la obra" hidden>
     <button class="lightbox-close" type="button" aria-label="Cerrar">&times;</button>
     <figure class="lightbox-figure">
       <img id="lightbox-img" src="" alt="">

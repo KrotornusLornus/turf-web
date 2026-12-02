@@ -2,26 +2,51 @@
 
 const DATA_URL = '/partituras.json';
 const SECCIONES_URL = '/secciones.json';
+const COLECCIONES_URL = '/colecciones.json';
 
-const ESPECIAL_JOCKEY = {
-  activo: true,
-  fecha: '15 de diciembre'
-};
-
-const CATEGORIAS = [
+const TEMAS = [
   { id: 'Todos', label: 'Todos' },
   { id: 'Caballos', label: 'Caballos' },
   { id: 'Jockeys y personajes', label: 'Jockeys y personajes' },
   { id: 'Studs e instituciones', label: 'Studs e instituciones' },
-  { id: 'Carreras y apuestas', label: 'Carreras y apuestas' },
-  { id: 'Sin clasificar', label: 'Sin clasificar' },
-  { id: 'Con audio', label: '♪ Con audio' }
+  { id: 'Carreras y apuestas', label: 'Carreras y apuestas' }
+];
+
+const COLECCIONES_FALLBACK = [
+  {
+    id: 'partituras',
+    nombre: 'Partituras',
+    estado: 'disponible',
+    destacada: true,
+    orden: 1,
+    imagen: 'imagenes/leguisamo-solo.jpg',
+    bajada: 'Tangos, milongas y valses dedicados a caballos, jockeys, studs y carreras.'
+  },
+  {
+    id: 'teatro',
+    nombre: 'Teatro',
+    estado: 'proximamente',
+    orden: 2,
+    bajada: 'Obras y sainetes que llevaron el turf a escena.'
+  },
+  {
+    id: 'comics',
+    nombre: 'Cómics',
+    estado: 'proximamente',
+    orden: 3,
+    bajada: 'Historietas y viñetas del mundo del hipódromo.'
+  }
 ];
 
 let allItems = [];
 let byTitle = new Map();
 let seccionesData = null;
-const state = { query: '', categoria: 'Todos' };
+let coleccionesData = null;
+const state = { tema: 'Todos', audio: false };
+const CATALOGO_PAGINA = 24;
+const PORTADA_PAGINA = 12;
+let catalogoLimite = CATALOGO_PAGINA;
+let portadaLimite = PORTADA_PAGINA;
 
 function normalizeText(value) {
   return String(value || '')
@@ -30,14 +55,27 @@ function normalizeText(value) {
     .replace(/[\u0300-\u036f]/g, '');
 }
 
+function normalizarItem(item) {
+  const categorias = Array.isArray(item.categorias) ? item.categorias : [];
+  const temas = categorias.filter(
+    (cat) => cat !== 'Con audio' && cat !== 'Sin clasificar'
+  );
+  return {
+    ...item,
+    coleccion: item.coleccion || 'partituras',
+    tipo: item.tipo || 'partitura',
+    temas
+  };
+}
+
+
 function formatTitle(title) {
   return String(title || '').trim();
 }
 
-function matchesCategoria(item, categoria) {
-  if (categoria === 'Todos') return true;
-  if (categoria === 'Con audio') return !!item.audio;
-  return Array.isArray(item.categorias) && item.categorias.includes(categoria);
+function matchesTema(item, tema) {
+  if (tema === 'Todos') return true;
+  return Array.isArray(item.temas) && item.temas.includes(tema);
 }
 
 function matchesQuery(item, query) {
@@ -49,9 +87,13 @@ function matchesQuery(item, query) {
   return haystack.includes(q);
 }
 
-function countFor(categoria) {
-  if (categoria === 'Todos') return allItems.length;
-  return allItems.filter((item) => matchesCategoria(item, categoria)).length;
+function countFor(tema) {
+  if (tema === 'Todos') return allItems.length;
+  return allItems.filter((item) => matchesTema(item, tema)).length;
+}
+
+function countConAudio() {
+  return allItems.filter((item) => !!item.audio).length;
 }
 
 function buildChips() {
@@ -59,23 +101,24 @@ function buildChips() {
   if (!chipsBox) return;
 
   chipsBox.textContent = '';
-  for (const cat of CATEGORIAS) {
+  for (const tema of TEMAS) {
     const chip = document.createElement('button');
     chip.type = 'button';
     chip.className = 'chip';
-    chip.dataset.cat = cat.id;
+    chip.dataset.tema = tema.id;
 
     const label = document.createElement('span');
-    label.textContent = cat.label;
+    label.textContent = tema.label;
     chip.appendChild(label);
 
     const count = document.createElement('span');
     count.className = 'chip-count';
-    count.textContent = String(countFor(cat.id));
+    count.textContent = String(countFor(tema.id));
     chip.appendChild(count);
 
     chip.addEventListener('click', () => {
-      state.categoria = state.categoria === cat.id ? 'Todos' : cat.id;
+      state.tema = state.tema === tema.id ? 'Todos' : tema.id;
+      catalogoLimite = CATALOGO_PAGINA;
       applyFilters();
     });
 
@@ -83,11 +126,55 @@ function buildChips() {
   }
 }
 
+function buildFacetas() {
+  const box = document.getElementById('facetas');
+  if (!box) return;
+
+  box.textContent = '';
+  const chip = document.createElement('button');
+  chip.type = 'button';
+  chip.className = 'chip chip-facet';
+  chip.dataset.faceta = 'audio';
+
+  const icono = document.createElement('span');
+  icono.className = 'chip-icono';
+  icono.setAttribute('aria-hidden', 'true');
+  icono.textContent = '♪';
+  chip.appendChild(icono);
+
+  const label = document.createElement('span');
+  label.textContent = 'Con audio';
+  chip.appendChild(label);
+
+  const count = document.createElement('span');
+  count.className = 'chip-count';
+  count.textContent = String(countConAudio());
+  chip.appendChild(count);
+
+  chip.addEventListener('click', () => {
+    state.audio = !state.audio;
+    catalogoLimite = CATALOGO_PAGINA;
+    applyFilters();
+  });
+
+  box.appendChild(chip);
+}
+
 function updateChips() {
   const chipsBox = document.getElementById('chips');
-  if (!chipsBox) return;
-  for (const chip of chipsBox.querySelectorAll('.chip')) {
-    chip.classList.toggle('active', chip.dataset.cat === state.categoria);
+  if (chipsBox) {
+    for (const chip of chipsBox.querySelectorAll('.chip')) {
+      chip.classList.toggle('active', chip.dataset.tema === state.tema);
+    }
+  }
+
+  const facetas = document.getElementById('facetas');
+  if (facetas) {
+    for (const chip of facetas.querySelectorAll('.chip')) {
+      const activo = chip.dataset.faceta === 'audio' && state.audio;
+      chip.classList.toggle('active', activo);
+      chip.setAttribute('aria-pressed', activo ? 'true' : 'false');
+    }
   }
 }
 
@@ -114,8 +201,8 @@ function makeImg(src, alt) {
   return img;
 }
 
-function renderGrid(items) {
-  const grid = document.getElementById('catalogo-grid');
+function renderGrid(items, containerId = 'catalogo-grid') {
+  const grid = document.getElementById(containerId);
   if (!grid) return;
 
   grid.textContent = '';
@@ -171,44 +258,154 @@ function renderCard(item, index) {
 
 function applyFilters() {
   const filtered = allItems.filter(
-    (item) => matchesCategoria(item, state.categoria) && matchesQuery(item, state.query)
+    (item) => matchesTema(item, state.tema) && (!state.audio || !!item.audio)
   );
+  const visibles = filtered.slice(0, catalogoLimite);
 
   updateChips();
 
   const estado = document.getElementById('estado-filtros');
   const count = document.getElementById('resultado-count');
   const vacio = document.getElementById('sin-resultados');
-  const filtersActive = state.query.trim() !== '' || state.categoria !== 'Todos';
+  const filtersActive = state.tema !== 'Todos' || state.audio;
 
   if (estado) estado.hidden = !filtersActive;
   if (count) {
-    count.textContent = filtered.length + ' de ' + allItems.length + ' obras';
+    count.textContent = visibles.length + ' de ' + filtered.length + ' partituras';
   }
   if (vacio) vacio.hidden = filtered.length !== 0;
 
-  renderGrid(filtered);
+  renderGrid(visibles);
+  actualizarCargarMas(filtered.length, visibles.length);
+}
+
+function actualizarCargarMas(total, mostrados) {
+  const btn = document.getElementById('cargar-mas');
+  if (!btn) return;
+  if (mostrados < total) {
+    btn.hidden = false;
+    btn.textContent =
+      'Cargar más partituras (' + (total - mostrados) + ' restantes)';
+  } else {
+    btn.hidden = true;
+  }
 }
 
 function clearFilters() {
-  state.query = '';
-  state.categoria = 'Todos';
-  const buscador = document.getElementById('buscador');
-  if (buscador) buscador.value = '';
+  state.tema = 'Todos';
+  state.audio = false;
+  catalogoLimite = CATALOGO_PAGINA;
   applyFilters();
-}
-
-const buscador = document.getElementById('buscador');
-if (buscador) {
-  buscador.addEventListener('input', () => {
-    state.query = buscador.value;
-    applyFilters();
-  });
 }
 
 const limpiarBtn = document.getElementById('limpiar-filtros');
 if (limpiarBtn) {
   limpiarBtn.addEventListener('click', clearFilters);
+}
+
+const cargarMasBtn = document.getElementById('cargar-mas');
+if (cargarMasBtn) {
+  cargarMasBtn.addEventListener('click', () => {
+    catalogoLimite += CATALOGO_PAGINA;
+    applyFilters();
+  });
+}
+
+/* ---------- Búsqueda global ---------- */
+
+const buscadorGlobal = document.getElementById('buscador-global');
+const navSearch = document.getElementById('nav-search');
+let searchTimer = null;
+
+function buscar(texto) {
+  const q = String(texto || '').trim();
+  navegar('#/buscar' + (q ? '?q=' + encodeURIComponent(q) : ''));
+}
+
+if (navSearch) {
+  const navSearchToggle = document.getElementById('nav-search-toggle');
+
+  const setSearchOpen = (open) => {
+    navSearch.classList.toggle('is-open', open);
+    if (navSearchToggle) {
+      navSearchToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    if (open && buscadorGlobal) {
+      requestAnimationFrame(() => buscadorGlobal.focus());
+    }
+  };
+
+  if (navSearchToggle) {
+    navSearchToggle.addEventListener('click', () => {
+      setSearchOpen(!navSearch.classList.contains('is-open'));
+    });
+  }
+
+  if (buscadorGlobal) {
+    buscadorGlobal.addEventListener('focus', () => setSearchOpen(true));
+  }
+
+  document.addEventListener('click', (event) => {
+    if (!navSearch.classList.contains('is-open')) return;
+    if (event.target instanceof Node && navSearch.contains(event.target)) return;
+    setSearchOpen(false);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && navSearch.classList.contains('is-open')) {
+      setSearchOpen(false);
+      if (navSearchToggle) navSearchToggle.focus();
+    }
+  });
+
+  navSearch.addEventListener('submit', (event) => {
+    event.preventDefault();
+    buscar(buscadorGlobal.value);
+  });
+}
+
+if (buscadorGlobal) {
+  buscadorGlobal.addEventListener('input', () => {
+    if (!routeActual || routeActual.vista !== 'buscar') return;
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => {
+      const q = buscadorGlobal.value.trim();
+      const hash = '#/buscar' + (q ? '?q=' + encodeURIComponent(q) : '');
+      history.replaceState(null, '', hash);
+      aplicarRuta({ scroll: false });
+    }, 250);
+  });
+}
+
+function renderBuscar(query) {
+  const resumen = document.getElementById('buscar-resumen');
+  const vacio = document.getElementById('buscar-vacio');
+  const grid = document.getElementById('buscar-grid');
+  const q = String(query || '').trim();
+
+  if (!q) {
+    if (resumen) resumen.textContent = 'Escribí un título, autor o palabra de la ficha para buscar en todo el archivo.';
+    if (vacio) vacio.hidden = true;
+    if (grid) grid.textContent = '';
+    return;
+  }
+
+  const results = allItems.filter((item) => matchesQuery(item, q));
+  if (resumen) {
+    resumen.textContent =
+      results.length + (results.length === 1 ? ' resultado' : ' resultados') +
+      ' para “' + q + '”';
+  }
+  if (vacio) vacio.hidden = results.length !== 0;
+  renderGrid(results, 'buscar-grid');
+}
+
+const buscarLimpiar = document.getElementById('buscar-limpiar');
+if (buscarLimpiar) {
+  buscarLimpiar.addEventListener('click', () => {
+    if (buscadorGlobal) buscadorGlobal.value = '';
+    navegar('#/buscar');
+  });
 }
 
 const lightbox = document.getElementById('lightbox');
@@ -427,29 +624,50 @@ function renderTemaCard(item) {
   const card = document.createElement('article');
   card.className = 'tema-card';
 
+  const rail = document.createElement('div');
+  rail.className = 'tema-card-rail';
+
   const name = document.createElement('h4');
   name.className = 'tema-card-name';
   name.textContent = item.nombre || '';
-  card.appendChild(name);
+  rail.appendChild(name);
 
   if (item.etiqueta) {
     const label = document.createElement('p');
     label.className = 'tema-card-label';
     label.textContent = item.etiqueta;
-    card.appendChild(label);
+    rail.appendChild(label);
   }
 
   if (item.meta) {
     const meta = document.createElement('p');
     meta.className = 'tema-card-meta';
     meta.textContent = item.meta;
-    card.appendChild(meta);
+    rail.appendChild(meta);
   }
+
+  card.appendChild(rail);
+
+  const body = document.createElement('div');
+  body.className = 'tema-card-body';
 
   const text = document.createElement('p');
   text.className = 'tema-card-text';
   text.textContent = item.texto || '';
-  card.appendChild(text);
+  body.appendChild(text);
+
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'tema-card-toggle';
+  toggle.hidden = true;
+  toggle.setAttribute('aria-expanded', 'false');
+  toggle.textContent = 'Leer más';
+  toggle.addEventListener('click', () => {
+    const abierto = card.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+    toggle.textContent = abierto ? 'Leer menos' : 'Leer más';
+  });
+  body.appendChild(toggle);
 
   const obras = [];
   for (const title of item.obras || []) {
@@ -465,20 +683,58 @@ function renderTemaCard(item) {
     label.textContent = 'Obras del archivo';
     box.appendChild(label);
 
-    for (const work of obras) {
+    obras.forEach((work, index) => {
+      if (index > 0) {
+        const sep = document.createElement('span');
+        sep.className = 'tema-obra-sep';
+        sep.setAttribute('aria-hidden', 'true');
+        sep.textContent = '·';
+        box.appendChild(sep);
+      }
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'tema-obra';
       btn.textContent = work.titulo + (work.autor ? ' · ' + work.autor : '');
       btn.addEventListener('click', () => openDetail(work));
       box.appendChild(btn);
-    }
+    });
 
-    card.appendChild(box);
+    body.appendChild(box);
   }
 
+  card.appendChild(body);
   return card;
 }
+
+function actualizarTogglesTema() {
+  for (const card of document.querySelectorAll('.tema-card')) {
+    if (card.classList.contains('is-open')) continue;
+    const text = card.querySelector('.tema-card-text');
+    const toggle = card.querySelector('.tema-card-toggle');
+    if (!text || !toggle) continue;
+
+    if (!text.clientHeight) {
+      toggle.hidden = true;
+      continue;
+    }
+
+    const clampedHeight = text.clientHeight;
+    text.style.display = 'block';
+    text.style.webkitLineClamp = 'unset';
+    const fullHeight = text.scrollHeight;
+    text.style.display = '';
+    text.style.webkitLineClamp = '';
+    toggle.hidden = fullHeight - clampedHeight <= 1;
+  }
+}
+
+let resizeTemaTimer = null;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTemaTimer);
+  resizeTemaTimer = setTimeout(() => {
+    if (routeActual && routeActual.vista === 'temas') actualizarTogglesTema();
+  }, 150);
+});
 
 function renderSecciones(data) {
   const intro = document.getElementById('secciones-intro');
@@ -494,16 +750,9 @@ function renderSecciones(data) {
   for (const sec of data.secciones || []) {
     const anchor = document.createElement('a');
     anchor.className = 'secciones-pill';
-    anchor.href = '#tema-' + sec.id;
+    anchor.href = '#/tema/' + sec.id;
+    anchor.setAttribute('data-route-link', '');
     anchor.textContent = sec.titulo;
-    anchor.addEventListener('click', (e) => {
-      e.preventDefault();
-      const target = document.getElementById('tema-' + sec.id);
-      if (target) {
-        history.replaceState(null, '', '#tema-' + sec.id);
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    });
     nav.appendChild(anchor);
 
     const article = document.createElement('section');
@@ -543,25 +792,9 @@ function renderSecciones(data) {
   }
 }
 
-/* ---------- Cambio de vista ---------- */
+/* ---------- Router y vistas ---------- */
 
-const VISTAS = ['catalogo', 'secciones', 'jockey'];
-const vistaState = { actual: null, pendienteTema: null };
-
-function setTexto(id, valor) {
-  const el = document.getElementById(id);
-  if (el) el.textContent = String(valor);
-}
-
-function vistaValida(vista) {
-  if (!VISTAS.includes(vista)) return 'secciones';
-  if (vista === 'jockey' && !ESPECIAL_JOCKEY.activo) return 'secciones';
-  return vista;
-}
-
-function panelVista(vista) {
-  return document.querySelector('[data-vista-panel="' + vista + '"]');
-}
+let routeActual = null;
 
 function headerOffset() {
   const header = document.querySelector('.site-header');
@@ -574,132 +807,284 @@ function scrollAElemento(el, suave) {
   window.scrollTo({ top: Math.max(0, top), behavior: suave ? 'smooth' : 'auto' });
 }
 
-function actualizarControles(vista) {
-  for (const panel of document.querySelectorAll('[data-vista-panel]')) {
-    panel.hidden = panel.getAttribute('data-vista-panel') !== vista;
+function parseRoute() {
+  let raw = location.hash.replace(/^#/, '');
+  raw = raw.replace(/^\//, '');
+  const [pathPart, queryPart] = raw.split('?');
+  const segments = pathPart.split('/').filter(Boolean);
+  const params = new URLSearchParams(queryPart || '');
+  const first = segments[0] || '';
+  const second = segments[1] || '';
+
+  if (!first || first === 'inicio') return { vista: 'inicio', panel: 'inicio' };
+
+  if (first === 'colecciones') return { vista: 'colecciones', panel: 'colecciones' };
+
+  if (first === 'coleccion') {
+    const panel = 'coleccion-' + (second || 'partituras');
+    const existe = document.querySelector('[data-route-panel="' + panel + '"]');
+    return existe
+      ? { vista: 'colecciones', panel }
+      : { vista: 'colecciones', panel: 'colecciones' };
   }
 
-  for (const tab of document.querySelectorAll('.vista-tab')) {
-    const activo = tab.getAttribute('data-vista') === vista;
-    tab.classList.toggle('is-active', activo);
-    tab.setAttribute('aria-selected', activo ? 'true' : 'false');
-    tab.tabIndex = activo ? 0 : -1;
+  if (first === 'temas') return { vista: 'temas', panel: 'temas' };
+
+  if (first === 'tema') {
+    return { vista: 'temas', panel: 'temas', tema: second ? 'tema-' + second : null };
   }
 
-  for (const link of document.querySelectorAll('[data-vista-link]')) {
-    const activo = link.getAttribute('data-vista-link') === vista;
+  if (first === 'especiales') return { vista: 'especiales', panel: 'especiales' };
+  if (first === 'especial') return { vista: 'especiales', panel: 'especiales' };
+
+  if (first === 'buscar') {
+    return { vista: 'buscar', panel: 'buscar', query: params.get('q') || '' };
+  }
+
+  if (first === 'acerca') return { vista: 'acerca', panel: 'acerca' };
+
+  // Compatibilidad con enlaces antiguos
+  if (first === 'catalogo') return { vista: 'colecciones', panel: 'coleccion-partituras' };
+  if (first === 'secciones') return { vista: 'temas', panel: 'temas' };
+  if (first === 'jockey') return { vista: 'especiales', panel: 'especiales' };
+  if (first.startsWith('tema-')) return { vista: 'temas', panel: 'temas', tema: first };
+
+  return { vista: 'inicio', panel: 'inicio' };
+}
+
+function panelRuta(route) {
+  return document.querySelector('[data-route-panel="' + route.panel + '"]');
+}
+
+function actualizarNav(route) {
+  const activa = route.vista;
+  for (const link of document.querySelectorAll('[data-nav]')) {
+    const activo = link.getAttribute('data-nav') === activa;
     link.classList.toggle('is-active', activo);
     if (activo) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   }
 }
 
-function activarVista(vista, opciones = {}) {
-  vista = vistaValida(vista);
-  const { scroll = true, hash = true, target = null, suave = false } = opciones;
+function sincronizarBuscador(query) {
+  if (!buscadorGlobal) return;
+  if (document.activeElement === buscadorGlobal) return;
+  buscadorGlobal.value = query || '';
+}
 
-  actualizarControles(vista);
-  vistaState.actual = vista;
+function aplicarRuta(opciones = {}) {
+  const { scroll = true } = opciones;
+  const route = parseRoute();
+  routeActual = route;
 
-  if (hash) {
-    const nuevo = target ? '#' + target : '#' + vista;
-    if (location.hash !== nuevo) history.replaceState(null, '', nuevo);
+  for (const panel of document.querySelectorAll('[data-route-panel]')) {
+    panel.hidden = panel.getAttribute('data-route-panel') !== route.panel;
   }
+
+  if (route.panel === 'temas' || route.panel === 'especiales') {
+    actualizarTogglesTema();
+  }
+
+  if (route.vista === 'buscar') {
+    renderBuscar(route.query);
+    sincronizarBuscador(route.query);
+  }
+
+  actualizarNav(route);
 
   if (!scroll) return;
 
-  if (target) {
-    const el = document.getElementById(target);
-    if (el) {
-      scrollAElemento(el, suave);
+  if (route.tema) {
+    const target = document.getElementById(route.tema);
+    if (target) {
+      scrollAElemento(target, false);
       return;
     }
   }
 
-  const barra = document.querySelector('.vista-switch');
-  if (barra) scrollAElemento(barra, suave);
-  else scrollAElemento(panelVista(vista), suave);
+  const panel = panelRuta(route);
+  if (panel) scrollAElemento(panel, false);
 }
 
-function aplicarHash(desdeCarga) {
-  const raw = location.hash.replace('#', '');
-
-  if (!raw) {
-    activarVista('secciones', { scroll: !desdeCarga, hash: false });
-    return;
+function navegar(hash, opciones = {}) {
+  const { replace = false, scroll = true } = opciones;
+  const destino = hash.charAt(0) === '#' ? hash : '#' + hash;
+  if (location.hash !== destino) {
+    if (replace) history.replaceState(null, '', destino);
+    else history.pushState(null, '', destino);
   }
-
-  if (raw === 'jockey' || raw === 'secciones' || raw === 'catalogo') {
-    activarVista(raw, { scroll: !desdeCarga, hash: false });
-    return;
-  }
-
-  if (raw.startsWith('tema-')) {
-    activarVista('secciones', { scroll: false, hash: false });
-    const el = document.getElementById(raw);
-    if (el) scrollAElemento(el, false);
-    else vistaState.pendienteTema = raw;
-    return;
-  }
-
-  if (raw === 'acerca' || raw === 'inicio') return;
+  aplicarRuta({ scroll });
 }
 
-function initVistas() {
-  if (!ESPECIAL_JOCKEY.activo) {
-    document.querySelectorAll('[data-especial-jockey]').forEach((el) => {
-      el.hidden = true;
-    });
+function initHeroSlides() {
+  const imgs = Array.from(document.querySelectorAll('.hero-bg-img'));
+  if (imgs.length < 2) return;
+
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (reduce && reduce.matches) return;
+
+  let actual = imgs.findIndex((img) => img.classList.contains('is-active'));
+  if (actual < 0) actual = 0;
+  let timer = null;
+
+  const avanzar = () => {
+    imgs[actual].classList.remove('is-active');
+    actual = (actual + 1) % imgs.length;
+    imgs[actual].classList.add('is-active');
+  };
+
+  const iniciar = () => {
+    if (timer) return;
+    timer = window.setInterval(avanzar, 6000);
+  };
+
+  const detener = () => {
+    if (timer) window.clearInterval(timer);
+    timer = null;
+  };
+
+  iniciar();
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) detener();
+    else iniciar();
+  });
+}
+
+function initRouter() {
+  const raw = location.hash.replace(/^#/, '').replace(/^\//, '');
+  if (!raw) history.replaceState(null, '', '#/inicio');
+
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[data-route-link]');
+    if (!link) return;
+    const href = link.getAttribute('href') || '';
+    if (href.charAt(0) !== '#') return;
+    event.preventDefault();
+    navegar(href);
+  });
+
+  window.addEventListener('popstate', () => aplicarRuta({ scroll: true }));
+  window.addEventListener('hashchange', () => aplicarRuta({ scroll: true }));
+
+  renderColecciones();
+  aplicarRuta({ scroll: false });
+}
+
+/* ---------- Colecciones ---------- */
+
+function getColecciones() {
+  if (coleccionesData && coleccionesData.length) return coleccionesData;
+  return COLECCIONES_FALLBACK;
+}
+
+function renderColeccionCard(col) {
+  const disponible = col.estado === 'disponible';
+  const destacada = !!col.destacada;
+  const el = document.createElement(disponible ? 'a' : 'div');
+  el.className =
+    'coleccion-card' +
+    (destacada ? ' is-destacada' : '') +
+    (disponible ? '' : ' is-proximamente');
+
+  if (disponible) {
+    el.href = '#/coleccion/' + col.id;
+    el.setAttribute('data-route-link', '');
   }
 
-  const raw = location.hash.replace('#', '');
-  let vista = 'secciones';
-  if (raw === 'jockey') vista = 'jockey';
-  else if (raw === 'catalogo') vista = 'catalogo';
-  else if (raw.startsWith('tema-')) vista = 'secciones';
+  const media = document.createElement('div');
+  media.className = 'coleccion-card-media';
 
-  activarVista(vista, { scroll: false, hash: false });
-
-  if (raw.startsWith('tema-')) vistaState.pendienteTema = raw;
-
-  if (raw === 'secciones' || raw === 'jockey') {
-    requestAnimationFrame(() => {
-      const barra = document.querySelector('.vista-switch');
-      if (barra) scrollAElemento(barra, false);
-    });
+  if (col.imagen) {
+    const img = document.createElement('img');
+    img.src = col.imagen;
+    img.alt = '';
+    img.loading = 'lazy';
+    media.appendChild(img);
+  } else {
+    media.classList.add('is-empty');
+    const span = document.createElement('span');
+    span.textContent = col.nombre || '';
+    media.appendChild(span);
   }
 
-  for (const tab of document.querySelectorAll('.vista-tab')) {
-    tab.addEventListener('click', () => {
-      if (tab.hasAttribute('data-especial-jockey') && !ESPECIAL_JOCKEY.activo) return;
-      activarVista(tab.getAttribute('data-vista'), { scroll: true, hash: true });
-    });
+  if (!disponible) {
+    const badge = document.createElement('span');
+    badge.className = 'coleccion-card-badge';
+    badge.textContent = 'Próximamente';
+    media.appendChild(badge);
   }
 
-  for (const link of document.querySelectorAll('[data-vista-link]')) {
-    link.addEventListener('click', (event) => {
-      if (link.hasAttribute('data-especial-jockey') && !ESPECIAL_JOCKEY.activo) return;
-      event.preventDefault();
-      activarVista(link.getAttribute('data-vista-link'), { scroll: true, hash: true });
-    });
+  const body = document.createElement('div');
+  body.className = 'coleccion-card-body';
+
+  const eyebrow = document.createElement('p');
+  eyebrow.className = 'coleccion-card-eyebrow';
+  eyebrow.textContent = destacada ? 'Colección principal' : 'Colección';
+
+  const title = document.createElement('h3');
+  title.className = 'coleccion-card-title';
+  title.textContent = col.nombre || '';
+
+  body.appendChild(eyebrow);
+  body.appendChild(title);
+
+  if (col.bajada) {
+    const desc = document.createElement('p');
+    desc.className = 'coleccion-card-desc';
+    desc.textContent = col.bajada;
+    body.appendChild(desc);
   }
 
-  const tablist = document.querySelector('.vista-switch');
-  if (tablist) {
-    tablist.addEventListener('keydown', (event) => {
-      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
-      const tabs = Array.from(tablist.querySelectorAll('.vista-tab:not([hidden])'));
-      const actual = tabs.indexOf(document.activeElement);
-      if (actual < 0) return;
-      event.preventDefault();
-      const paso = event.key === 'ArrowRight' ? 1 : -1;
-      const siguiente = tabs[(actual + paso + tabs.length) % tabs.length];
-      siguiente.focus();
-      siguiente.click();
-    });
+  const meta = document.createElement('span');
+  meta.className = 'coleccion-card-meta';
+  if (disponible) {
+    const total = col.id === 'partituras' ? allItems.length : 0;
+    meta.textContent = total + (total === 1 ? ' obra' : ' obras');
+  } else {
+    meta.textContent = 'En preparación';
   }
+  body.appendChild(meta);
 
-  window.addEventListener('hashchange', () => aplicarHash(false));
+  el.appendChild(media);
+  el.appendChild(body);
+  return el;
+}
+
+function renderColecciones() {
+  const cols = getColecciones();
+  for (const id of ['portada-colecciones', 'colecciones-grid']) {
+    const box = document.getElementById(id);
+    if (!box) continue;
+    box.textContent = '';
+    for (const col of cols) box.appendChild(renderColeccionCard(col));
+  }
+}
+
+function renderPortadaPartituras() {
+  const grid = document.getElementById('portada-partituras-grid');
+  if (!grid) return;
+
+  const visibles = allItems.slice(0, portadaLimite);
+  renderGrid(visibles, 'portada-partituras-grid');
+
+  const btn = document.getElementById('portada-partituras-mas');
+  if (!btn) return;
+  if (portadaLimite < allItems.length) {
+    btn.hidden = false;
+    btn.textContent =
+      'Ver más partituras (' + (allItems.length - portadaLimite) + ' restantes)';
+  } else {
+    btn.hidden = true;
+  }
+}
+
+const portadaMasBtn = document.getElementById('portada-partituras-mas');
+if (portadaMasBtn) {
+  portadaMasBtn.addEventListener('click', () => {
+    portadaLimite += PORTADA_PAGINA;
+    renderPortadaPartituras();
+  });
 }
 
 /* ---------- Especial Día del Jockey ---------- */
@@ -847,20 +1232,31 @@ function renderJockeyEspecial(data) {
 
   const btn = document.getElementById('jockey-ver-seccion');
   if (btn) {
-    btn.onclick = () => {
-      activarVista('secciones', { scroll: false, hash: false });
-      history.replaceState(null, '', '#tema-jockeys');
-      const target = document.getElementById('tema-jockeys');
-      if (target) scrollAElemento(target, true);
-    };
+    btn.onclick = () => navegar('#/tema/jockeys');
   }
 }
 
 async function loadData() {
-  try {
-    const res = await fetch(DATA_URL);
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    allItems = await res.json();
+  const [colResult, dataResult, secResult] = await Promise.allSettled([
+    fetch(COLECCIONES_URL).then((res) => (res.ok ? res.json() : null)),
+    fetch(DATA_URL).then((res) => {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }),
+    fetch(SECCIONES_URL).then((res) => {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    })
+  ]);
+
+  if (colResult.status === 'fulfilled' && colResult.value) {
+    coleccionesData = (colResult.value.colecciones || [])
+      .slice()
+      .sort((a, b) => (a.orden || 0) - (b.orden || 0));
+  }
+
+  if (dataResult.status === 'fulfilled') {
+    allItems = (dataResult.value || []).map(normalizarItem);
 
     byTitle = new Map();
     for (const item of allItems) {
@@ -871,47 +1267,53 @@ async function loadData() {
 
     const aboutCount = document.getElementById('about-count');
     if (aboutCount) aboutCount.textContent = String(allItems.length);
-    setTexto('vista-count-catalogo', allItems.length);
 
     buildChips();
+    buildFacetas();
     applyFilters();
-  } catch (err) {
+    renderPortadaPartituras();
+  } else {
     const grid = document.getElementById('catalogo-grid');
     if (grid) {
       grid.textContent = 'No se pudo cargar el catálogo.';
       grid.classList.add('grid-error');
     }
-    console.error('No se pudieron cargar los datos:', err);
+    console.error('No se pudieron cargar los datos:', dataResult.reason);
   }
 
-  try {
-    const res = await fetch(SECCIONES_URL);
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    seccionesData = await res.json();
+  renderColecciones();
 
+  if (secResult.status === 'fulfilled') {
+    seccionesData = secResult.value;
     renderSecciones(seccionesData);
-
-    const totalSecciones = (seccionesData.secciones || []).reduce(
-      (total, sec) => total + (sec.items || []).length,
-      0
-    );
-    setTexto('vista-count-secciones', totalSecciones);
-
     renderJockeyEspecial(seccionesData);
 
-    if (vistaState.pendienteTema) {
-      const objetivo = vistaState.pendienteTema;
-      vistaState.pendienteTema = null;
-      const el = document.getElementById(objetivo);
-      if (el) {
-        activarVista('secciones', { scroll: false, hash: false });
-        requestAnimationFrame(() => scrollAElemento(el, false));
+    if (
+      routeActual &&
+      (routeActual.vista === 'temas' || routeActual.vista === 'especiales')
+    ) {
+      requestAnimationFrame(actualizarTogglesTema);
+      if (routeActual.vista === 'temas' && routeActual.tema) {
+        const el = document.getElementById(routeActual.tema);
+        if (el) requestAnimationFrame(() => scrollAElemento(el, false));
       }
     }
-  } catch (err) {
-    console.error('No se pudieron cargar las secciones:', err);
+  } else {
+    console.error('No se pudieron cargar las secciones:', secResult.reason);
   }
 }
 
-initVistas();
+initHeroSlides();
+initRouter();
 loadData();
+
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(() => {
+    if (
+      routeActual &&
+      (routeActual.vista === 'temas' || routeActual.vista === 'especiales')
+    ) {
+      actualizarTogglesTema();
+    }
+  });
+}

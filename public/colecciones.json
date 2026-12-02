@@ -1,0 +1,33 @@
+{
+  "colecciones": [
+    {
+      "id": "partituras",
+      "nombre": "Partituras",
+      "tipo": "partitura",
+      "estado": "disponible",
+      "destacada": true,
+      "orden": 1,
+      "imagen": "imagenes/leguisamo-solo.jpg",
+      "bajada": "Tangos, milongas y valses dedicados a caballos, jockeys, studs y carreras. La colección fundacional del archivo.",
+      "descripcion": "Láminas históricas con su ficha documental y, cuando existe registro fonográfico, su audio."
+    },
+    {
+      "id": "teatro",
+      "nombre": "Teatro",
+      "tipo": "teatro",
+      "estado": "proximamente",
+      "orden": 2,
+      "bajada": "Obras, sainetes y piezas breves que llevaron el turf y sus personajes a escena.",
+      "descripcion": "Una próxima colección del archivo."
+    },
+    {
+      "id": "comics",
+      "nombre": "Cómics",
+      "tipo": "comic",
+      "estado": "proximamente",
+      "orden": 3,
+      "bajada": "Historietas y viñetas que retrataron el hipódromo y su mundo.",
+      "descripcion": "Una próxima colección del archivo."
+    }
+  ]
+}
